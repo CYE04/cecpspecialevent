@@ -865,7 +865,7 @@ ${toneCss}
 .we-page,.we-page *{box-sizing:border-box}
 .we-page{
   font-family:-apple-system,system-ui,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
-  color:var(--we-ink);line-height:1.65;max-width:780px;margin:0 auto;padding:0 4px 96px;
+  color:var(--we-ink);line-height:1.65;width:100%;max-width:100%;margin:0;padding:0 0 96px;font-size:15px;
 }
 #cecp-scorezoom{background:var(--we-bg)!important}
 .we-song-host .ym-song-tabs{display:none!important}
@@ -878,10 +878,10 @@ ${toneCss}
 
 /* ── Youth 同款编辑型页头 Masthead ── */
 .we-mast{padding:26px 0 18px;border-bottom:1px solid var(--we-line)}
-.we-eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--we-ink2);margin:0}
+.we-page .we-eyebrow{display:flex;align-items:center;gap:9px;font-size:12px;font-weight:600;letter-spacing:.18em;color:var(--we-ink2);margin:0}
 .we-eyebrow-dot{width:4px;height:4px;border-radius:50%;background:var(--we-accent);flex:0 0 auto}
-.we-mast-title{font-family:var(--we-serif);font-weight:400;font-size:clamp(28px,7vw,40px);line-height:1.15;letter-spacing:.01em;color:var(--we-ink);margin:12px 0 6px}
-.we-mast-sub{font-family:var(--we-serif);font-size:clamp(16px,4vw,20px);color:var(--we-gold);margin:0 0 12px}
+.we-page h1.we-mast-title{font-family:var(--we-serif);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:.01em;color:var(--we-ink);margin:12px 0 8px}
+.we-page p.we-mast-sub{font-family:var(--we-serif);font-size:clamp(16px,3.2vw,20px);color:var(--we-gold);margin:0 0 12px;line-height:1.5}
 .we-mast-meta{font-family:var(--we-mono);font-size:12.5px;color:var(--we-ink3);letter-spacing:.02em}
 .we-team-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .we-team-chip{
@@ -906,7 +906,7 @@ ${toneCss}
   width:100%;display:flex;align-items:baseline;gap:10px;padding:14px 2px;border:none;background:none;
   color:var(--we-ink);font:inherit;text-align:left;cursor:pointer;
 }
-.we-sch-title{font-family:var(--we-serif);font-size:17px;color:var(--we-ink);flex:1;min-width:0}
+.we-sch-title{font-family:var(--we-serif);font-size:18px;color:var(--we-ink);flex:1;min-width:0}
 .we-sch-times{font-family:var(--we-mono);font-size:12px;color:var(--we-gold);white-space:nowrap}
 .we-sch-arrow{color:var(--we-ink3);transition:transform .2s ease;font-size:15px}
 .we-sch.open .we-sch-arrow{transform:rotate(90deg)}
@@ -940,7 +940,7 @@ button.we-ord-row .we-ord-tag{color:var(--we-gold)}
   color:var(--we-ink2);font:inherit;cursor:pointer;white-space:nowrap;transition:color .18s;
 }
 .we-sess-tab:hover{color:var(--we-ink)}
-.we-sess-tab .t-name{font-family:var(--we-serif);font-size:18px}
+.we-sess-tab .t-name{font-family:var(--we-serif);font-size:19px}
 .we-sess-tab .t-meta{font-family:var(--we-mono);font-size:12px;color:var(--we-ink3)}
 .we-sess-tab.active{color:var(--we-ink)}
 .we-sess-tab.active .t-name{color:var(--we-gold)}
@@ -950,12 +950,12 @@ button.we-ord-row .we-ord-tag{color:var(--we-gold)}
 
 /* ── 无边框工作区与歌单序号栏 ── */
 .we-workspace{padding-top:14px}
-.we-sess-note{margin:0 0 12px;font-size:13.5px;color:var(--we-ink2)}
+.we-page p.we-sess-note{margin:0 0 12px;font-size:14px;color:var(--we-ink2)}
 .we-setlist{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px}
 .we-song-pill{
-  display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:10px;
+  display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;
   border:1px solid var(--we-line);background:transparent;color:var(--we-ink2);
-  font:inherit;font-size:13.5px;font-weight:500;cursor:pointer;transition:all .16s ease;
+  font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:all .16s ease;
 }
 .we-song-pill:hover{color:var(--we-ink);border-color:var(--we-accent);background:var(--we-accent-soft)}
 .we-song-pill.active{background:var(--we-accent);color:var(--we-on-accent);border-color:transparent;font-weight:600}
@@ -1021,7 +1021,7 @@ button.we-ord-row .we-ord-tag{color:var(--we-gold)}
   display:inline-flex;align-items:center;justify-content:center;padding:1px 7px;border-radius:5px;
   background:var(--t-bg);color:var(--t-fg);font-size:11.5px;font-weight:700;
 }
-.we-order-note{margin:6px 0 0;font-size:12.5px;color:var(--we-ink2)}
+.we-page p.we-order-note{margin:6px 0 0;font-size:13px;color:var(--we-ink2)}
 
 /* ── 标段落 + 荧光笔工具条 ── */
 .we-mark-bar{
@@ -1051,7 +1051,7 @@ button.we-ord-row .we-ord-tag{color:var(--we-gold)}
   font:inherit;font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;cursor:pointer;
 }
 .we-mark-act.primary{background:var(--we-accent);color:var(--we-on-accent);border-color:transparent}
-.we-mark-tip{font-size:12px;color:var(--we-ink2);margin:0}
+.we-page p.we-mark-tip{font-size:12.5px;color:var(--we-ink2);margin:0}
 
 /* ── 极简左右合并播放器 + 音频移调 / 变速练习条 ── */
 .we-song-host .ym-pl{display:none!important}
@@ -1060,7 +1060,7 @@ button.we-ord-row .we-ord-tag{color:var(--we-gold)}
   margin:2px 0 12px;border:1px solid var(--we-line);border-radius:12px;
   background:var(--we-elev2);overflow:hidden;
 }
-.we-ap-main{display:flex;align-items:center;gap:10px;padding:7px 11px;flex-wrap:nowrap}
+.we-ap-main{display:flex;align-items:center;gap:10px;padding:8px 13px;flex-wrap:nowrap}
 .we-ap-main.has-shift{background:var(--we-accent-soft)}
 .we-pl-left{flex:1;min-width:0;display:flex;align-items:center;gap:7px}
 .we-pl-pp{
@@ -1180,8 +1180,8 @@ button.we-ord-row .we-ord-tag{color:var(--we-gold)}
   border-top:1px solid var(--we-line);border-bottom:1px solid var(--we-line);
   padding:24px 12px;text-align:center;
 }
-.we-pending-title{font-family:var(--we-serif);font-size:21px;font-weight:400;margin:0 0 6px}
-.we-pending-meta{font-family:var(--we-mono);font-size:12.5px;color:var(--we-ink2);margin:0 0 12px}
+.we-page h3.we-pending-title{font-family:var(--we-serif);font-size:21px;font-weight:400;margin:0 0 6px}
+.we-page p.we-pending-meta{font-family:var(--we-mono);font-size:12.5px;color:var(--we-ink2);margin:0 0 12px}
 .we-pending-note{
   display:inline-block;padding:6px 12px;border-radius:8px;background:var(--we-gold-soft);
   color:var(--we-gold);font-size:13px;font-weight:600;
