@@ -57,6 +57,7 @@ window.WorshipEngine = {};
   })();
 
   var _yePromise = null;
+  var _sharedAudioCtx = null;
   var _stModulePromises = new WeakMap();
   var _stBlobUrlPromise = null;
   var _songHostCache = {};   // sessionId + ':' + idx + ':' + songId -> HTMLElement
@@ -427,7 +428,7 @@ window.WorshipEngine = {};
       }
     }
 
-    var state = { semi: 0, speed: 1, open: false, corsChecked: false, corsOk: null, ctx: null, graph: null, warmed: false };
+    var state = { semi: 0, speed: 1, open: false, corsChecked: false, corsOk: null, ctx: null, graph: null, graphPromise: null, warmed: false };
     var SPEED_CYCLE = [1, 0.9, 0.85, 0.75, 1.1];
 
     function fmtTime(sec) {
@@ -570,6 +571,7 @@ window.WorshipEngine = {};
 
     function ensurePitchGraph() {
       if (state.graph) return Promise.resolve(true);
+      if (state.graphPromise) return state.graphPromise;
       if (state.corsChecked && !state.corsOk) return Promise.resolve(false);
       var AC = window.AudioContext || window.webkitAudioContext;
       if (!AC || !window.AudioWorkletNode) return Promise.resolve(false);
@@ -596,9 +598,10 @@ window.WorshipEngine = {};
           return res;
         });
 
-      return checkPromise.then(function (res) {
+      state.graphPromise = checkPromise.then(function (res) {
         if (!res.readable) return false;
-        if (!state.ctx) state.ctx = new AC({ latencyHint: 'playback' });
+        if (!_sharedAudioCtx) _sharedAudioCtx = new AC({ latencyHint: 'playback' });
+        state.ctx = _sharedAudioCtx;
         return loadSoundTouchModule(state.ctx).then(function () {
           if (state.graph) return true;
           var source = state.ctx.createMediaElementSource(audio);
@@ -649,7 +652,11 @@ window.WorshipEngine = {};
         });
       }).catch(function () {
         return false;
+      }).then(function (ok) {
+        state.graphPromise = null;
+        return ok;
       });
+      return state.graphPromise;
     }
 
     function syncPlayUi() {
@@ -747,7 +754,8 @@ window.WorshipEngine = {};
 
     audio.addEventListener('play', function () {
       syncPlayUi();
-      if (state.ctx && state.ctx.state === 'suspended') state.ctx.resume().catch(function () {});
+      var actx = state.ctx || _sharedAudioCtx;
+      if (actx && actx.state === 'suspended') actx.resume().catch(function () {});
       if (state.semi !== 0) {
         ensurePitchGraph().then(function () { applyAudioGraphState(); });
       } else {
@@ -890,6 +898,20 @@ ${toneCss}
 #cecp-scorezoom{background:var(--we-bg)!important}
 .we-song-host .ym-song-tabs{display:none!important}
 .we-song-host .ym-songs-wrap{margin-top:0}
+/* 覆盖 youth-engine 的 max-height:0->9999px .5s 动画（避免开合时主线程逐帧重排全谱 + 收起空转 400ms 卡顿）*/
+.we-song-host .sw-panel{
+  display:none!important;max-height:none!important;overflow:visible!important;transition:none!important;
+}
+.we-song-host .sw-panel.open{
+  display:block!important;animation:we-panel-open .18s cubic-bezier(.22,1,.36,1) both;
+}
+.we-song-host .sw-panel.open.we-fitting .sw-page{opacity:0}
+.we-song-host .sw-panel.open .sw-page{transition:opacity .16s ease-out}
+@keyframes we-panel-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){
+  .we-song-host .sw-panel.open{animation:none}
+  .we-song-host .sw-panel.open .sw-page{transition:none}
+}
 .we-page.we-focus-mode .we-mast,
 .we-page.we-focus-mode .we-sch,
 .we-page.we-focus-mode .we-sess-tabs,
@@ -930,13 +952,13 @@ ${toneCss}
 .we-sch-body{display:none;border-top:1px solid var(--we-line);padding:4px 0 8px}
 .we-sch.open .we-sch-body{display:block}
 .we-ord-row{
-  display:grid;grid-template-columns:22px 92px 1fr auto;gap:12px;align-items:baseline;
+  display:grid;grid-template-columns:22px 116px 1fr auto;gap:12px;align-items:baseline;
   width:100%;padding:11px 4px;border:0;border-bottom:1px solid var(--we-line-soft);
   background:none;text-align:left;font:inherit;color:var(--we-ink);
 }
 .we-ord-row:last-child{border-bottom:0}
 .we-ord-num{font-family:var(--we-serif);font-size:13px;color:var(--we-ink3)}
-.we-ord-time{font-family:var(--we-mono);font-size:13px;font-weight:500;color:var(--we-ink2);font-variant-numeric:tabular-nums}
+.we-ord-time{font-family:var(--we-mono);font-size:13px;font-weight:500;color:var(--we-ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .we-ord-name{font-family:var(--we-serif);font-size:16px;color:var(--we-ink)}
 .we-ord-tag{font-family:var(--we-mono);font-size:11.5px;color:var(--we-ink3);white-space:nowrap}
 button.we-ord-row{cursor:pointer;border-radius:8px;transition:background .15s}
@@ -945,7 +967,7 @@ button.we-ord-row .we-ord-name{color:var(--we-accent-text);font-weight:600}
 button.we-ord-row .we-ord-tag{color:var(--we-accent-text)}
 .we-ord-row.is-other .we-ord-name{color:var(--we-ink2)}
 .we-ord-row.is-highlight .we-ord-name{color:var(--we-accent-text)}
-@media(max-width:520px){.we-ord-row{grid-template-columns:18px 80px 1fr auto;gap:8px}.we-ord-time{font-size:12px}}
+@media(max-width:520px){.we-ord-row{grid-template-columns:18px 92px 1fr auto;gap:8px}.we-ord-time{font-size:12px}}
 
 /* ── 两场下划线切换栏 ── */
 .we-sess-tabs{
@@ -1605,39 +1627,76 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     if (!lbDiv || lbDiv.__weObserved) return;
     lbDiv.__weObserved = true;
 
+    var swPanel = hostEl.querySelector('.sw-panel');
+    var swTog = hostEl.querySelector('.sw-tog');
     var applying = false;
     var rafId = 0;
+    var revealRaf1 = 0;
+    var revealRaf2 = 0;
+    var revealTimer = 0;
+
+    function hasMarkers() {
+      return !!(songEntry.markers && songEntry.markers.length);
+    }
     function sync() {
       if (applying) return;
       applying = true;
       try { applyTransposeAnnotations(lbDiv, songEntry); } finally { applying = false; }
     }
     function scheduleSync() {
+      if (!hasMarkers()) return;
       cancelAnimationFrame(rafId);
       rafId = requestAnimationFrame(function () {
         rafId = requestAnimationFrame(sync);
       });
     }
+    function clearPendingReveal() {
+      cancelAnimationFrame(revealRaf1);
+      cancelAnimationFrame(revealRaf2);
+      clearTimeout(revealTimer);
+      revealRaf1 = 0;
+      revealRaf2 = 0;
+      revealTimer = 0;
+    }
+    function revealFittedScore() {
+      clearPendingReveal();
+      if (swPanel) swPanel.classList.remove('we-fitting');
+      if (hasMarkers()) sync();
+    }
 
-    sync();
+    if (swTog && swPanel) {
+      swTog.addEventListener('click', function () {
+        clearPendingReveal();
+        var willOpen = !swPanel.classList.contains('open');
+        if (willOpen) {
+          // 展开首帧先隐藏 .sw-page，等 YouthEngine 的 fitRows() 完成一次缩放后再淡入，避免未排版谱面闪跳
+          swPanel.classList.add('we-fitting');
+          revealRaf1 = requestAnimationFrame(function () {
+            revealRaf1 = 0;
+            revealRaf2 = requestAnimationFrame(function () {
+              revealRaf2 = 0;
+              revealFittedScore();
+            });
+          });
+          revealTimer = setTimeout(revealFittedScore, 150);
+        } else {
+          swPanel.classList.remove('we-fitting');
+        }
+      }, true);
+    }
+
     var obs = new MutationObserver(function (muts) {
-      if (applying) return;
-      var hasChild = false;
-      var hasAttr = false;
-      muts.forEach(function (m) {
-        if (m.type === 'attributes') hasAttr = true;
-        else if (Array.prototype.some.call(m.addedNodes, function (n) {
+      if (applying || !hasMarkers()) return;
+      if (swPanel && !swPanel.classList.contains('open')) return;
+      var changed = muts.some(function (m) {
+        if (m.type === 'attributes') return true;
+        return Array.prototype.some.call(m.addedNodes, function (n) {
           return n.nodeType === 1 && !n.classList.contains('we-line-badge-row') && !n.classList.contains('we-trans-hl');
-        })) hasChild = true;
+        });
       });
-      if (hasChild) sync();
-      if (hasChild || hasAttr) scheduleSync();
+      if (changed) scheduleSync();
     });
     obs.observe(lbDiv, { childList: true, attributes: true, attributeFilter: ['style'] });
-    var swPanel = hostEl.querySelector('.sw-panel');
-    if (swPanel) swPanel.addEventListener('transitionend', scheduleSync);
-    var swTog = hostEl.querySelector('.sw-tog');
-    if (swTog) swTog.addEventListener('click', scheduleSync);
     lbDiv.__weSyncBadges = scheduleSync;
   }
 
