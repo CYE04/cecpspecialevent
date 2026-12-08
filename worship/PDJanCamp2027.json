@@ -88,52 +88,14 @@
       "id": "w1",
       "label": "敬拜1 PD",
       "time": "14:00 – 14:30",
-      "note": "午餐后第一场敬拜（暂定 4 首）",
+      "note": "午餐后第一场敬拜（3 首）",
       "songs": [
         {
           "id": "womenhuanyingjunwangjianglin",
           "title": "我们欢迎君王降临",
+          "artist": "赞美之泉",
           "key": "F",
-          "order": [],
-          "legend": [],
-          "markers": []
-        },
-        {
-          "id": "woyaoquanxinzanmei",
-          "title": "我要全心赞美",
-          "key": "F",
-          "order": [],
-          "legend": [],
-          "markers": []
-        },
-        {
-          "id": "nengbuneng",
-          "title": "能不能",
-          "key": "G",
-          "order": [],
-          "legend": [],
-          "markers": []
-        },
-        {
-          "id": "yishengjingbaini",
-          "title": "一生敬拜你",
-          "key": "C",
-          "order": [],
-          "legend": [],
-          "markers": []
-        }
-      ]
-    },
-    {
-      "id": "w2",
-      "label": "敬拜2 PD",
-      "time": "15:25 – 15:55",
-      "note": "证道1 + 回应祷告后第二场敬拜（暂定 3 首）",
-      "songs": [
-        {
-          "id": "dianran",
-          "title": "点燃",
-          "key": "F",
+          "bpm": 70,
           "order": [],
           "legend": [],
           "markers": []
@@ -149,9 +111,61 @@
           "markers": []
         },
         {
-          "id": "ruluqiekemuxishui",
-          "title": "如鹿切慕溪水",
-          "key": "C",
+          "id": "dianran",
+          "title": "点燃",
+          "artist": "新店行道会",
+          "key": "F",
+          "bpm": 75,
+          "order": [],
+          "legend": [],
+          "markers": []
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "label": "敬拜2 PD",
+      "time": "15:25 – 15:55",
+      "note": "证道1 + 回应祷告后第二场敬拜（4 首 · 含《敬拜耶稣》+《圣洁归于你》串烧）",
+      "songs": [
+        {
+          "id": "zaizheli",
+          "title": "在这里",
+          "artist": "赞美之泉",
+          "key": "F",
+          "bpm": 150,
+          "order": [],
+          "legend": [],
+          "markers": []
+        },
+        {
+          "id": "jingbaiyesu",
+          "title": "敬拜耶稣",
+          "artist": "赞美之泉",
+          "key": "G",
+          "bpm": 70,
+          "note": "串烧接下一首《圣洁归于你》",
+          "order": [],
+          "legend": [],
+          "markers": []
+        },
+        {
+          "id": "shengjieguiyuni",
+          "title": "圣洁归于你",
+          "artist": "赞美之泉",
+          "key": "A",
+          "bpm": 72,
+          "note": "承接《敬拜耶稣》串烧",
+          "order": [],
+          "legend": [],
+          "markers": []
+        },
+        {
+          "id": "quanranweinishengminghe",
+          "title": "全然为你(生命河)",
+          "artist": "生命河灵粮堂",
+          "key": "F",
+          "bpm": 92,
           "order": [],
           "legend": [],
           "markers": []
