@@ -1,0 +1,162 @@
+{
+  "church": "基督教帕多瓦华人教会 · PD 敬拜服侍",
+  "title": "2027 一月营会",
+  "subtitle": "认识世界，拥抱天国",
+  "date": "2027年1月4日",
+  "dateIso": "2027-01-04",
+  "statusBadge": "歌单暂定",
+  "scheduleDayLabel": "1月4号 当日流程顺序",
+  "schedule": [
+    {
+      "time": "10:10 – 12:30",
+      "event": "报道 + 开幕式",
+      "emoji": "📋"
+    },
+    {
+      "time": "12:30 – 14:00",
+      "event": "午餐",
+      "emoji": "🍚"
+    },
+    {
+      "time": "14:00 – 14:30",
+      "event": "敬拜1 PD",
+      "emoji": "🎶",
+      "ref": { "type": "worship", "id": "w1" }
+    },
+    {
+      "time": "14:30 – 15:15",
+      "event": "证道 1",
+      "emoji": "📖"
+    },
+    {
+      "time": "15:15 – 15:25",
+      "event": "回应祷告",
+      "emoji": "🙏"
+    },
+    {
+      "time": "15:25 – 15:55",
+      "event": "敬拜2 PD",
+      "emoji": "🎶",
+      "ref": { "type": "worship", "id": "w2" }
+    },
+    {
+      "time": "15:55 – 16:40",
+      "event": "证道 2",
+      "emoji": "📖"
+    },
+    {
+      "time": "16:40 – 16:50",
+      "event": "回应祷告",
+      "emoji": "🙏"
+    },
+    {
+      "time": "16:50 – 17:00",
+      "event": "拍照留念",
+      "emoji": "📸",
+      "highlight": true
+    },
+    {
+      "time": "17:00 – 19:00",
+      "event": "小组分享 + 休息",
+      "emoji": "💬"
+    },
+    {
+      "time": "19:00 – 20:00",
+      "event": "晚餐",
+      "emoji": "🍽️"
+    },
+    {
+      "time": "20:00 – 20:30",
+      "event": "敬拜3 RN",
+      "emoji": "🎵",
+      "kind": "other-worship",
+      "badge": "RN"
+    },
+    {
+      "time": "20:30 – 21:30",
+      "event": "证道 3",
+      "emoji": "📖"
+    },
+    {
+      "time": "21:30 – 22:00",
+      "event": "小组分享",
+      "emoji": "💬"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "w1",
+      "label": "敬拜1 PD",
+      "time": "14:00 – 14:30",
+      "note": "午餐后第一场敬拜（暂定 4 首）",
+      "songs": [
+        {
+          "id": "womenhuanyingjunwangjianglin",
+          "title": "我们欢迎君王降临",
+          "key": "F",
+          "order": [],
+          "legend": [],
+          "markers": []
+        },
+        {
+          "id": "woyaoquanxinzanmei",
+          "title": "我要全心赞美",
+          "key": "F",
+          "order": [],
+          "legend": [],
+          "markers": []
+        },
+        {
+          "id": "nengbuneng",
+          "title": "能不能",
+          "key": "G",
+          "order": [],
+          "legend": [],
+          "markers": []
+        },
+        {
+          "id": "yishengjingbaini",
+          "title": "一生敬拜你",
+          "key": "C",
+          "order": [],
+          "legend": [],
+          "markers": []
+        }
+      ]
+    },
+    {
+      "id": "w2",
+      "label": "敬拜2 PD",
+      "time": "15:25 – 15:55",
+      "note": "证道1 + 回应祷告后第二场敬拜（暂定 3 首）",
+      "songs": [
+        {
+          "id": "dianran",
+          "title": "点燃",
+          "key": "F",
+          "order": [],
+          "legend": [],
+          "markers": []
+        },
+        {
+          "id": "zanmeizhongxinxinbuduanshengqi",
+          "title": "赞美中信心不断升起",
+          "artist": "赞美之泉",
+          "key": "C",
+          "bpm": 70,
+          "order": [],
+          "legend": [],
+          "markers": []
+        },
+        {
+          "id": "ruluqiekemuxishui",
+          "title": "如鹿切慕溪水",
+          "key": "C",
+          "order": [],
+          "legend": [],
+          "markers": []
+        }
+      ]
+    }
+  ]
+}
