@@ -53,6 +53,14 @@ window.WorshipEngine = {};
   var _sharedAudioCtx = null;
   var _stModulePromises = new WeakMap();
   var _stBlobUrlPromise = null;
+  var _undoStacks = new WeakMap(); // songEntry -> [{ type: 'marker'|'hl', ... }]
+
+  function pushUndo(songEntry, entry) {
+    if (!songEntry) return;
+    var stack = _undoStacks.get(songEntry);
+    if (!stack) { stack = []; _undoStacks.set(songEntry, stack); }
+    stack.push(entry);
+  }
   var _songHostCache = {};   // sessionId + ':' + idx + ':' + songId -> HTMLElement
   var _songScoreImgCache = {}; // songId -> scoreImg URL
   var _toastTimer = null;
@@ -1413,6 +1421,28 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
   }
 
   /* ══════════════ 荧光笔 + 标牌叠加层（支持点击 & 拖拽划线）══════════════ */
+  function getMarkerHls(m) {
+    var list = [];
+    if (m && Array.isArray(m.hls)) {
+      m.hls.forEach(function (h) {
+        if (h && Number(h.w) > 0 && Number(h.h) > 0) list.push(h);
+      });
+    }
+    if (m && m.hl && Number(m.hl.w) > 0 && Number(m.hl.h) > 0) {
+      list.push(m.hl);
+    }
+    return list;
+  }
+
+  function createHlBandEl(h, tone) {
+    var band = div('we-hl-band we-tone-' + tone);
+    band.style.left = (clamp(Number(h.x), 0, 0.98) * 100).toFixed(2) + '%';
+    band.style.top = (clamp(Number(h.y), 0, 0.98) * 100).toFixed(2) + '%';
+    band.style.width = (clamp(Number(h.w), 0.02, 0.98) * 100).toFixed(2) + '%';
+    band.style.height = (clamp(Number(h.h), 0.015, 0.20) * 100).toFixed(2) + '%';
+    return band;
+  }
+
   function renderScoreOverlays(stage, songEntry, onChanged) {
     var hlLayer = stage.querySelector('.we-hl-layer');
     if (!hlLayer) {
@@ -1432,24 +1462,35 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       var tone = partTone(m.tag);
       var base = normalizeBaseTag(m.tag);
 
-      if (m.hl && Number(m.hl.w) > 0 && Number(m.hl.h) > 0) {
-        var band = div('we-hl-band we-tone-' + tone);
+      function addBand(h, onRemove) {
+        var band = createHlBandEl(h, tone);
         band.dataset.tag = base;
-        band.style.left = (clamp(Number(m.hl.x), 0, 0.98) * 100).toFixed(2) + '%';
-        band.style.top = (clamp(Number(m.hl.y), 0, 0.98) * 100).toFixed(2) + '%';
-        band.style.width = (clamp(Number(m.hl.w), 0.02, 0.98) * 100).toFixed(2) + '%';
-        band.style.height = (clamp(Number(m.hl.h), 0.015, 0.20) * 100).toFixed(2) + '%';
         band.title = markMode ? '点击删除该处荧光笔' : '';
         band.addEventListener('click', function (e) {
           if (!markMode) return;
           e.preventDefault();
           e.stopPropagation();
-          delete m.hl;
+          onRemove();
           renderScoreOverlays(stage, songEntry, onChanged);
           if (onChanged) onChanged();
-          showToast('已清除「' + formatSectionTag(m.tag) + '」荧光笔');
+          showToast('已清除一处「' + formatSectionTag(m.tag) + '」荧光笔');
         });
         hlLayer.appendChild(band);
+      }
+
+      if (Array.isArray(m.hls)) {
+        m.hls.forEach(function (h, hIdx) {
+          if (!h || !(Number(h.w) > 0) || !(Number(h.h) > 0)) return;
+          addBand(h, function () {
+            m.hls.splice(hIdx, 1);
+            if (!m.hls.length) delete m.hls;
+          });
+        });
+      }
+      if (m.hl && Number(m.hl.w) > 0 && Number(m.hl.h) > 0) {
+        addBand(m.hl, function () {
+          delete m.hl;
+        });
       }
 
       var disp = formatSectionTag(m.tag);
@@ -1840,14 +1881,9 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         var mLayer = div('we-marker-layer');
         (s.markers || []).forEach(function (m) {
           var tone = partTone(m.tag);
-          if (m.hl && m.hl.w && m.hl.h) {
-            var band = div('we-hl-band we-tone-' + tone);
-            band.style.left = (clamp(Number(m.hl.x), 0, 0.98) * 100).toFixed(2) + '%';
-            band.style.top = (clamp(Number(m.hl.y), 0, 0.98) * 100).toFixed(2) + '%';
-            band.style.width = (clamp(Number(m.hl.w), 0.02, 0.98) * 100).toFixed(2) + '%';
-            band.style.height = (clamp(Number(m.hl.h), 0.015, 0.2) * 100).toFixed(2) + '%';
-            hlLayer.appendChild(band);
-          }
+          getMarkerHls(m).forEach(function (h) {
+            hlLayer.appendChild(createHlBandEl(h, tone));
+          });
           var badge = el('span', { class: 'we-marker we-tone-' + tone, text: formatSectionTag(m.tag) });
           badge.style.left = (clamp(Number(m.x) || 0.03, 0.01, 0.96) * 100).toFixed(2) + '%';
           badge.style.top = (clamp(Number(m.y) || 0.2, 0.02, 0.98) * 100).toFixed(2) + '%';
@@ -2087,19 +2123,33 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
       if (!Array.isArray(songEntry.markers)) songEntry.markers = [];
       var tag = String(selectedMarkTag || '').trim() || '主歌';
+      var newHl = { x: x, y: y, w: w, h: h };
       var found = null;
+      var bestDy = Infinity;
       for (var i = 0; i < songEntry.markers.length; i++) {
-        if (songEntry.markers[i].tag === tag) { found = songEntry.markers[i]; break; }
+        var curM = songEntry.markers[i];
+        if ((curM.tag || '').toLowerCase() === tag.toLowerCase()) {
+          var dy = Math.abs((Number(curM.y) || 0) - (y + h / 2));
+          if (dy < bestDy) { bestDy = dy; found = curM; }
+        }
       }
+      var createdMarker = false;
       if (!found) {
-        found = { tag: tag, x: 0.03, y: round3(clamp(y + h / 2, 0.03, 0.97)) };
+        found = { tag: tag, x: 0.03, y: round3(clamp(y + h / 2, 0.03, 0.97)), hls: [] };
         songEntry.markers.push(found);
+        createdMarker = true;
       }
-      found.hl = { x: x, y: y, w: w, h: h };
+      if (!Array.isArray(found.hls)) found.hls = [];
+      if (found.hl && Number(found.hl.w) > 0 && Number(found.hl.h) > 0) {
+        found.hls.push(found.hl);
+      }
+      delete found.hl;
+      found.hls.push(newHl);
+      pushUndo(songEntry, { type: 'hl', marker: found, hl: newHl, createdMarker: createdMarker });
 
       renderScoreOverlays(stage, songEntry, onChanged);
       if (onChanged) onChanged();
-      showToast('已用荧光笔划出「' + formatSectionTag(tag) + '」起唱歌词');
+      showToast('已用荧光笔划出「' + formatSectionTag(tag) + '」（可继续划多行）');
     }
 
     stage.addEventListener('pointerup', finishDrag);
@@ -2160,20 +2210,13 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
               if (!Array.isArray(songEntry.markers)) songEntry.markers = [];
 
               var tag = String(selectedMarkTag || '').trim() || '主歌';
-              var replaced = false;
-              for (var i = 0; i < songEntry.markers.length; i++) {
-                if (songEntry.markers[i].tag === tag) {
-                  songEntry.markers[i].x = x;
-                  songEntry.markers[i].y = y;
-                  replaced = true;
-                  break;
-                }
-              }
-              if (!replaced) songEntry.markers.push({ tag: tag, x: x, y: y });
+              var newMarker = { tag: tag, x: x, y: y };
+              songEntry.markers.push(newMarker);
+              pushUndo(songEntry, { type: 'marker', marker: newMarker });
 
               renderScoreOverlays(stage, songEntry, onChanged);
               if (onChanged) onChanged();
-              showToast((replaced ? '已移动' : '已标记') + '「' + formatSectionTag(tag) + '」');
+              showToast('已放置「' + formatSectionTag(tag) + '」标牌');
               return;
             }
 
@@ -2250,26 +2293,20 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
             if (!t) return false;
             return t.toLowerCase() === targetKey || formatSectionTag(t).toLowerCase() === targetZh;
           };
-          var targetBadge = null;
+          var matchedBadges = [];
           var badges = host.querySelectorAll('.we-marker');
           for (var i = 0; i < badges.length; i++) {
-            if (matchTag(badges[i].getAttribute('data-tag'))) {
-              targetBadge = badges[i];
-              break;
-            }
+            if (matchTag(badges[i].getAttribute('data-tag'))) matchedBadges.push(badges[i]);
           }
+          var matchedBands = [];
           var bands = host.querySelectorAll('.we-hl-band');
-          var targetBand = null;
           for (var j = 0; j < bands.length; j++) {
-            if (matchTag(bands[j].dataset.tag)) {
-              targetBand = bands[j];
-              break;
-            }
+            if (matchTag(bands[j].dataset.tag)) matchedBands.push(bands[j]);
           }
-          if (targetBand || targetBadge) {
-            (targetBand || targetBadge).scrollIntoView({ behavior: 'smooth', block: 'center' });
-            [targetBadge, targetBand].forEach(function (elm) {
-              if (!elm) return;
+          var targets = matchedBands.concat(matchedBadges);
+          if (targets.length) {
+            (matchedBands[0] || matchedBadges[0]).scrollIntoView({ behavior: 'smooth', block: 'center' });
+            targets.forEach(function (elm) {
               elm.classList.remove('pulse');
               void elm.offsetWidth;
               elm.classList.add('pulse');
@@ -2334,9 +2371,9 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       if (songEntry.pending) {
         tipEl.textContent = '本首暂缺歌谱文件，可先编辑上方顺序并复制 JSON。';
       } else if (markTool === 'hl') {
-        tipEl.textContent = '按住并横向拖动鼠标/手指，用荧光笔划出「' + formatSectionTag(selectedMarkTag) + '」起唱歌词；点击已有荧光笔可清除。';
+        tipEl.textContent = '按住并横向拖动鼠标/手指，用荧光笔划出「' + formatSectionTag(selectedMarkTag) + '」歌词（可连续划多行）；点击已有荧光笔可清除。';
       } else {
-        tipEl.textContent = '点击下方简谱放置或移动「' + formatSectionTag(selectedMarkTag) + '」标牌；点击已有标牌可删除。';
+        tipEl.textContent = '点击下方简谱放置「' + formatSectionTag(selectedMarkTag) + '」标牌（可同一段落放多处）；点击已有标牌可删除。';
       }
     }
 
@@ -2474,6 +2511,32 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     if (!songEntry.pending) {
       var undoBtn = el('button', { class: 'we-mark-act', type: 'button', text: '撤销' });
       undoBtn.addEventListener('click', function () {
+        var stack = _undoStacks.get(songEntry);
+        while (stack && stack.length) {
+          var op = stack.pop();
+          if (op.type === 'hl' && op.marker && Array.isArray(op.marker.hls)) {
+            var hi = op.marker.hls.indexOf(op.hl);
+            if (hi >= 0) {
+              op.marker.hls.splice(hi, 1);
+              if (!op.marker.hls.length) delete op.marker.hls;
+              if (op.createdMarker && !op.marker.hls && !op.marker.hl && Array.isArray(songEntry.markers)) {
+                var mi = songEntry.markers.indexOf(op.marker);
+                if (mi >= 0) songEntry.markers.splice(mi, 1);
+              }
+              onSyncHost();
+              showToast('已撤销一处「' + formatSectionTag(op.marker.tag) + '」荧光笔');
+              return;
+            }
+          } else if (op.type === 'marker' && Array.isArray(songEntry.markers)) {
+            var idx = songEntry.markers.indexOf(op.marker);
+            if (idx >= 0) {
+              songEntry.markers.splice(idx, 1);
+              onSyncHost();
+              showToast('已撤销「' + formatSectionTag(op.marker.tag) + '」标牌');
+              return;
+            }
+          }
+        }
         if (songEntry.markers && songEntry.markers.length) {
           var removed = songEntry.markers.pop();
           onSyncHost();
@@ -2483,6 +2546,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       var clearBtn = el('button', { class: 'we-mark-act', type: 'button', text: '清空标注' });
       clearBtn.addEventListener('click', function () {
         songEntry.markers = [];
+        _undoStacks.delete(songEntry);
         onSyncHost();
         showToast('已清空本首图上标注');
       });
