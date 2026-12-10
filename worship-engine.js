@@ -41,6 +41,7 @@ window.WorshipEngine = {};
   var markMode = /[?&]mark=1(?:&|$)/.test(location.search);
   var markTool = 'marker';      // 'marker' | 'hl'
   var selectedMarkTag = 'A';
+  var customMarkTags = [];
   var focusMode = false;
 
   var labelMode = (function () {
@@ -1099,6 +1100,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
   padding:5px 9px;border-radius:8px;border:1px solid var(--we-line);
   background:var(--we-elev);color:var(--we-ink);font:inherit;font-size:12.5px;
 }
+.we-mark-input.is-active{border-color:var(--we-accent);box-shadow:0 0 0 2px var(--we-accent-soft)}
 .we-mark-input.short{width:112px}
 .we-mark-input.order-in{flex:1;min-width:180px}
 .we-mark-act{
@@ -2098,7 +2100,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       }
 
       if (!Array.isArray(songEntry.markers)) songEntry.markers = [];
-      var tag = normalizeBaseTag(selectedMarkTag) || 'A';
+      var tag = String(selectedMarkTag || '').trim() || 'A';
       var found = null;
       for (var i = 0; i < songEntry.markers.length; i++) {
         if (songEntry.markers[i].tag === tag) { found = songEntry.markers[i]; break; }
@@ -2171,7 +2173,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
               var y = round3(clamp((e.clientY - rect.top) / rect.height, 0.02, 0.98));
               if (!Array.isArray(songEntry.markers)) songEntry.markers = [];
 
-              var tag = normalizeBaseTag(selectedMarkTag) || 'A';
+              var tag = String(selectedMarkTag || '').trim() || 'A';
               var replaced = false;
               for (var i = 0; i < songEntry.markers.length; i++) {
                 if (songEntry.markers[i].tag === tag) {
@@ -2391,36 +2393,103 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       r2.appendChild(btnHlTool);
 
       r2.appendChild(el('span', { class: 'we-mark-lbl', text: '段落:' }));
+      var tagListWrap = div('we-mark-row');
+      tagListWrap.style.display = 'inline-flex';
       var tagButtons = [];
-      DEFAULT_TAGS.forEach(function (t) {
-        var btn = el('button', {
-          class: 'we-tag-btn we-tone-' + partTone(t) + (selectedMarkTag === t ? ' on' : ''),
-          type: 'button',
-          text: formatSectionTag(t)
-        });
-        btn.addEventListener('click', function () {
-          selectedMarkTag = t;
-          tagButtons.forEach(function (b) { b.classList.toggle('on', b === btn); });
-          updateTip();
-        });
-        tagButtons.push(btn);
-        r2.appendChild(btn);
-      });
-
+      var tagButtonKeys = Object.create(null);
       var customInput = el('input', {
         class: 'we-mark-input short',
         type: 'text',
         placeholder: '自定义如 A2'
       });
-      customInput.addEventListener('change', function () {
-        var v = normalizeBaseTag(customInput.value);
-        if (!v) return;
-        selectedMarkTag = v;
-        tagButtons.forEach(function (b) { b.classList.remove('on'); });
-        updateTip();
+      var addCustomBtn = el('button', { class: 'we-mark-act', type: 'button', text: '+ 添加' });
+
+      function syncTagActiveUi(fromCustomInput) {
+        var curLow = String(selectedMarkTag || '').trim().toLowerCase();
+        tagButtons.forEach(function (b) {
+          b.classList.toggle('on', !fromCustomInput && (b.dataset.tagVal || '').toLowerCase() === curLow);
+        });
+        customInput.classList.toggle('is-active', !!fromCustomInput);
+      }
+
+      function appendTagButton(tagVal) {
+        var clean = String(tagVal || '').trim();
+        if (!clean) return null;
+        var low = clean.toLowerCase();
+        if (tagButtonKeys[low]) return tagButtonKeys[low];
+
+        var btn = el('button', {
+          class: 'we-tag-btn we-tone-' + partTone(clean),
+          type: 'button',
+          text: formatSectionTag(clean)
+        });
+        btn.dataset.tagVal = clean;
+        btn.addEventListener('click', function () {
+          selectedMarkTag = clean;
+          syncTagActiveUi(false);
+          updateTip();
+        });
+        tagButtonKeys[low] = btn;
+        tagButtons.push(btn);
+        tagListWrap.appendChild(btn);
+        return btn;
+      }
+
+      DEFAULT_TAGS.forEach(appendTagButton);
+      customMarkTags.forEach(appendTagButton);
+      (songEntry.markers || []).forEach(function (m) {
+        if (m && m.tag) appendTagButton(String(m.tag).trim());
       });
+      (songEntry.order || []).forEach(function (step) {
+        var base = normalizeBaseTag(step);
+        if (base) appendTagButton(base);
+      });
+      if (selectedMarkTag) appendTagButton(selectedMarkTag);
+      r2.appendChild(tagListWrap);
+
+      function applyCustomTyping() {
+        var raw = String(customInput.value || '').trim();
+        if (!raw) {
+          customInput.classList.remove('is-active');
+          return;
+        }
+        selectedMarkTag = raw;
+        syncTagActiveUi(true);
+        updateTip();
+      }
+
+      function commitCustomTag() {
+        var raw = String(customInput.value || '').trim();
+        if (!raw) {
+          customInput.focus();
+          showToast('请先输入段落名称，如 A2 或 间奏');
+          return;
+        }
+        var exists = customMarkTags.some(function (t) { return t.toLowerCase() === raw.toLowerCase(); });
+        if (!exists) customMarkTags.push(raw);
+        appendTagButton(raw);
+        selectedMarkTag = raw;
+        customInput.value = '';
+        syncTagActiveUi(false);
+        updateTip();
+        showToast('已选用自定义段落「' + formatSectionTag(raw) + '」');
+      }
+
+      customInput.addEventListener('input', applyCustomTyping);
+      customInput.addEventListener('focus', applyCustomTyping);
+      customInput.addEventListener('click', applyCustomTyping);
+      customInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          commitCustomTag();
+        }
+      });
+      addCustomBtn.addEventListener('click', commitCustomTag);
+
       r2.appendChild(customInput);
+      r2.appendChild(addCustomBtn);
       bar.appendChild(r2);
+      syncTagActiveUi(false);
     }
 
     var r3 = div('we-mark-row');
