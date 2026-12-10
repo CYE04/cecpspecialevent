@@ -40,17 +40,9 @@ window.WorshipEngine = {};
 
   var markMode = /[?&]mark=1(?:&|$)/.test(location.search);
   var markTool = 'marker';      // 'marker' | 'hl'
-  var selectedMarkTag = 'A';
+  var selectedMarkTag = '主歌';
   var customMarkTags = [];
   var focusMode = false;
-
-  var labelMode = (function () {
-    try {
-      var saved = localStorage.getItem('we-label-mode');
-      if (saved === 'abc' || saved === 'zh' || saved === 'vcb') return saved;
-    } catch (_) {}
-    return 'abc';
-  })();
 
   var darkScoreMode = (function () {
     try { return localStorage.getItem('we-dark-score') === '1'; } catch (_) {}
@@ -100,7 +92,7 @@ window.WorshipEngine = {};
     }
   };
 
-  var DEFAULT_TAGS = ['Intro', 'A', 'Pre', 'B', 'C', 'Outro'];
+  var DEFAULT_TAGS = ['前奏', '主歌', '导歌', '副歌', '桥段', '间奏', '尾奏'];
   var DYN_CLASSES = [
     { re: /^(轻柔|柔和|弱|极弱)/, cls: 'dyn-soft' },
     { re: /^(中等|中)/, cls: 'dyn-mid' },
@@ -157,28 +149,30 @@ window.WorshipEngine = {};
     if (/^(pre|导歌|副歌前)/.test(low)) return { kind: 'pre', suffix: suffix };
     if (/^(c\b|c\d|bridge|桥段|过门)/.test(low)) return { kind: 'c', suffix: suffix };
     if (/^(b\b|b\d|chorus|副歌)/.test(low)) return { kind: 'b', suffix: suffix };
-    if (/^(tag|ending|尾声|祷告|祈祷)/.test(low)) return { kind: 'tag', suffix: suffix };
+    if (/^(tag|ending|尾声)/.test(low)) return { kind: 'tag', suffix: suffix };
+    if (/^(祷告|祈祷)/.test(low)) return { kind: 'custom', tone: 'tag', suffix: '', raw: s };
     if (/^(a\b|a\d|v\b|v\d|verse|主歌)/.test(low)) return { kind: 'a', suffix: suffix };
     return { kind: 'custom', suffix: '', raw: s };
   }
 
   function partTone(raw) {
-    var k = classifyTag(raw).kind;
+    var info = classifyTag(raw);
+    if (info.tone) return info.tone;
+    var k = info.kind;
     if (k === 'intro' || k === 'inter' || k === 'outro') return 'intro';
     if (k === 'custom') return 'a';
     return k;
   }
 
-  function formatSectionTag(raw, mode) {
+  var ZH_TAG_MAP = {
+    intro: '前奏', inter: '间奏', outro: '尾奏',
+    a: '主歌', pre: '导歌', b: '副歌', c: '桥段', tag: '尾声'
+  };
+
+  function formatSectionTag(raw) {
     var parsed = parseOrderToken(raw);
     var info = classifyTag(parsed.base);
-    var m = mode || labelMode;
-    var map = {
-      abc:   { intro: 'Intro', inter: 'Inter', outro: 'Outro', a: 'A',    pre: 'Pre', b: 'B',    c: 'C',    tag: 'Tag' },
-      zh:    { intro: '前奏',  inter: '间奏',  outro: '尾奏',  a: '主歌', pre: '导歌', b: '副歌', c: '桥段', tag: '尾声' },
-      vcb:   { intro: 'Intro', inter: 'Inter', outro: 'Outro', a: 'V',    pre: 'Pre', b: 'C',    c: 'B',    tag: 'Tag' }
-    }[m] || {};
-    var label = info.kind === 'custom' ? info.raw : ((map[info.kind] || parsed.base) + (info.suffix || ''));
+    var label = info.kind === 'custom' ? info.raw : ((ZH_TAG_MAP[info.kind] || parsed.base) + (info.suffix || ''));
     return label + (parsed.repeat || '');
   }
 
@@ -1030,14 +1024,6 @@ button.we-ord-row .we-ord-tag{color:var(--we-accent-text)}
   background:var(--we-accent-soft);color:var(--we-ink);font-size:12px;font-weight:500;
 }
 .we-note-dot{width:6px;height:6px;border-radius:50%;background:var(--we-accent);flex:0 0 auto}
-.we-label-seg{
-  display:inline-flex;border:1px solid var(--we-line);border-radius:8px;overflow:hidden;background:var(--we-sunken);
-}
-.we-label-seg button{
-  border:0;background:none;color:var(--we-ink2);font:inherit;font-size:11.5px;font-weight:600;
-  padding:2px 8px;cursor:pointer;transition:all .14s;
-}
-.we-label-seg button.active{background:var(--we-elev);color:var(--we-ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .we-mark-toggle{
   margin-left:auto;border:1px solid var(--we-line);background:transparent;color:var(--we-ink2);
   font:inherit;font-size:12px;font-weight:600;padding:3px 10px;border-radius:8px;cursor:pointer;transition:all .15s;
@@ -2100,7 +2086,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       }
 
       if (!Array.isArray(songEntry.markers)) songEntry.markers = [];
-      var tag = String(selectedMarkTag || '').trim() || 'A';
+      var tag = String(selectedMarkTag || '').trim() || '主歌';
       var found = null;
       for (var i = 0; i < songEntry.markers.length; i++) {
         if (songEntry.markers[i].tag === tag) { found = songEntry.markers[i]; break; }
@@ -2173,7 +2159,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
               var y = round3(clamp((e.clientY - rect.top) / rect.height, 0.02, 0.98));
               if (!Array.isArray(songEntry.markers)) songEntry.markers = [];
 
-              var tag = String(selectedMarkTag || '').trim() || 'A';
+              var tag = String(selectedMarkTag || '').trim() || '主歌';
               var replaced = false;
               for (var i = 0; i < songEntry.markers.length; i++) {
                 if (songEntry.markers[i].tag === tag) {
@@ -2210,7 +2196,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
   }
 
   /* ══════════════ 吸顶编曲顺序条（原地更新 DOM，保持 sticky 稳固）══════════════ */
-  function fillOrderSticky(sticky, songEntry, onToggleMarkMode, onChangeLabelMode) {
+  function fillOrderSticky(sticky, songEntry, onToggleMarkMode) {
     sticky.innerHTML = '';
     var order = songEntry.order || [];
     var legend = normalizeLegendList(songEntry.legend);
@@ -2218,32 +2204,17 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     var hasAnyMark = !!(order.length || legend.length || markers.length || markMode);
 
     var head = div('we-order-head');
-    head.appendChild(el('span', { class: 'we-order-title', text: 'ORDER · 演唱顺序' }));
+    head.appendChild(el('span', { class: 'we-order-title', text: '演唱顺序' }));
 
-    if (hasAnyMark) {
-      // 3 式段落名称切换（A/B/C | 主歌/副歌 | V/C/B）
-      var seg = div('we-label-seg');
-      [
-        { id: 'abc', text: 'A/B/C' },
-        { id: 'zh',  text: '主歌/副歌' },
-        { id: 'vcb', text: 'V/C/B' }
-      ].forEach(function (opt) {
-        var b = el('button', {
-          type: 'button',
-          class: labelMode === opt.id ? 'active' : '',
-          text: opt.text
-        });
-        b.addEventListener('click', function () { onChangeLabelMode(opt.id); });
-        seg.appendChild(b);
-      });
-      head.appendChild(seg);
-    } else if (songEntry.note) {
-      head.appendChild(el('span', { class: 'we-note-pill' }, [
-        el('span', { class: 'we-note-dot' }),
-        document.createTextNode(songEntry.note)
-      ]));
-    } else {
-      head.appendChild(el('span', { class: 'we-order-empty', text: '演唱顺序待定' }));
+    if (!hasAnyMark) {
+      if (songEntry.note) {
+        head.appendChild(el('span', { class: 'we-note-pill' }, [
+          el('span', { class: 'we-note-dot' }),
+          document.createTextNode(songEntry.note)
+        ]));
+      } else {
+        head.appendChild(el('span', { class: 'we-order-empty', text: '演唱顺序待定' }));
+      }
     }
 
     var markBtn = el('button', {
@@ -2272,10 +2243,17 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         pill.addEventListener('click', function () {
           var host = ROOT.querySelector('.we-song-panel.is-active .we-song-host');
           if (!host) return;
+          var targetKey = p.base.toLowerCase();
+          var targetZh = formatSectionTag(p.base).toLowerCase();
+          var matchTag = function (tagStr) {
+            var t = String(tagStr || '').trim();
+            if (!t) return false;
+            return t.toLowerCase() === targetKey || formatSectionTag(t).toLowerCase() === targetZh;
+          };
           var targetBadge = null;
           var badges = host.querySelectorAll('.we-marker');
           for (var i = 0; i < badges.length; i++) {
-            if ((badges[i].getAttribute('data-tag') || '').toLowerCase() === p.base.toLowerCase()) {
+            if (matchTag(badges[i].getAttribute('data-tag'))) {
               targetBadge = badges[i];
               break;
             }
@@ -2283,7 +2261,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
           var bands = host.querySelectorAll('.we-hl-band');
           var targetBand = null;
           for (var j = 0; j < bands.length; j++) {
-            if ((bands[j].dataset.tag || '').toLowerCase() === p.base.toLowerCase()) {
+            if (matchTag(bands[j].dataset.tag)) {
               targetBand = bands[j];
               break;
             }
@@ -2336,7 +2314,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       class: 'we-mark-input order-in',
       type: 'text',
       value: (songEntry.order || []).join(' → '),
-      placeholder: '例如: Intro 轻柔 → A 中等 → B×2 强 → C 强烈'
+      placeholder: '例如: 前奏 轻柔 → 主歌 中等 → 副歌×2 强 → 桥段 强烈'
     });
     function applyOrder() {
       songEntry.order = parseOrderInput(orderInput.value);
@@ -2400,7 +2378,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       var customInput = el('input', {
         class: 'we-mark-input short',
         type: 'text',
-        placeholder: '自定义如 A2'
+        placeholder: '自定义如 主歌2'
       });
       var addCustomBtn = el('button', { class: 'we-mark-act', type: 'button', text: '+ 添加' });
 
@@ -2462,7 +2440,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         var raw = String(customInput.value || '').trim();
         if (!raw) {
           customInput.focus();
-          showToast('请先输入段落名称，如 A2 或 间奏');
+          showToast('请先输入段落名称，如 主歌2 或 祷告');
           return;
         }
         var exists = customMarkTags.some(function (t) { return t.toLowerCase() === raw.toLowerCase(); });
@@ -2742,14 +2720,6 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
           markMode = !markMode;
           syncOrderAndMarkUI();
           syncActiveHost();
-        },
-        function (nextMode) {
-          labelMode = nextMode;
-          try { localStorage.setItem('we-label-mode', labelMode); } catch (_) {}
-          syncOrderAndMarkUI();
-          syncActiveHost();
-          var lb = curHost.querySelector('.sw-lb');
-          if (lb && lb.__weSyncBadges) lb.__weSyncBadges();
         }
       );
 
