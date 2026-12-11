@@ -96,6 +96,7 @@
           "artist": "赞美之泉",
           "key": "F",
           "bpm": 70,
+          "notesImg": "worship/notes/womenhuanyingjunwangjianglin.png",
           "order": [],
           "legend": [
             { "tag": "副歌", "text": "我们欢迎" },
@@ -129,6 +130,7 @@
           "artist": "赞美之泉",
           "key": "C",
           "bpm": 70,
+          "notesImg": "worship/notes/zanmeizhongxinxinbuduanshengqi.png",
           "order": [],
           "legend": [
             { "tag": "副歌", "text": "赞美中，信心不断升起" }
@@ -151,6 +153,7 @@
           "artist": "新店行道会",
           "key": "F",
           "bpm": 75,
+          "notesImg": "worship/notes/dianran.png",
           "order": [],
           "legend": [
             { "tag": "副歌", "text": "求你点燃" },
@@ -192,6 +195,7 @@
           "artist": "赞美之泉",
           "key": "F",
           "bpm": 150,
+          "notesImg": "worship/notes/zaizheli.png",
           "order": [],
           "legend": [
             { "tag": "副歌", "text": "在这里，在这里" },
@@ -226,6 +230,7 @@
           "key": "G",
           "bpm": 70,
           "note": "串烧接下一首《圣洁归于你》",
+          "notesImg": "worship/notes/jingbaiyesu.png",
           "order": [],
           "legend": [
             { "tag": "副歌", "text": "敬拜耶稣!" },
@@ -259,6 +264,7 @@
           "key": "A",
           "bpm": 72,
           "note": "承接《敬拜耶稣》串烧",
+          "notesImg": "worship/notes/shengjieguiyuni.png",
           "order": [],
           "legend": [
             { "tag": "副歌", "text": "圣洁圣洁归于你" },
@@ -293,6 +299,7 @@
           "artist": "生命河灵粮堂",
           "key": "F",
           "bpm": 92,
+          "notesImg": "worship/notes/quanranweinishengminghe.png",
           "order": [],
           "legend": [
             { "tag": "副歌", "text": "我生命气" }

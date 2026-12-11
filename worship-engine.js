@@ -58,6 +58,10 @@ window.WorshipEngine = {};
     try { return localStorage.getItem('we-dark-score') === '1'; } catch (_) {}
     return false;
   })();
+  var showNotesMode = (function () {
+    try { return localStorage.getItem('we-show-notes') !== '0'; } catch (_) {}
+    return true;
+  })();
 
   var _yePromise = null;
   var _sharedAudioCtx = null;
@@ -1194,7 +1198,8 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 .we-ap-preset.active{background:var(--we-ctrl-bg);color:var(--we-ctrl-fg);border-color:transparent}
 .we-ap-notice{margin:0;font-size:11.5px;color:var(--we-gold);line-height:1.5}
 
-/* ── 简谱暗色开关 + 荧光笔 + 标牌 ── */
+/* ── 简谱暗色开关 + 手写笔记叠加 + 荧光笔 + 标牌 ── */
+.we-score-top-acts{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px}
 .we-score-dark-btn{
   border:1px solid var(--we-line);background:transparent;color:var(--we-ink2);
   font:inherit;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:6px;cursor:pointer;
@@ -1202,6 +1207,13 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 .we-score-dark-btn.on{background:var(--we-ctrl-bg);color:var(--we-ctrl-fg);border-color:transparent}
 .we-score-stage{position:relative;display:block;width:100%;user-select:none}
 .we-score-stage.is-dark-score img{filter:invert(.92) hue-rotate(180deg) contrast(1.06)}
+.we-score-stage .we-notes-overlay{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;object-fit:fill;
+  pointer-events:none!important;z-index:4;border-radius:inherit;box-shadow:none!important;
+  transition:opacity .15s ease;
+}
+.we-score-stage.is-notes-hidden .we-notes-overlay{opacity:0;visibility:hidden}
 .we-score-stage.is-marking{outline:1.5px dashed var(--we-line-strong);outline-offset:2px}
 .we-score-stage.is-marking.tool-marker img{cursor:crosshair!important}
 .we-score-stage.is-marking.tool-hl img{cursor:text!important}
@@ -1759,6 +1771,51 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
   var _onGallerySyncSong = null;
 
+  function resolveNotesImgUrl(songEntry) {
+    if (!songEntry || !songEntry.notesImg) return null;
+    var raw = String(songEntry.notesImg).trim();
+    if (!raw) return null;
+    var base = /^https?:\/\//i.test(raw) ? raw : (WE_BASE + '/' + raw.replace(/^\.?\//, ''));
+    return base.indexOf('?') >= 0 ? base : (base + '?v=20261212-pretty');
+  }
+
+  function ensureNotesOverlay(stage, songEntry) {
+    if (!stage) return;
+    Array.prototype.forEach.call(stage.querySelectorAll('.we-notes-overlay'), function (n) {
+      n.parentNode.removeChild(n);
+    });
+    stage.classList.toggle('is-notes-hidden', !showNotesMode);
+    var url = resolveNotesImgUrl(songEntry);
+    if (!url) return;
+    var ov = el('img', {
+      class: 'we-notes-overlay',
+      src: url,
+      alt: '',
+      'aria-hidden': 'true'
+    });
+    var hlLayer = stage.querySelector('.we-hl-layer');
+    var mLayer = stage.querySelector('.we-marker-layer');
+    if (mLayer) stage.insertBefore(ov, mLayer);
+    else if (hlLayer && hlLayer.nextSibling) stage.insertBefore(ov, hlLayer.nextSibling);
+    else stage.appendChild(ov);
+  }
+
+  function syncNotesButtons() {
+    Array.prototype.forEach.call(document.querySelectorAll('.we-score-stage'), function (st) {
+      st.classList.toggle('is-notes-hidden', !showNotesMode);
+    });
+    Array.prototype.forEach.call(document.querySelectorAll('.we-notes-btn'), function (b) {
+      b.classList.toggle('on', showNotesMode);
+      b.textContent = b.dataset.shortLabel ? (showNotesMode ? '笔记开' : '笔记关') : (showNotesMode ? '编曲笔记 开' : '编曲笔记 关');
+    });
+  }
+
+  function toggleShowNotes() {
+    showNotesMode = !showNotesMode;
+    try { localStorage.setItem('we-show-notes', showNotesMode ? '1' : '0'); } catch (_) {}
+    syncNotesButtons();
+  }
+
   function resolveSongScoreImg(songEntry) {
     if (!songEntry) return Promise.resolve(null);
     if (songEntry.scoreImg) return Promise.resolve(songEntry.scoreImg);
@@ -1767,7 +1824,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     var keys = Object.keys(_songHostCache);
     for (var i = 0; i < keys.length; i++) {
       if (keys[i].slice(-songEntry.id.length - 1) === ':' + songEntry.id) {
-        var cachedImg = _songHostCache[keys[i]].querySelector('.sw-score img');
+        var cachedImg = _songHostCache[keys[i]].querySelector('.sw-score img:not(.we-notes-overlay)');
         if (cachedImg && (cachedImg.currentSrc || cachedImg.src)) {
           _songScoreImgCache[songEntry.id] = cachedImg.currentSrc || cachedImg.src;
           return Promise.resolve(_songScoreImgCache[songEntry.id]);
@@ -1805,6 +1862,17 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     var orderEl = div('we-gal-order');
     var actsEl = div('we-gal-acts');
 
+    var hasAnyNotes = songs.some(function (x) { return !!resolveNotesImgUrl(x); });
+    if (hasAnyNotes) {
+      var galNotesBtn = el('button', {
+        class: 'we-score-dark-btn we-notes-btn' + (showNotesMode ? ' on' : ''),
+        type: 'button',
+        text: showNotesMode ? '笔记开' : '笔记关'
+      });
+      galNotesBtn.dataset.shortLabel = '1';
+      galNotesBtn.addEventListener('click', toggleShowNotes);
+      actsEl.appendChild(galNotesBtn);
+    }
     var darkBtn = el('button', {
       class: 'we-score-dark-btn' + (darkScoreMode ? ' on' : ''),
       type: 'button',
@@ -1903,7 +1971,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         ph.appendChild(el('span', { class: 'we-pending-note', text: s.pendingNote || '暂缺歌谱文件' }));
         zb.appendChild(ph);
       } else {
-        var stage = div('we-score-stage' + (darkScoreMode ? ' is-dark-score' : ''));
+        var stage = div('we-score-stage' + (darkScoreMode ? ' is-dark-score' : '') + (showNotesMode ? '' : ' is-notes-hidden'));
         var img = el('img', { alt: s.title || '简谱' });
         var hlLayer = div('we-hl-layer');
         var mLayer = div('we-marker-layer');
@@ -1920,6 +1988,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         stage.appendChild(img);
         stage.appendChild(hlLayer);
         stage.appendChild(mLayer);
+        ensureNotesOverlay(stage, s);
         zb.appendChild(stage);
 
         resolveSongScoreImg(s).then(function (url) {
@@ -1944,7 +2013,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       Array.prototype.forEach.call(document.querySelectorAll('.we-score-stage'), function (st) {
         st.classList.toggle('is-dark-score', darkScoreMode);
       });
-      Array.prototype.forEach.call(ROOT.querySelectorAll('.we-score-dark-btn'), function (b) {
+      Array.prototype.forEach.call(ROOT.querySelectorAll('.we-score-dark-btn:not(.we-notes-btn)'), function (b) {
         b.classList.toggle('on', darkScoreMode);
         b.textContent = darkScoreMode ? '亮色谱面' : '暗色谱面';
       });
@@ -2191,29 +2260,45 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
   function attachScoreAnnotations(hostEl, songEntry, onChanged) {
     var scoreBox = hostEl.querySelector('.sw-score');
     if (scoreBox) {
-      // 在简谱标题栏注入「暗色谱面」舞台反色开关
+      // 在简谱标题栏注入「手写笔记」与「暗色谱面」开关
       var scoreTop = scoreBox.querySelector('.sw-score-top');
-      if (scoreTop && !scoreTop.querySelector('.we-score-dark-btn')) {
-        var darkBtn = el('button', {
-          class: 'we-score-dark-btn' + (darkScoreMode ? ' on' : ''),
-          type: 'button',
-          text: darkScoreMode ? '亮色谱面' : '暗色谱面'
-        });
-        darkBtn.addEventListener('click', function () {
-          darkScoreMode = !darkScoreMode;
-          try { localStorage.setItem('we-dark-score', darkScoreMode ? '1' : '0'); } catch (_) {}
-          Array.prototype.forEach.call(ROOT.querySelectorAll('.we-score-stage'), function (st) {
-            st.classList.toggle('is-dark-score', darkScoreMode);
+      if (scoreTop) {
+        var topActs = scoreTop.querySelector('.we-score-top-acts');
+        if (!topActs) {
+          topActs = div('we-score-top-acts');
+          scoreTop.insertBefore(topActs, scoreTop.lastElementChild);
+        }
+        if (resolveNotesImgUrl(songEntry) && !topActs.querySelector('.we-notes-btn')) {
+          var notesBtn = el('button', {
+            class: 'we-score-dark-btn we-notes-btn' + (showNotesMode ? ' on' : ''),
+            type: 'button',
+            text: showNotesMode ? '编曲笔记 开' : '编曲笔记 关'
           });
-          Array.prototype.forEach.call(ROOT.querySelectorAll('.we-score-dark-btn'), function (b) {
-            b.classList.toggle('on', darkScoreMode);
-            b.textContent = darkScoreMode ? '亮色谱面' : '暗色谱面';
+          notesBtn.addEventListener('click', toggleShowNotes);
+          topActs.appendChild(notesBtn);
+        }
+        if (!topActs.querySelector('.we-score-dark-btn:not(.we-notes-btn)')) {
+          var darkBtn = el('button', {
+            class: 'we-score-dark-btn' + (darkScoreMode ? ' on' : ''),
+            type: 'button',
+            text: darkScoreMode ? '亮色谱面' : '暗色谱面'
           });
-        });
-        scoreTop.insertBefore(darkBtn, scoreTop.lastElementChild);
+          darkBtn.addEventListener('click', function () {
+            darkScoreMode = !darkScoreMode;
+            try { localStorage.setItem('we-dark-score', darkScoreMode ? '1' : '0'); } catch (_) {}
+            Array.prototype.forEach.call(ROOT.querySelectorAll('.we-score-stage'), function (st) {
+              st.classList.toggle('is-dark-score', darkScoreMode);
+            });
+            Array.prototype.forEach.call(ROOT.querySelectorAll('.we-score-dark-btn:not(.we-notes-btn)'), function (b) {
+              b.classList.toggle('on', darkScoreMode);
+              b.textContent = darkScoreMode ? '亮色谱面' : '暗色谱面';
+            });
+          });
+          topActs.appendChild(darkBtn);
+        }
       }
 
-      var img = scoreBox.querySelector('img');
+      var img = scoreBox.querySelector('img:not(.we-notes-overlay)');
       if (img) {
         var stage = img.closest('.we-score-stage');
         if (!stage) {
@@ -2260,6 +2345,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         stage.classList.toggle('tool-hl', markMode && markTool === 'hl');
         stage.classList.toggle('is-dark-score', darkScoreMode);
         renderScoreOverlays(stage, songEntry, onChanged);
+        ensureNotesOverlay(stage, songEntry);
       }
     }
 
@@ -2627,8 +2713,9 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     if (songEntry.scoreImg) {
       var scoreBox = div('sw-score');
       scoreBox.style.marginTop = '16px';
-      var stage = div('we-score-stage');
+      var stage = div('we-score-stage' + (darkScoreMode ? ' is-dark-score' : '') + (showNotesMode ? '' : ' is-notes-hidden'));
       stage.appendChild(el('img', { src: songEntry.scoreImg, alt: songEntry.title || '简谱' }));
+      ensureNotesOverlay(stage, songEntry);
       scoreBox.appendChild(stage);
       box.appendChild(scoreBox);
     }
