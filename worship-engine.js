@@ -23,7 +23,17 @@ var WE_BASE = (function () {
   return 'https://cye04.github.io/cecpspecialevent';
 })();
 
-var WE_YE_SRC = 'https://cye04.github.io/Cecp/youth-engine.js';
+var WE_YE_SRC = (function () {
+  try {
+    if (window.WE_YE_SRC) return String(window.WE_YE_SRC);
+    var m = /[?&]ye=([^&]+)/.exec(location.search);
+    if (m && m[1]) {
+      var u = new URL(decodeURIComponent(m[1]), location.href);
+      if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
+    }
+  } catch (_) {}
+  return 'https://cye04.github.io/Cecp/youth-engine.js?v=20261211-musiclib-render';
+})();
 var WE_SONGS_BASE = 'https://cye04.github.io/songs';
 var WE_CECP_ORIGIN = 'https://cecp.it';
 
@@ -892,7 +902,7 @@ ${toneCss}
   --ym-accent:var(--we-accent);--ym-accent-hover:var(--we-accent-hover);--ym-accent-subtle:var(--we-accent-soft);--ym-on-accent:var(--we-on-accent);
   --ym-brand:var(--we-accent);--ym-accent2:var(--we-accent-hover);--ym-on-brand:var(--we-on-accent);--ym-glow:var(--we-accent-soft);
   --ym-bg-base:var(--we-bg);--ym-bg:var(--we-bg);--ym-bg-elevated:var(--we-elev);--ym-bg-elevated-2:var(--we-elev2);--ym-bg-sunken:var(--we-sunken);
-  --ym-card:var(--we-elev);--ym-panel:var(--we-elev);--ym-panel-2:var(--we-elev2);--ym-soft:var(--we-mint-soft);
+  --ym-bg:var(--we-bg);--ym-card:var(--we-elev);--ym-panel:var(--we-elev);--ym-panel-2:var(--we-elev2);--ym-soft:var(--we-mint-soft);
   --ym-ink:var(--we-ink);--ym-ink2:var(--we-ink2);--ym-ink3:var(--we-ink3);
   --ym-text-primary:var(--we-ink);--ym-text-secondary:var(--we-ink2);--ym-text-tertiary:var(--we-ink3);
   --ym-line:var(--we-line);--ym-border:var(--we-line);--ym-border-md:var(--we-line-strong);
@@ -908,12 +918,30 @@ ${toneCss}
 .we-song-host .sw-panel.open{
   display:block!important;animation:we-panel-open .18s cubic-bezier(.22,1,.36,1) both;
 }
-.we-song-host .sw-panel.open.we-fitting .sw-page{opacity:0}
-.we-song-host .sw-panel.open .sw-page{transition:opacity .16s ease-out}
+.we-song-host .sw-panel.open.we-fitting .sw-page,
+.we-song-host .sw-panel.open.we-fitting .ml-staff-panel{opacity:0}
+.we-song-host .sw-panel.open .sw-page,
+.we-song-host .sw-panel.open .ml-staff-panel{transition:opacity .16s ease-out}
+.we-song-host .ml-staff-bar{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap;margin:12px 0 8px}
+.we-song-host .ml-staff-button{
+  font-family:'DM Mono','SF Mono',ui-monospace,monospace;font-size:12px;font-weight:500;
+  padding:0 13px;min-height:34px;border-radius:8px;border:1px solid var(--we-line);
+  background:var(--we-surface);color:var(--we-ink2);cursor:pointer;
+  transition:border-color .15s,background .15s,color .15s;
+}
+.we-song-host .ml-staff-button:hover{border-color:var(--we-line-strong);color:var(--we-ink);background:var(--we-elev2)}
+.we-song-host .ml-staff-button[aria-pressed="true"]{background:var(--we-ctrl-bg);color:var(--we-ctrl-fg);border-color:transparent;font-weight:600}
+.we-song-host .ml-staff-button.ml-staff-warn-toggle,
+.we-song-host .ml-staff-button.ml-staff-layout-toggle{font-size:11px;min-height:28px;padding:0 10px;opacity:.85}
+.we-song-host .ml-staff-button.ml-staff-warn-toggle[aria-pressed="true"],
+.we-song-host .ml-staff-button.ml-staff-layout-toggle[aria-pressed="true"]{
+  opacity:1;background:transparent;color:var(--we-ink);border-color:var(--we-ink);
+}
 @keyframes we-panel-open{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){
   .we-song-host .sw-panel.open{animation:none}
-  .we-song-host .sw-panel.open .sw-page{transition:none}
+  .we-song-host .sw-panel.open .sw-page,
+  .we-song-host .sw-panel.open .ml-staff-panel{transition:none}
 }
 .we-page.we-focus-mode .we-mast,
 .we-page.we-focus-mode .we-sch,
