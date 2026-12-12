@@ -32,7 +32,7 @@ var WE_YE_SRC = (function () {
       if (u.protocol === 'http:' || u.protocol === 'https:') return u.href;
     }
   } catch (_) {}
-  return 'https://cye04.github.io/Cecp/youth-engine.js?v=20261212-volta-wm-fix';
+  return 'https://cye04.github.io/Cecp/youth-engine.js?v=20261212-pwa-perf';
 })();
 var WE_SONGS_BASE = 'https://cye04.github.io/songs';
 var WE_CECP_ORIGIN = 'https://cecp.it';
@@ -451,13 +451,17 @@ window.WorshipEngine = {};
     var audio = plWrap.querySelector('audio');
     if (!audio) return;
 
-    // 修正相对路径 /upload/*.mp3 -> https://cecp.it/upload/*.mp3（避免非 cecp.it 宿主 404）
-    audio.preload = 'metadata';
+    var hostPanel = hostEl.closest('.we-song-panel');
+    var isActivePanel = !hostPanel || hostPanel.classList.contains('is-active');
+    // 修正相对路径 /upload/*.mp3 -> https://cecp.it/upload/*.mp3（避免非 cecp.it 宿主 404），仅当前激活歌曲预载元数据
+    audio.preload = isActivePanel ? 'metadata' : 'none';
     var rawSrc = audio.getAttribute('src') || '';
     var resolvedSrc = resolveAudioUrl(rawSrc);
     if (resolvedSrc && resolvedSrc !== rawSrc) {
       audio.src = resolvedSrc;
-      try { audio.load(); } catch (_) {}
+      if (isActivePanel) {
+        try { audio.load(); } catch (_) {}
+      }
     }
 
     var origKey = songEntry.key || 'C';
@@ -956,7 +960,7 @@ ${toneCss}
 .we-song-host .sw-panel.open.we-fitting .ml-staff-panel{opacity:0}
 .we-song-host .sw-panel.open .sw-page,
 .we-song-host .sw-panel.open .ml-staff-panel{transition:opacity .16s ease-out}
-.we-song-host .sw-page{font-size:16px;line-height:1.4}
+.we-page .we-song-host .sw-page{font-size:16px;line-height:1.4}
 .we-song-host .sw-page img,.we-song-host .sw-page-wm{
   background:transparent!important;background-color:transparent!important;
   border-radius:0!important;box-shadow:none!important;margin:0!important;padding:0!important;border:0!important;
@@ -981,6 +985,14 @@ ${toneCss}
   .we-song-host .sw-panel.open{animation:none}
   .we-song-host .sw-panel.open .sw-page,
   .we-song-host .sw-panel.open .ml-staff-panel{transition:none}
+}
+@media(display-mode:standalone),(hover:none) and (pointer:coarse){
+  .we-order-sticky,.we-dock,.we-gal-arrow,
+  #header-menu .nt-header-glass,.nt-scroll-to-top,.nt-action-bar{
+    backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
+  }
+  .we-order-sticky{background:var(--cecp-surface,var(--we-bg))!important}
+  .we-dock{background:var(--we-elev)!important}
 }
 .we-page.we-focus-mode .we-mast,
 .we-page.we-focus-mode .we-sch,
@@ -1075,7 +1087,7 @@ button.we-ord-row .we-ord-tag{color:var(--we-accent-text)}
 .we-song-copy:hover{opacity:1;background:rgba(128,128,128,.22)}
 
 /* ── 歌曲切页容器与轻量方向动画（保持 DOM 常驻、无闪白重构）── */
-.we-song-panel{display:none}
+.we-song-panel{display:none;contain:layout style}
 .we-song-panel.is-active{display:block}
 .we-song-panel.enter-next{animation:we-slide-next .22s cubic-bezier(.22,1,.36,1) both}
 .we-song-panel.enter-prev{animation:we-slide-prev .22s cubic-bezier(.22,1,.36,1) both}
@@ -1816,7 +1828,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     });
 
     if (notes.length && lines.length) {
-      var host = hostEl || lbDiv.closest('.we-song-host');
+      var host = lbDiv.closest('.sw-wrap, .we-song-host') || ((hostEl && hostEl.isConnected) ? hostEl : null);
       var origKey = String(songEntry.key || 'C').trim();
       var kPillEl = host ? host.querySelector('.sw-kpill') : null;
       var kMatch = kPillEl ? (kPillEl.textContent || '').match(/1\s*=\s*([A-G][#b♯♭]?)/) : null;
@@ -1873,11 +1885,16 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
   function observeTransposeLines(hostEl, songEntry) {
     var lbDiv = hostEl.querySelector('.sw-lb');
-    if (!lbDiv || lbDiv.__weObserved) return;
+    if (!lbDiv) return;
+    if (lbDiv.__weObserved) {
+      if (lbDiv.__weSyncBadges) lbDiv.__weSyncBadges();
+      return;
+    }
     lbDiv.__weObserved = true;
 
-    var swPanel = hostEl.querySelector('.sw-panel');
-    var swTog = hostEl.querySelector('.sw-tog');
+    var wrapRoot = lbDiv.closest('.sw-wrap') || hostEl;
+    var swPanel = wrapRoot.querySelector('.sw-panel');
+    var swTog = wrapRoot.querySelector('.sw-tog');
     var applying = false;
     var rafId = 0;
     var revealRaf1 = 0;
@@ -1890,7 +1907,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     function sync() {
       if (applying) return;
       applying = true;
-      try { applyTransposeAnnotations(lbDiv, songEntry, hostEl); } finally { applying = false; }
+      try { applyTransposeAnnotations(lbDiv, songEntry, wrapRoot); } finally { applying = false; }
     }
     function scheduleSync() {
       if (!hasMarkers()) return;
@@ -1913,7 +1930,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       if (hasMarkers()) sync();
     }
 
-    var ksBox = hostEl.querySelector('.sw-ks');
+    var ksBox = wrapRoot.querySelector('.sw-ks');
     if (ksBox && !ksBox.__weNotesBound) {
       ksBox.__weNotesBound = true;
       ksBox.addEventListener('click', function () {
@@ -1921,7 +1938,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       });
     }
 
-    var staffBar = hostEl.querySelector('.ml-staff-bar');
+    var staffBar = wrapRoot.querySelector('.ml-staff-bar');
     if (staffBar && songEntry.notes && songEntry.notes.length && !staffBar.querySelector('.we-notes-btn')) {
       var staffNotesBtn = el('button', {
         class: 'ml-staff-button we-notes-btn' + (showNotesMode ? ' on' : ''),
@@ -1947,12 +1964,17 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
               revealFittedScore();
             });
           });
-          revealTimer = setTimeout(revealFittedScore, 150);
+          revealTimer = setTimeout(revealFittedScore, 260);
         } else {
           swPanel.classList.remove('we-fitting');
         }
       }, true);
     }
+
+    lbDiv.addEventListener('cecp-score-fitted', revealFittedScore);
+    lbDiv.addEventListener('cecp-score-chords-updated', function () {
+      if (hasMarkers()) sync();
+    });
 
     var obs = new MutationObserver(function (muts) {
       if (applying || !hasMarkers()) return;
@@ -2508,6 +2530,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
       var img = scoreBox.querySelector('img:not(.we-notes-overlay)');
       if (img) {
+        img.decoding = 'async';
         var stage = img.closest('.we-score-stage');
         if (!stage) {
           stage = div('we-score-stage');
@@ -3073,15 +3096,25 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
     function schedulePreloadSiblings(sess, firstIdx) {
       var songs = sess.songs || [];
-      var step = 0;
+      var idxList = [];
       songs.forEach(function (_, idx) {
-        if (idx === firstIdx) return;
-        step++;
-        setTimeout(function () {
-          if (findSession(activeSessionId) !== sess) return;
-          loadSongPanel(sess, idx);
-        }, 140 * step);
+        if (idx !== firstIdx) idxList.push(idx);
       });
+      if (!idxList.length) return;
+      function enqueueNext(pos) {
+        if (pos >= idxList.length || findSession(activeSessionId) !== sess) return;
+        var run = function () {
+          if (findSession(activeSessionId) !== sess) return;
+          loadSongPanel(sess, idxList[pos]);
+          setTimeout(function () { enqueueNext(pos + 1); }, 600);
+        };
+        if (typeof window.requestIdleCallback === 'function') {
+          window.requestIdleCallback(run, { timeout: 1500 });
+        } else {
+          setTimeout(run, 600);
+        }
+      }
+      setTimeout(function () { enqueueNext(0); }, 900);
     }
 
     function syncOrderAndMarkUI() {
@@ -3158,6 +3191,12 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       syncOrderAndMarkUI();
       updateDock();
       loadSongPanel(sessionView.sess, bounded);
+      var activePanelEntry = panels[bounded];
+      if (activePanelEntry && activePanelEntry.host) {
+        Array.prototype.forEach.call(activePanelEntry.host.querySelectorAll('audio'), function (a) {
+          if (a.preload === 'none') a.preload = 'metadata';
+        });
+      }
 
       if (opts.scroll) {
         var wsRect = workspace.getBoundingClientRect();
