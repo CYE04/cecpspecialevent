@@ -1293,18 +1293,36 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
 .we-marker-layer{position:absolute;inset:0;pointer-events:none;z-index:5}
 .we-marker{
-  position:absolute;transform:translate(-15%,-50%);pointer-events:auto;
+  --we-mk-tx:-15%;
+  position:absolute;transform:translate(var(--we-mk-tx),-50%);pointer-events:auto;
   display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;
-  background:var(--t-bg);color:var(--t-fg);font-size:12px;font-weight:800;line-height:1.25;
+  background:var(--t-bg);color:var(--t-fg);font-size:12px;font-weight:800;line-height:1.25;white-space:nowrap;
   box-shadow:0 2px 8px rgba(0,0,0,.26),0 0 0 1.5px rgba(255,255,255,.9);
   border:none;cursor:pointer;user-select:none;transition:transform .15s ease;
 }
-.we-marker:hover{transform:translate(-15%,-50%) scale(1.08)}
-.we-score-stage.is-marking .we-marker::after{content:' ×';font-size:11px;opacity:.85}
+.we-marker.is-right{--we-mk-tx:0%}
+.we-marker:hover{transform:translate(var(--we-mk-tx),-50%) scale(1.08)}
+.we-score-stage.is-marking .we-marker::after{content:' ×';font-size:.9em;opacity:.85}
 .we-marker.pulse{animation:we-pulse .75s ease}
 @keyframes we-pulse{
-  0%,100%{transform:translate(-15%,-50%) scale(1)}
-  40%{transform:translate(-15%,-50%) scale(1.3);box-shadow:0 0 0 5px var(--t-soft),0 0 0 2px #fff}
+  0%,100%{transform:translate(var(--we-mk-tx, -15%),-50%) scale(1)}
+  40%{transform:translate(var(--we-mk-tx, -15%),-50%) scale(1.3);box-shadow:0 0 0 5px var(--t-soft),0 0 0 2px #fff}
+}
+@media(max-width:640px){
+  .we-marker{
+    font-size:7.5px;padding:1px 3px;border-radius:3px;line-height:1.15;
+    box-shadow:0 1px 4px rgba(0,0,0,.22),0 0 0 1px rgba(255,255,255,.88);
+  }
+}
+@supports(font-size:1cqw){
+  .sw-score .we-score-stage{container-type:inline-size}
+  .sw-score .we-score-stage .we-marker{
+    font-size:clamp(7px,1.9cqw,12px);
+    padding:clamp(1px,.26cqw,2px) clamp(2.5px,.78cqw,8px);
+    border-radius:clamp(3px,.55cqw,6px);
+    line-height:1.15;
+    box-shadow:0 1px 4px rgba(0,0,0,.22),0 0 0 1px rgba(255,255,255,.88);
+  }
 }
 
 /* ── 移调谱行首标牌 + 起唱歌词荧光笔 ── */
@@ -1608,13 +1626,14 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       }
 
       var disp = formatSectionTag(m.tag);
+      var nx = clamp(Number(m.x) || 0.03, 0.01, 0.96);
       var badge = el('button', {
-        class: 'we-marker we-tone-' + tone,
+        class: 'we-marker we-tone-' + tone + (nx >= 0.85 ? ' is-right' : ''),
         type: 'button',
         'data-tag': base,
         title: markMode ? '点击删除该标注' : (disp + ' 段')
       }, [document.createTextNode(disp)]);
-      badge.style.left = (clamp(Number(m.x) || 0.03, 0.01, 0.96) * 100).toFixed(2) + '%';
+      badge.style.left = (nx * 100).toFixed(2) + '%';
       badge.style.top = (clamp(Number(m.y) || 0.2, 0.02, 0.98) * 100).toFixed(2) + '%';
 
       badge.addEventListener('click', function (e) {
