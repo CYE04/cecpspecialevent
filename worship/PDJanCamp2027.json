@@ -2,85 +2,78 @@
   "church": "基督教帕多瓦华人教会 · PD 敬拜服侍",
   "title": "2027 一月营会",
   "subtitle": "认识世界，拥抱天国",
-  "date": "2027年1月4日",
+  "date": "2027年1月4日 – 6日",
   "dateIso": "2027-01-04",
   "statusBadge": "歌单暂定",
-  "scheduleDayLabel": "1月4号 当日流程顺序",
-  "schedule": [
+  "scheduleDayLabel": "营会三日流程顺序",
+  "scheduleDays": [
     {
-      "time": "10:10 – 12:30",
-      "event": "报道 + 开幕式",
-      "emoji": "📋"
+      "id": "d1",
+      "label": "1月4号",
+      "sub": "PD · RN",
+      "items": [
+        { "time": "10:10 – 12:30", "event": "报道 + 开幕式" },
+        { "time": "12:30 – 14:00", "event": "午餐" },
+        { "time": "14:00 – 14:30", "event": "敬拜1 PD", "badge": "PD", "ref": { "type": "worship", "id": "w1" } },
+        { "time": "14:30 – 15:15", "event": "证道1 · 我知我所信", "badge": "太1-4章" },
+        { "time": "15:15 – 15:25", "event": "回应祷告" },
+        { "time": "15:25 – 15:55", "event": "敬拜2 PD", "badge": "PD", "ref": { "type": "worship", "id": "w2" } },
+        { "time": "15:55 – 16:40", "event": "证道2 · 王的宴席", "badge": "太14:1-33" },
+        { "time": "16:40 – 16:50", "event": "回应祷告" },
+        { "time": "16:50 – 17:00", "event": "拍照留念", "highlight": true },
+        { "time": "17:00 – 19:00", "event": "小组分享 + 休息" },
+        { "time": "19:00 – 20:00", "event": "晚餐" },
+        { "time": "20:00 – 20:30", "event": "敬拜3 RN", "kind": "other-worship", "badge": "RN", "ref": { "type": "worship", "id": "w3" } },
+        { "time": "20:30 – 21:30", "event": "证道3 · 讨价还价的秘密", "badge": "出8-10章" },
+        { "time": "21:30 – 22:00", "event": "小组分享" }
+      ]
     },
     {
-      "time": "12:30 – 14:00",
-      "event": "午餐",
-      "emoji": "🍚"
+      "id": "d2",
+      "label": "1月5号",
+      "sub": "BO · FE · RN",
+      "items": [
+        { "time": "07:30 – 08:30", "event": "早餐" },
+        { "time": "08:30 – 09:30", "event": "小组灵修" },
+        { "time": "09:30 – 09:40", "event": "休息" },
+        { "time": "09:40 – 10:10", "event": "敬拜4 BO", "kind": "other-worship", "badge": "BO", "ref": { "type": "worship", "id": "w4" } },
+        { "time": "10:10 – 10:55", "event": "证道4 · 柔和谦卑的人", "badge": "太11章" },
+        { "time": "10:55 – 11:05", "event": "回应祷告" },
+        { "time": "11:05 – 11:35", "event": "敬拜5 BO", "kind": "other-worship", "badge": "BO", "ref": { "type": "worship", "id": "w5" } },
+        { "time": "11:35 – 12:20", "event": "证道5 · 让在后的可以在前", "badge": "太19:16-20:16" },
+        { "time": "12:20 – 12:30", "event": "回应祷告" },
+        { "time": "12:30 – 14:00", "event": "午餐" },
+        { "time": "14:00 – 14:30", "event": "敬拜6 FE", "kind": "other-worship", "badge": "FE" },
+        { "time": "14:30 – 15:15", "event": "证道6 · 神的物当归给神", "badge": "太22:15-22" },
+        { "time": "15:15 – 15:25", "event": "回应祷告" },
+        { "time": "15:25 – 15:55", "event": "敬拜7 FE", "kind": "other-worship", "badge": "FE" },
+        { "time": "15:55 – 16:40", "event": "证道7 · 主要向那右边的说", "badge": "太25:31-46" },
+        { "time": "16:40 – 16:50", "event": "回应祷告" },
+        { "time": "16:50 – 19:00", "event": "小组分享 + 休息" },
+        { "time": "19:00 – 20:00", "event": "晚餐" },
+        { "time": "20:00 – 20:30", "event": "敬拜8 RN", "kind": "other-worship", "badge": "RN", "ref": { "type": "worship", "id": "w8" } },
+        { "time": "20:30 – 21:30", "event": "证道8 · 彼此相爱的真意", "badge": "约13" },
+        { "time": "21:30 – 22:00", "event": "小组分享" }
+      ]
     },
     {
-      "time": "14:00 – 14:30",
-      "event": "敬拜1 PD",
-      "emoji": "🎶",
-      "ref": { "type": "worship", "id": "w1" }
-    },
-    {
-      "time": "14:30 – 15:15",
-      "event": "证道 1",
-      "emoji": "📖"
-    },
-    {
-      "time": "15:15 – 15:25",
-      "event": "回应祷告",
-      "emoji": "🙏"
-    },
-    {
-      "time": "15:25 – 15:55",
-      "event": "敬拜2 PD",
-      "emoji": "🎶",
-      "ref": { "type": "worship", "id": "w2" }
-    },
-    {
-      "time": "15:55 – 16:40",
-      "event": "证道 2",
-      "emoji": "📖"
-    },
-    {
-      "time": "16:40 – 16:50",
-      "event": "回应祷告",
-      "emoji": "🙏"
-    },
-    {
-      "time": "16:50 – 17:00",
-      "event": "拍照留念",
-      "emoji": "📸",
-      "highlight": true
-    },
-    {
-      "time": "17:00 – 19:00",
-      "event": "小组分享 + 休息",
-      "emoji": "💬"
-    },
-    {
-      "time": "19:00 – 20:00",
-      "event": "晚餐",
-      "emoji": "🍽️"
-    },
-    {
-      "time": "20:00 – 20:30",
-      "event": "敬拜3 RN",
-      "emoji": "🎵",
-      "kind": "other-worship",
-      "badge": "RN"
-    },
-    {
-      "time": "20:30 – 21:30",
-      "event": "证道 3",
-      "emoji": "📖"
-    },
-    {
-      "time": "21:30 – 22:00",
-      "event": "小组分享",
-      "emoji": "💬"
+      "id": "d3",
+      "label": "1月6号",
+      "sub": "MI",
+      "items": [
+        { "time": "07:30 – 08:30", "event": "早餐" },
+        { "time": "08:30 – 09:30", "event": "小组灵修" },
+        { "time": "09:30 – 09:40", "event": "休息" },
+        { "time": "09:40 – 10:10", "event": "敬拜9 MI", "kind": "other-worship", "badge": "MI" },
+        { "time": "10:10 – 10:55", "event": "证道9 · 大卫的勇士", "badge": "代上11:10-47" },
+        { "time": "10:55 – 11:05", "event": "休息" },
+        { "time": "11:05 – 11:50", "event": "证道10 · 苦难中的荣耀", "badge": "约1" },
+        { "time": "11:50 – 12:30", "event": "小组分享" },
+        { "time": "12:30 – 14:00", "event": "午餐" },
+        { "time": "14:00 – 14:30", "event": "敬拜10 MI", "kind": "other-worship", "badge": "MI" },
+        { "time": "14:30 – 15:15", "event": "见证会", "highlight": true },
+        { "time": "15:15", "event": "祝福散会", "highlight": true }
+      ]
     }
   ],
   "sessions": [
@@ -115,7 +108,7 @@
             },
             {
               "tag": "桥段",
-              "x": 0.025,
+              "x": 0.014,
               "y": 0.814,
               "line": 7,
               "hls": [
@@ -142,7 +135,7 @@
           "markers": [
             {
               "tag": "副歌",
-              "x": 0.030,
+              "x": 0.015,
               "y": 0.560,
               "line": 4,
               "hls": [
@@ -173,8 +166,9 @@
           "markers": [
             {
               "tag": "副歌",
-              "x": 0.330,
+              "x": 0.322,
               "y": 0.491,
+              "anchor": "above",
               "line": 4,
               "hls": [
                 { "x": 0.393, "y": 0.482, "w": 0.520, "h": 0.018 },
@@ -183,7 +177,7 @@
             },
             {
               "tag": "桥段",
-              "x": 0.025,
+              "x": 0.014,
               "y": 0.818,
               "line": 7,
               "hls": [
@@ -226,8 +220,9 @@
           "markers": [
             {
               "tag": "副歌",
-              "x": 0.492,
+              "x": 0.488,
               "y": 0.406,
+              "anchor": "above",
               "line": 3,
               "hls": [
                 { "x": 0.554, "y": 0.396, "w": 0.363, "h": 0.021 },
@@ -236,8 +231,9 @@
             },
             {
               "tag": "桥段",
-              "x": 0.155,
+              "x": 0.145,
               "y": 0.740,
+              "anchor": "above",
               "line": 6,
               "hls": [
                 { "x": 0.326, "y": 0.730, "w": 0.547, "h": 0.021 }
@@ -265,7 +261,7 @@
           "markers": [
             {
               "tag": "副歌",
-              "x": 0.030,
+              "x": 0.015,
               "y": 0.451,
               "line": 4,
               "hls": [
@@ -274,7 +270,7 @@
             },
             {
               "tag": "桥段",
-              "x": 0.030,
+              "x": 0.015,
               "y": 0.673,
               "line": 6,
               "hls": [
@@ -368,6 +364,426 @@
             { "line": 5, "pos": "start", "text": "升{{G}}：{{Am}} · {{G}} · {{C/D}} · {{G}}" },
             { "line": 6, "pos": "start", "text": "升{{G}}：{{Bm}} · {{Em}} · {{C}} · {{Am}} · {{D}} · {{G}}" },
             { "line": 6, "pos": "end", "text": "升{{G}}（{{F}}–{{G}} |）" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w3",
+      "label": "敬拜3 RN",
+      "time": "20:00 – 20:30",
+      "note": "晚间敬拜 · RN 敬拜团（3 首）",
+      "songs": [
+        {
+          "id": "rongyaorongyaorongyao",
+          "title": "荣耀荣耀荣耀",
+          "artist": "赞美之泉",
+          "key": "C",
+          "bpm": 68,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "耀，荣耀，荣耀归于你" },
+            { "tag": "桥段", "text": "我们倚靠耶和华" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.922,
+              "y": 0.415,
+              "line": 4,
+              "hls": [
+                { "x": 0.874, "y": 0.405, "w": 0.036, "h": 0.022 },
+                { "x": 0.078, "y": 0.548, "w": 0.450, "h": 0.022 }
+              ]
+            },
+            {
+              "tag": "桥段",
+              "x": 0.014,
+              "y": 0.806,
+              "line": 6,
+              "hls": [
+                { "x": 0.078, "y": 0.796, "w": 0.500, "h": 0.022 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "hedengrongmeideming",
+          "title": "何等荣美的名",
+          "artist": "约书亚乐团",
+          "key": "D",
+          "bpm": 68,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "这是何等荣美的名" },
+            { "tag": "桥段", "text": "你，幔子已挪去" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.014,
+              "y": 0.460,
+              "line": 3,
+              "hls": [
+                { "x": 0.116, "y": 0.450, "w": 0.630, "h": 0.021 }
+              ]
+            },
+            {
+              "tag": "桥段",
+              "x": 0.922,
+              "y": 0.663,
+              "line": 6,
+              "hls": [
+                { "x": 0.778, "y": 0.653, "w": 0.130, "h": 0.021 },
+                { "x": 0.078, "y": 0.758, "w": 0.295, "h": 0.021 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "weiduyikaoni",
+          "title": "唯独依靠你",
+          "artist": "火把音乐",
+          "key": "E",
+          "bpm": 68,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "唯独倚靠你，唯独倚靠你" },
+            { "tag": "桥段", "text": "血，恩典的宝血" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.014,
+              "y": 0.478,
+              "line": 3,
+              "hls": [
+                { "x": 0.085, "y": 0.468, "w": 0.435, "h": 0.021 }
+              ]
+            },
+            {
+              "tag": "桥段",
+              "x": 0.922,
+              "y": 0.598,
+              "line": 5,
+              "hls": [
+                { "x": 0.778, "y": 0.588, "w": 0.132, "h": 0.021 },
+                { "x": 0.085, "y": 0.688, "w": 0.425, "h": 0.021 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w4",
+      "label": "敬拜4 BO",
+      "time": "09:40 – 10:10",
+      "note": "第二天第一堂敬拜 · BO 敬拜团（3 首）",
+      "songs": [
+        {
+          "id": "jurendouyaodaoxia",
+          "title": "巨人都要倒下",
+          "artist": "台北灵粮堂青年牧区",
+          "key": "G",
+          "bpm": 112,
+          "note": "意大利语双语版 · Il gigante cadrà",
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "巨人都要倒下" },
+            { "tag": "桥段", "text": "没有更高更强的名" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.372,
+              "y": 0.506,
+              "anchor": "above",
+              "line": 3,
+              "hls": [
+                { "x": 0.436, "y": 0.496, "w": 0.485, "h": 0.022 }
+              ]
+            },
+            {
+              "tag": "桥段",
+              "x": 0.014,
+              "y": 0.798,
+              "line": 6,
+              "hls": [
+                { "x": 0.165, "y": 0.788, "w": 0.640, "h": 0.022 }
+              ]
+            }
+          ],
+          "notesCard": {
+            "title": "意大利语歌词 · Il gigante cadrà",
+            "sections": [
+              {
+                "label": "副歌 Chorus",
+                "lines": [
+                  "il Gigante cadrà, il monte va giù",
+                  "le catene Gesù hai spezzato tu",
+                  "le bugie, le paure non ci sono più",
+                  "no niente è impossibile"
+                ]
+              },
+              {
+                "label": "桥段 Bridge",
+                "lines": [
+                  "più grande sei, più alto sei, più forte sei Gesù",
+                  "hai vinto tu, sono libero, per sempre regni Gesù"
+                ]
+              }
+            ]
+          },
+          "notes": [
+            { "line": 3, "pos": "start", "iy": 0.430, "ix": 0.060, "tone": "cobalt", "text": "IT 副歌：il Gigante cadrà, il monte va giù / le catene Gesù hai spezzato tu" },
+            { "line": 4, "pos": "start", "iy": 0.549, "ix": 0.060, "tone": "cobalt", "text": "IT 副歌续：le bugie, le paure non ci sono più / no niente è impossibile" },
+            { "line": 6, "pos": "start", "iy": 0.727, "ix": 0.250, "tone": "cobalt", "text": "IT 桥段：più grande sei, più alto sei, più forte sei Gesù" },
+            { "line": 7, "pos": "start", "iy": 0.923, "ix": 0.060, "tone": "cobalt", "text": "IT 桥段续：hai vinto tu, sono libero, per sempre regni Gesù" }
+          ]
+        },
+        {
+          "id": "shengjiedaoyongyuan",
+          "title": "圣洁到永远",
+          "artist": "其他",
+          "key": "E",
+          "targetKey": "C",
+          "bpm": 72,
+          "note": "BO 定调 1 = C（原调 E 降 4 半音，已自动展开 C 调移调谱）",
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "众天使呼喊圣" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.922,
+              "y": 0.648,
+              "line": 5,
+              "hls": [
+                { "x": 0.640, "y": 0.638, "w": 0.270, "h": 0.022 },
+                { "x": 0.072, "y": 0.728, "w": 0.455, "h": 0.022 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "woxinshuyuni",
+          "title": "我心属于你",
+          "artist": "其他",
+          "key": "E",
+          "bpm": 66,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "主我在这里" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.165,
+              "y": 0.428,
+              "anchor": "above",
+              "line": 3,
+              "hls": [
+                { "x": 0.222, "y": 0.418, "w": 0.515, "h": 0.022 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w5",
+      "label": "敬拜5 BO",
+      "time": "11:05 – 11:35",
+      "note": "第二天第二堂敬拜 · BO 敬拜团（4 首 · 含《当你找到我》+《最真实的我》副歌串烧）",
+      "songs": [
+        {
+          "id": "dangnizhaodaowo",
+          "title": "当你找到我",
+          "artist": "JESUS FASHION FAMILY",
+          "key": "G",
+          "targetKey": "E",
+          "bpm": 68,
+          "note": "BO 定调 1 = E · 第 4 行「我愿一生紧紧跟随！」直接串烧进《最真实的我》副歌",
+          "order": [],
+          "legend": [
+            { "tag": "接下首", "text": "我愿一生紧紧跟随" },
+            { "tag": "副歌", "text": "你，从高山到低谷" }
+          ],
+          "markers": [
+            {
+              "tag": "接下首",
+              "x": 0.585,
+              "y": 0.560,
+              "anchor": "above",
+              "line": 4,
+              "hls": [
+                { "x": 0.329, "y": 0.551, "w": 0.253, "h": 0.018 }
+              ]
+            },
+            {
+              "tag": "副歌",
+              "x": 0.014,
+              "y": 0.652,
+              "line": 5,
+              "hls": [
+                { "x": 0.818, "y": 0.528, "w": 0.082, "h": 0.020 },
+                { "x": 0.080, "y": 0.642, "w": 0.375, "h": 0.021 }
+              ]
+            }
+          ],
+          "notes": [
+            { "line": 4, "pos": "end", "iy": 0.579, "tone": "emerald", "text": "(5) 领唱 · 「我愿一生紧紧跟随！」→ 接《最真实的我》副歌" },
+            { "line": 7, "pos": "start", "iy": 0.823, "ix": 0.270, "text": "2房子 {{Eb}} 可用 {{Eb}}9" }
+          ]
+        },
+        {
+          "id": "zuizhenshidewo",
+          "title": "最真实的我（副歌）",
+          "artist": "J-US",
+          "key": "D",
+          "targetKey": "E",
+          "bpm": 62,
+          "note": "BO 定调 1 = E · 承接《当你找到我》串烧，仅唱副歌「想要藏在你翅膀荫下」",
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "想要藏在你翅膀荫下" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.015,
+              "y": 0.688,
+              "line": 5,
+              "hls": [
+                { "x": 0.102, "y": 0.678, "w": 0.313, "h": 0.019 }
+              ]
+            }
+          ],
+          "notes": [
+            { "line": 5, "pos": "end", "iy": 0.612, "tone": "emerald", "text": "接《当你找到我》串烧 · 仅唱副歌（第3小节可用 {{E}}add2）" }
+          ]
+        },
+        {
+          "id": "wujiazhibao",
+          "title": "无价至宝",
+          "artist": "约书亚乐团",
+          "key": "Bb",
+          "bpm": 65,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "唯有你配得" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.240,
+              "y": 0.635,
+              "anchor": "above",
+              "line": 4,
+              "hls": [
+                { "x": 0.318, "y": 0.625, "w": 0.455, "h": 0.022 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shenglingqingnilaichongmanwoxin",
+          "title": "圣灵请你来充满我心",
+          "artist": "约书亚乐团",
+          "key": "G",
+          "bpm": 67,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "我要追" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.922,
+              "y": 0.440,
+              "line": 3,
+              "hls": [
+                { "x": 0.790, "y": 0.430, "w": 0.115, "h": 0.021 },
+                { "x": 0.095, "y": 0.578, "w": 0.430, "h": 0.021 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w8",
+      "label": "敬拜8 RN",
+      "time": "20:00 – 20:30",
+      "note": "第二天晚间敬拜 · RN 敬拜团（3 首）",
+      "songs": [
+        {
+          "id": "woyaoquanxinzanmei",
+          "title": "我要全心赞美",
+          "artist": "赞美之泉",
+          "key": "F",
+          "bpm": 150,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "我要全心赞美" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.015,
+              "y": 0.658,
+              "line": 5,
+              "hls": [
+                { "x": 0.145, "y": 0.648, "w": 0.545, "h": 0.022 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shijiadeai",
+          "title": "十架的爱",
+          "artist": "赞美之泉",
+          "key": "D",
+          "bpm": 74,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "十架的爱" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.015,
+              "y": 0.606,
+              "line": 5,
+              "hls": [
+                { "x": 0.140, "y": 0.596, "w": 0.400, "h": 0.022 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "weixiaodeshengyin",
+          "title": "微小的声音",
+          "artist": "约书亚乐团",
+          "key": "B",
+          "bpm": 78,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "侧耳倾听" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.922,
+              "y": 0.600,
+              "line": 5,
+              "hls": [
+                { "x": 0.680, "y": 0.590, "w": 0.225, "h": 0.021 },
+                { "x": 0.105, "y": 0.696, "w": 0.475, "h": 0.021 }
+              ]
+            }
           ]
         }
       ]

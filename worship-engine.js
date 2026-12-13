@@ -479,7 +479,12 @@ window.WorshipEngine = {};
       }
     }
 
-    var state = { semi: 0, speed: 1, open: false, corsChecked: false, corsOk: null, ctx: null, graph: null, graphPromise: null, warmed: false };
+    var oSemi = KEY_TO_SEMI[origKey];
+    var tSemi = songEntry.targetKey ? KEY_TO_SEMI[songEntry.targetKey] : undefined;
+    var initSemi = (oSemi !== undefined && tSemi !== undefined && songEntry.targetKey !== origKey)
+      ? (((tSemi - oSemi + 18) % 12) - 6)
+      : 0;
+    var state = { semi: initSemi, speed: 1, open: false, corsChecked: false, corsOk: null, ctx: null, graph: null, graphPromise: null, warmed: false };
     var SPEED_CYCLE = [1, 0.9, 0.85, 0.75, 1.1];
 
     function fmtTime(sec) {
@@ -774,31 +779,40 @@ window.WorshipEngine = {};
       applyAudioGraphState();
     }
 
+    function selectScoreKeyBtn(rootEl, targetKey) {
+      if (!rootEl || !targetKey) return null;
+      function findExactOrAlt() {
+        var btns = rootEl.querySelectorAll('.sw-kg:not(.sw-key-actions) .sw-kb');
+        for (var i = 0; i < btns.length; i++) {
+          if (btns[i].textContent.trim() === targetKey) return btns[i];
+        }
+        var baseIdx = KEY_TO_SEMI[targetKey];
+        if (baseIdx === undefined) return null;
+        var cands = [KEY_SET_SHARP[baseIdx], KEY_SET_FLAT[baseIdx]];
+        for (var j = 0; j < btns.length; j++) {
+          if (cands.indexOf(btns[j].textContent.trim()) >= 0) return btns[j];
+        }
+        return null;
+      }
+      var btn = findExactOrAlt();
+      if (!btn || btn.textContent.trim() !== targetKey) {
+        var enhBtn = rootEl.querySelectorAll('.sw-key-actions .sw-kb')[3];
+        if (enhBtn) {
+          enhBtn.click();
+          btn = findExactOrAlt() || btn;
+        }
+      }
+      if (btn) btn.click();
+      return btn;
+    }
+
     function syncToScoreTranspose() {
       var targetKey = calcTargetKey(origKey, state.semi);
       var tog = hostEl.querySelector('.sw-tog');
       var panel = hostEl.querySelector('.sw-panel');
       if (tog && panel && !panel.classList.contains('open')) tog.click();
 
-      var baseIdx = KEY_TO_SEMI[targetKey];
-      var cands = baseIdx === undefined ? [targetKey] : [KEY_SET_SHARP[baseIdx], KEY_SET_FLAT[baseIdx]];
-
-      function findKeyBtn() {
-        var btns = hostEl.querySelectorAll('.sw-kg:not(.sw-key-actions) .sw-kb');
-        for (var i = 0; i < btns.length; i++) {
-          if (cands.indexOf(btns[i].textContent.trim()) >= 0) return btns[i];
-        }
-        return null;
-      }
-
-      var targetBtn = findKeyBtn();
-      if (!targetBtn) {
-        var enhBtn = hostEl.querySelectorAll('.sw-key-actions .sw-kb')[3];
-        if (enhBtn) enhBtn.click();
-        targetBtn = findKeyBtn();
-      }
-      if (targetBtn) {
-        targetBtn.click();
+      if (selectScoreKeyBtn(hostEl, targetKey)) {
         showToast('移调谱已同步到 ' + targetKey + ' 调');
       }
     }
@@ -937,6 +951,7 @@ ${toneCss}
 .we-page{
   font-family:-apple-system,system-ui,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
   color:var(--we-ink);line-height:1.65;width:100%;max-width:100%;margin:0;padding:0 0 96px;font-size:15px;
+  overflow-x:clip;
   --ym-accent:var(--we-accent);--ym-accent-hover:var(--we-accent-hover);--ym-accent-subtle:var(--we-accent-soft);--ym-on-accent:var(--we-on-accent);
   --ym-brand:var(--we-accent);--ym-accent2:var(--we-accent-hover);--ym-on-brand:var(--we-on-accent);--ym-glow:var(--we-accent-soft);
   --ym-bg-base:var(--we-bg);--ym-bg:var(--we-bg);--ym-bg-elevated:var(--we-elev);--ym-bg-elevated-2:var(--we-elev2);--ym-bg-sunken:var(--we-sunken);
@@ -948,10 +963,11 @@ ${toneCss}
 }
 #cecp-scorezoom{background:var(--we-bg)!important}
 .we-song-host .ym-song-tabs{display:none!important}
+.we-song-host .lyric-hl-ctrl{display:none!important}
 .we-song-host .ym-songs-wrap{margin-top:0}
 /* 覆盖 youth-engine 的 max-height:0->9999px .5s 动画（避免开合时主线程逐帧重排全谱 + 收起空转 400ms 卡顿）*/
 .we-song-host .sw-panel{
-  display:none!important;max-height:none!important;overflow:visible!important;transition:none!important;
+  display:none!important;max-height:none!important;overflow-x:clip!important;overflow-y:visible!important;transition:none!important;
 }
 .we-song-host .sw-panel.open{
   display:block!important;animation:we-panel-open .18s cubic-bezier(.22,1,.36,1) both;
@@ -1033,6 +1049,20 @@ ${toneCss}
 .we-sch.open .we-sch-arrow{transform:rotate(90deg)}
 .we-sch-body{display:none;border-top:1px solid var(--we-line);padding:4px 0 8px}
 .we-sch.open .we-sch-body{display:block}
+.we-sch-days{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:8px 0 6px;margin-bottom:2px;border-bottom:1px solid var(--we-line-soft);
+}
+.we-sch-day-tab{
+  display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+  border:1px solid var(--we-line);background:transparent;color:var(--we-ink2);
+  font:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+}
+.we-sch-day-tab:hover{border-color:var(--we-line-strong);color:var(--we-ink)}
+.we-sch-day-tab.active{background:var(--we-ctrl-bg);color:var(--we-ctrl-fg);border-color:transparent}
+.we-sch-day-sub{font-family:var(--we-mono);font-size:11px;opacity:.72;font-weight:500}
+.we-sch-day-pane{display:none}
+.we-sch-day-pane.active{display:block}
 .we-ord-row{
   display:grid;grid-template-columns:22px 116px 1fr auto;gap:12px;align-items:baseline;
   width:100%;padding:11px 4px;border:0;border-bottom:1px solid var(--we-line-soft);
@@ -1051,26 +1081,61 @@ button.we-ord-row .we-ord-tag{color:var(--we-accent-text)}
 .we-ord-row.is-highlight .we-ord-name{color:var(--we-accent-text)}
 @media(max-width:520px){.we-ord-row{grid-template-columns:18px 92px 1fr auto;gap:8px}.we-ord-time{font-size:12px}}
 
-/* ── 两场下划线切换栏 ── */
+/* ── 场次切换卡片栏（两行紧凑排版：场次+团队角标 / 日期时间·首数）── */
 .we-sess-tabs{
-  display:flex;gap:24px;border-bottom:1px solid var(--we-line);margin-top:10px;overflow-x:auto;scrollbar-width:none;
+  display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-bottom:14px;
+  border-bottom:1px solid var(--we-line);
 }
-.we-sess-tabs::-webkit-scrollbar{display:none}
 .we-sess-tab{
-  position:relative;display:inline-flex;align-items:baseline;gap:8px;padding:12px 0;border:0;background:none;
-  color:var(--we-ink2);font:inherit;cursor:pointer;white-space:nowrap;transition:color .18s;
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  min-width:128px;padding:9px 13px 10px;border-radius:11px;
+  border:1px solid var(--we-line);background:var(--we-elev2);
+  color:var(--we-ink2);font:inherit;text-align:left;cursor:pointer;
+  transition:background .16s ease,border-color .16s ease,color .16s ease,transform .12s ease;
 }
-.we-sess-tab:hover{color:var(--we-ink)}
-.we-sess-tab .t-name{font-family:var(--we-serif);font-size:19px}
-.we-sess-tab .t-meta{font-family:var(--we-mono);font-size:12px;color:var(--we-ink3)}
-.we-sess-tab.active{color:var(--we-ink)}
-.we-sess-tab.active .t-name{color:var(--we-ink);font-weight:600}
+.we-sess-tab:hover{background:var(--we-elev);border-color:var(--we-line-strong);color:var(--we-ink)}
+.we-sess-tab:active{transform:scale(.98)}
+.we-sess-tab .t-top{display:flex;align-items:center;gap:6px;width:100%}
+.we-sess-tab .t-name{
+  font-family:-apple-system,system-ui,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px;font-weight:600;line-height:1.25;letter-spacing:.01em;
+  font-variant-numeric:lining-nums tabular-nums;color:var(--we-ink);opacity:.82;
+}
+.we-sess-tab .t-team{
+  font-family:var(--we-mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;
+  padding:1px 6px;border-radius:5px;line-height:1.4;
+  background:rgba(128,128,128,.14);color:var(--we-ink2);margin-left:auto;
+}
+.we-sess-tab .t-team.team-pd{background:var(--we-accent-soft);color:var(--we-accent-text)}
+.we-sess-tab .t-team.team-rn{background:rgba(59,130,246,.13);color:#60A5FA}
+:root:not(.dark) .we-sess-tab .t-team.team-rn{color:#2563EB}
+@media(prefers-color-scheme:dark){:root:not(.light) .we-sess-tab .t-team.team-rn{color:#60A5FA}}
+.we-sess-tab .t-team.team-bo{background:rgba(16,185,129,.14);color:#34D399}
+:root:not(.dark) .we-sess-tab .t-team.team-bo{color:#059669}
+@media(prefers-color-scheme:dark){:root:not(.light) .we-sess-tab .t-team.team-bo{color:#34D399}}
+.we-sess-tab .t-meta{
+  font-family:var(--we-mono);font-size:11.5px;line-height:1.25;color:var(--we-ink3);
+  font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.we-sess-tab.active{
+  background:var(--we-elev);border-color:var(--we-accent);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--we-accent) 40%,transparent);
+}
+.we-sess-tab.active .t-name{opacity:1;color:var(--we-ink)}
+.we-sess-tab.active .t-meta{color:var(--we-ink2)}
 .we-sess-tab.active::after{
-  content:'';position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--we-accent);
+  content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:2px;
+  border-radius:2px;background:var(--we-accent);
+}
+@media(max-width:560px){
+  .we-sess-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .we-sess-tab{min-width:0;padding:8px 10px 9px}
+  .we-sess-tab .t-name{font-size:14px}
+  .we-sess-tab .t-meta{font-size:11px}
 }
 
 /* ── 无边框工作区与高对比黑白歌单胶囊 ── */
-.we-workspace{padding-top:14px}
+.we-workspace{padding-top:14px;width:100%;max-width:100%}
 .we-page p.we-sess-note{margin:0 0 12px;font-size:14px;color:var(--we-ink2)}
 .we-setlist{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .we-song-pill{
@@ -1087,7 +1152,7 @@ button.we-ord-row .we-ord-tag{color:var(--we-accent-text)}
 .we-song-copy:hover{opacity:1;background:rgba(128,128,128,.22)}
 
 /* ── 歌曲切页容器与轻量方向动画（保持 DOM 常驻、无闪白重构）── */
-.we-song-panel{display:none;contain:layout style}
+.we-song-panel{display:none;contain:layout style;width:100%;max-width:100%;overflow-x:clip}
 .we-song-panel.is-active{display:block}
 .we-song-panel.enter-next{animation:we-slide-next .22s cubic-bezier(.22,1,.36,1) both}
 .we-song-panel.enter-prev{animation:we-slide-prev .22s cubic-bezier(.22,1,.36,1) both}
@@ -1245,7 +1310,26 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 .we-ap-preset.active{background:var(--we-ctrl-bg);color:var(--we-ctrl-fg);border-color:transparent}
 .we-ap-notice{margin:0;font-size:11.5px;color:var(--we-gold);line-height:1.5}
 
-/* ── 简谱暗色开关 + 手写笔记叠加 + 荧光笔 + 标牌 ── */
+/* ── 简谱暗色开关 + 手写笔记叠加 + 荧光笔 + 标牌 + 扩展歌词卡片 ── */
+.we-target-key-banner{
+  display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;padding:4px 10px;
+  border-radius:8px;background:var(--we-accent-soft);color:var(--we-accent-text);
+  font-size:12.5px;font-weight:600;
+}
+.we-extra-card{
+  margin:0 0 14px;padding:12px 14px;border-radius:11px;
+  border:1px solid var(--we-line);background:var(--we-elev2);
+}
+.we-extra-title{
+  font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--we-accent-text);
+  margin:0 0 8px;display:flex;align-items:center;gap:6px;
+}
+.we-extra-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 18px}
+.we-extra-sec-lbl{
+  font-family:var(--we-mono);font-size:11px;font-weight:600;color:var(--we-ink3);
+  margin:0 0 4px;
+}
+.we-extra-lines{margin:0;font-size:13.5px;line-height:1.65;color:var(--we-ink);white-space:pre-line}
 .we-score-top-acts{display:inline-flex;align-items:center;gap:6px;margin-left:auto;margin-right:8px}
 .we-score-dark-btn{
   border:1px solid var(--we-line);background:transparent;color:var(--we-ink2);
@@ -1267,6 +1351,34 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
   transition:opacity .15s ease;
 }
 .we-score-stage.is-notes-hidden .we-notes-overlay{opacity:0;visibility:hidden}
+.we-img-note-layer{position:absolute;inset:0;pointer-events:none;z-index:4;transition:opacity .15s ease}
+.we-score-stage.is-notes-hidden .we-img-note-layer{opacity:0;visibility:hidden}
+.we-img-note-row{
+  position:absolute;left:3%;right:3%;transform:translateY(-50%);
+  display:flex;align-items:center;flex-wrap:nowrap;gap:4px;pointer-events:none;
+}
+.we-img-note-row.align-mid{justify-content:center}
+.we-img-note-row.align-end{justify-content:flex-end}
+.we-img-note-row.align-between{justify-content:space-between}
+.we-img-note-chip{
+  display:inline-flex;align-items:center;max-width:94%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+  padding:1px 6px;border-radius:4px;
+  font-family:"PingFang SC","Noto Sans SC","Helvetica Neue",sans-serif;
+  font-size:10.5px;font-weight:700;line-height:1.25;letter-spacing:0;
+  color:#C41E3A;background:rgba(255,255,255,.92);border:1px solid rgba(196,30,58,.32);
+  box-shadow:0 1px 3px rgba(0,0,0,.08);
+}
+.we-img-note-chip.tone-cobalt{color:#1D5FD6;background:rgba(244,248,255,.94);border-color:rgba(29,95,214,.32)}
+.we-img-note-chip.tone-emerald{color:#157A4B;background:rgba(242,252,247,.94);border-color:rgba(21,122,75,.34)}
+.we-score-stage.is-dark-score .we-img-note-chip{
+  color:#ff7b8e;background:rgba(28,28,32,.90);border-color:rgba(255,123,142,.40);
+}
+.we-score-stage.is-dark-score .we-img-note-chip.tone-cobalt{
+  color:#7cb3ff;background:rgba(22,30,44,.92);border-color:rgba(124,179,255,.40);
+}
+.we-score-stage.is-dark-score .we-img-note-chip.tone-emerald{
+  color:#5de2a5;background:rgba(18,34,27,.92);border-color:rgba(93,226,165,.40);
+}
 .we-score-stage.is-marking{outline:1.5px dashed var(--we-line-strong);outline-offset:2px}
 .we-score-stage.is-marking.tool-marker img{cursor:crosshair!important}
 .we-score-stage.is-marking.tool-hl img{cursor:text!important}
@@ -1295,12 +1407,12 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 .we-marker{
   --we-mk-tx:-15%;
   position:absolute;transform:translate(var(--we-mk-tx),-50%);pointer-events:auto;
-  display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;
-  background:var(--t-bg);color:var(--t-fg);font-size:12px;font-weight:800;line-height:1.25;white-space:nowrap;
-  box-shadow:0 2px 8px rgba(0,0,0,.26),0 0 0 1.5px rgba(255,255,255,.9);
+  display:inline-flex;align-items:center;gap:4px;padding:1.5px 6px;border-radius:5px;
+  background:var(--t-bg);color:var(--t-fg);font-size:10.5px;font-weight:800;line-height:1.2;white-space:nowrap;
+  box-shadow:0 2px 8px rgba(0,0,0,.24),0 0 0 1.5px rgba(255,255,255,.9);
   border:none;cursor:pointer;user-select:none;transition:transform .15s ease;
 }
-.we-marker.is-right{--we-mk-tx:0%}
+.we-marker.is-right,.we-marker.is-left,.we-marker.is-above{--we-mk-tx:0%}
 .we-marker:hover{transform:translate(var(--we-mk-tx),-50%) scale(1.08)}
 .we-score-stage.is-marking .we-marker::after{content:' ×';font-size:.9em;opacity:.85}
 .we-marker.pulse{animation:we-pulse .75s ease}
@@ -1310,24 +1422,33 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 }
 @media(max-width:640px){
   .we-marker{
-    font-size:7.5px;padding:1px 3px;border-radius:3px;line-height:1.15;
+    font-size:7px;padding:1px 3px;border-radius:3px;line-height:1.15;
     box-shadow:0 1px 4px rgba(0,0,0,.22),0 0 0 1px rgba(255,255,255,.88);
+  }
+  .we-img-note-chip{
+    font-size:7.5px;padding:0.5px 3.5px;border-radius:3px;line-height:1.18;
   }
 }
 @supports(font-size:1cqw){
   .sw-score .we-score-stage{container-type:inline-size}
   .sw-score .we-score-stage .we-marker{
-    font-size:clamp(7px,1.9cqw,12px);
-    padding:clamp(1px,.26cqw,2px) clamp(2.5px,.78cqw,8px);
-    border-radius:clamp(3px,.55cqw,6px);
+    font-size:clamp(6px,1.32cqw,10.5px);
+    padding:clamp(1px,.18cqw,2px) clamp(2.5px,.52cqw,6px);
+    border-radius:clamp(2.5px,.42cqw,5px);
     line-height:1.15;
     box-shadow:0 1px 4px rgba(0,0,0,.22),0 0 0 1px rgba(255,255,255,.88);
+  }
+  .sw-score .we-score-stage .we-img-note-chip{
+    font-size:clamp(5.5px,1.18cqw,10.5px);
+    padding:clamp(.5px,.15cqw,2px) clamp(2.5px,.5cqw,6px);
+    border-radius:clamp(2.5px,.35cqw,4px);
+    line-height:1.2;
   }
 }
 
 /* ── 移调谱行首标牌 + 起唱歌词荧光笔 ── */
 .we-line-badge-row{display:flex;align-items:center;gap:4px;margin:2px 0 3px}
-.we-line-badge-row.has-sec-label{margin-bottom:18px}
+.we-line-badge-row.has-sec-label,.we-trans-note-row.has-sec-label{margin-bottom:18px}
 .we-line-badge{
   display:inline-flex;align-items:center;padding:1px 6px;border-radius:5px;
   background:var(--t-bg);color:var(--t-fg);font-size:10px;font-weight:800;line-height:1.4;
@@ -1502,24 +1623,37 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     return mast;
   }
 
-  /* ══════════════ 当日流程顺序（默认折叠 · Youth 列表风）══════════════ */
+  /* ══════════════ 营会流程顺序（默认折叠 · 支持单日或多日分栏切换）══════════════ */
   function buildSchedule(onSelectSession) {
-    var items = W.schedule || [];
-    if (!items.length) return null;
+    var days = [];
+    if (Array.isArray(W.scheduleDays) && W.scheduleDays.length) {
+      days = W.scheduleDays.filter(function (d) { return d && Array.isArray(d.items) && d.items.length; });
+    } else if (Array.isArray(W.schedule) && W.schedule.length) {
+      days = [{ id: 'd1', label: W.scheduleDayLabel || '当日流程', items: W.schedule }];
+    }
+    if (!days.length) return null;
 
     var sec = el('section', { class: 'we-sch' });
-    var pdTimes = items
-      .filter(function (x) { return x.ref && x.ref.type === 'worship'; })
-      .map(function (x) { return (x.time || '').split(/[-–—]/)[0].trim(); })
-      .filter(Boolean);
-
     var head = el('button', { class: 'we-sch-head', type: 'button', 'aria-expanded': 'false' });
     head.appendChild(el('span', { class: 'we-sch-title', text: W.scheduleDayLabel || '当日流程顺序' }));
-    if (pdTimes.length) head.appendChild(el('span', { class: 'we-sch-times', text: 'PD · ' + pdTimes.join(' / ') }));
+
+    if (days.length > 1) {
+      var daySummary = days.map(function (d) { return d.label || d.id; }).filter(Boolean).join(' · ');
+      if (daySummary) head.appendChild(el('span', { class: 'we-sch-times', text: daySummary }));
+    } else {
+      var items0 = days[0].items || [];
+      var pdTimes = items0
+        .filter(function (x) { return x.ref && x.ref.type === 'worship'; })
+        .map(function (x) { return (x.time || '').split(/[-–—]/)[0].trim(); })
+        .filter(Boolean);
+      var hasOtherWorship = items0.some(function (x) {
+        return x.ref && x.ref.type === 'worship' && (x.kind === 'other-worship' || x.badge);
+      });
+      if (pdTimes.length) head.appendChild(el('span', { class: 'we-sch-times', text: (hasOtherWorship ? '敬拜 · ' : 'PD · ') + pdTimes.join(' / ') }));
+    }
     head.appendChild(el('span', { class: 'we-sch-arrow', text: '›' }));
 
-    var body = div('we-sch-body');
-    items.forEach(function (item, i) {
+    function renderScheduleRow(item, i) {
       var isPd = item.ref && item.ref.type === 'worship';
       var cls = 'we-ord-row' +
         (item.kind === 'other-worship' ? ' is-other' : '') +
@@ -1530,7 +1664,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       row.appendChild(el('span', { class: 'we-ord-name', text: item.event || '' }));
       row.appendChild(el('span', {
         class: 'we-ord-tag',
-        text: isPd ? '查看歌单 →' : (item.badge || '')
+        text: isPd ? ((item.badge ? item.badge + ' · ' : '') + '查看歌单 →') : (item.badge || '')
       }));
       if (isPd) {
         row.addEventListener('click', function () {
@@ -1539,8 +1673,40 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
           if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
         });
       }
-      body.appendChild(row);
-    });
+      return row;
+    }
+
+    var body = div('we-sch-body');
+    if (days.length > 1) {
+      var tabBar = div('we-sch-days');
+      var tabBtns = [];
+      var panes = [];
+      days.forEach(function (day, di) {
+        var tab = el('button', {
+          class: 'we-sch-day-tab' + (di === 0 ? ' active' : ''),
+          type: 'button'
+        }, [document.createTextNode(day.label || ('Day ' + (di + 1)))]);
+        if (day.sub) tab.appendChild(el('span', { class: 'we-sch-day-sub', text: day.sub }));
+        tab.addEventListener('click', function () {
+          tabBtns.forEach(function (b, bi) { b.classList.toggle('active', bi === di); });
+          panes.forEach(function (p, pi) { p.classList.toggle('active', pi === di); });
+        });
+        tabBtns.push(tab);
+        tabBar.appendChild(tab);
+
+        var pane = div('we-sch-day-pane' + (di === 0 ? ' active' : ''));
+        (day.items || []).forEach(function (item, idx) {
+          pane.appendChild(renderScheduleRow(item, idx));
+        });
+        panes.push(pane);
+      });
+      body.appendChild(tabBar);
+      panes.forEach(function (p) { body.appendChild(p); });
+    } else {
+      (days[0].items || []).forEach(function (item, idx) {
+        body.appendChild(renderScheduleRow(item, idx));
+      });
+    }
 
     head.addEventListener('click', function () {
       var open = sec.classList.toggle('open');
@@ -1626,9 +1792,10 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       }
 
       var disp = formatSectionTag(m.tag);
-      var nx = clamp(Number(m.x) || 0.03, 0.01, 0.96);
+      var nx = clamp(Number(m.x) || 0.012, 0.008, 0.94);
+      var anchorCls = nx >= 0.85 ? ' is-right' : (m.anchor === 'above' ? ' is-above' : (nx <= 0.08 ? ' is-left' : ''));
       var badge = el('button', {
-        class: 'we-marker we-tone-' + tone + (nx >= 0.85 ? ' is-right' : ''),
+        class: 'we-marker we-tone-' + tone + anchorCls,
         type: 'button',
         'data-tag': base,
         title: markMode ? '点击删除该标注' : (disp + ' 段')
@@ -1682,40 +1849,59 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
   }
 
   function highlightLinePhrase(lineEl, legendText, tone) {
-    var slots = Array.prototype.slice.call(
-      lineEl.querySelectorAll('.prev-seg:not(.p-barslot) .p-lyric:not(.p-lyric2):not(.p-lyric3):not(.p-lyric4):not(.p-lyric-extra), .sw-seg .sw-lyric')
-    );
-    if (!slots.length) return;
-
-    var nonEmpty = [];
-    var lineStr = '';
-    var charToIdx = [];
-    slots.forEach(function (slot, idx) {
-      var c = cleanLyricText(slot.textContent);
-      if (!c) return;
-      nonEmpty.push({ idx: idx, clean: c });
-      for (var k = 0; k < c.length; k++) {
-        lineStr += c[k];
-        charToIdx.push(idx);
-      }
-    });
-    if (!nonEmpty.length) return;
-
-    var startIdx = nonEmpty[0].idx;
-    if (legendText && lineStr) {
+    var laneSelectors = [
+      '.prev-seg:not(.p-barslot) .p-lyric:not(.p-lyric2):not(.p-lyric3):not(.p-lyric4):not(.p-lyric-extra), .sw-seg .sw-lyric',
+      '.prev-seg:not(.p-barslot) .p-lyric2',
+      '.prev-seg:not(.p-barslot) .p-lyric3',
+      '.prev-seg:not(.p-barslot) .p-lyric4'
+    ];
+    function analyzeSlots(list) {
+      var nonEmpty = [];
+      var lineStr = '';
+      var charToIdx = [];
+      list.forEach(function (slot, idx) {
+        var c = cleanLyricText(slot.textContent);
+        if (!c) return;
+        nonEmpty.push({ idx: idx, clean: c });
+        for (var k = 0; k < c.length; k++) {
+          lineStr += c[k];
+          charToIdx.push(idx);
+        }
+      });
       var pos = -1;
-      var maxLen = Math.min(6, legendText.length);
-      for (var len = maxLen; len >= 3; len--) {
-        pos = lineStr.indexOf(legendText.slice(0, len));
-        if (pos >= 0) break;
-      }
-      if (pos < 0 && legendText.length >= 4) {
-        for (var off = 1; off <= Math.min(6, legendText.length - 3); off++) {
-          pos = lineStr.indexOf(legendText.slice(off, off + 3));
+      if (legendText && lineStr) {
+        var maxLen = Math.min(6, legendText.length);
+        for (var len = maxLen; len >= 3; len--) {
+          pos = lineStr.indexOf(legendText.slice(0, len));
           if (pos >= 0) break;
         }
+        if (pos < 0 && legendText.length >= 4) {
+          for (var off = 1; off <= Math.min(6, legendText.length - 3); off++) {
+            pos = lineStr.indexOf(legendText.slice(off, off + 3));
+            if (pos >= 0) break;
+          }
+        }
       }
-      if (pos >= 0 && charToIdx[pos] !== undefined) startIdx = charToIdx[pos];
+      return { slots: list, nonEmpty: nonEmpty, charToIdx: charToIdx, pos: pos };
+    }
+
+    var picked = null;
+    for (var li = 0; li < laneSelectors.length; li++) {
+      var list = Array.prototype.slice.call(lineEl.querySelectorAll(laneSelectors[li]));
+      if (!list.length) continue;
+      var info = analyzeSlots(list);
+      if (!picked && info.nonEmpty.length) picked = info;
+      if (legendText && info.pos >= 0 && info.nonEmpty.length) {
+        picked = info;
+        break;
+      }
+    }
+    if (!picked || !picked.nonEmpty.length) return;
+
+    var slots = picked.slots;
+    var startIdx = picked.nonEmpty[0].idx;
+    if (picked.pos >= 0 && picked.charToIdx[picked.pos] !== undefined) {
+      startIdx = picked.charToIdx[picked.pos];
     }
 
     var count = 0;
@@ -1735,16 +1921,22 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     var endSlot = slots[endIdx];
     var startSeg = startSlot.closest('.prev-seg, .sw-seg') || startSlot;
     var endSeg = endSlot.closest('.prev-seg, .sw-seg') || endSlot;
-    var rStartSeg = offsetRectIn(startSeg, lineEl);
-    var rEndSeg = offsetRectIn(endSeg, lineEl);
-    var rVert = offsetRectIn(startSlot, lineEl);
-    if (!rVert.height) return;
+    var lineRect = lineEl.getBoundingClientRect();
+    var sRect = startSlot.getBoundingClientRect();
+    var eRect = endSlot.getBoundingClientRect();
+    var startSegRect = startSeg.getBoundingClientRect();
+    var endSegRect = endSeg.getBoundingClientRect();
+    if (!sRect.height || !lineRect.width) return;
+    var scale = (lineEl.offsetWidth > 0) ? (lineRect.width / lineEl.offsetWidth) : 1;
+    if (!(scale > 0)) scale = 1;
+    var leftEdge = Math.min(sRect.left, startSegRect.left);
+    var rightEdge = Math.max(eRect.right, endSegRect.right);
 
     var band = div('we-trans-hl we-tone-' + tone);
-    band.style.left = Math.max(0, rStartSeg.left - 3).toFixed(1) + 'px';
-    band.style.width = Math.max(22, (rEndSeg.left + rEndSeg.width) - rStartSeg.left + 6).toFixed(1) + 'px';
-    band.style.top = (rVert.top + 1).toFixed(1) + 'px';
-    band.style.height = Math.max(16, rVert.height - 2).toFixed(1) + 'px';
+    band.style.left = Math.max(0, (leftEdge - lineRect.left) / scale - 3).toFixed(1) + 'px';
+    band.style.width = Math.max(22, (rightEdge - leftEdge) / scale + 6).toFixed(1) + 'px';
+    band.style.top = ((sRect.top - lineRect.top) / scale + 1).toFixed(1) + 'px';
+    band.style.height = Math.max(16, sRect.height / scale - 2).toFixed(1) + 'px';
     lineEl.appendChild(band);
   }
 
@@ -1827,6 +2019,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     });
 
     var lines = Array.prototype.slice.call(lbDiv.querySelectorAll('.sw-lline'));
+    var pendingHighlights = [];
     markers.forEach(function (m) {
       var lineEl = Number(m.line) > 0 ? lines[Number(m.line) - 1] : findMatchingLineForMarker(lines, legendMap, m.tag);
       if (!lineEl) return;
@@ -1843,7 +2036,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         text: formatSectionTag(m.tag)
       }));
 
-      highlightLinePhrase(lineEl, legendMap[base] || '', tone);
+      pendingHighlights.push({ lineEl: lineEl, legend: legendMap[base] || '', tone: tone });
     });
 
     if (notes.length && lines.length) {
@@ -1878,8 +2071,9 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         var allMid = poses.every(function (p) { return p === 'mid'; });
         var allStart = poses.every(function (p) { return p === 'start'; });
         var alignCls = allEnd ? ' align-end' : (allMid ? ' align-mid' : (!allStart ? ' align-between' : ''));
+        var hasSecLabel = !!lineEl.querySelector('.strict-label-row .sec-label');
 
-        var noteRow = div('we-trans-note-row' + alignCls);
+        var noteRow = div('we-trans-note-row' + alignCls + (hasSecLabel ? ' has-sec-label' : ''));
         items.forEach(function (it) {
           var toneCls = it.tone === 'cobalt' ? ' tone-cobalt' : (it.tone === 'emerald' ? ' tone-emerald' : '');
           noteRow.appendChild(el('span', {
@@ -1889,6 +2083,9 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         });
 
         var badgeRow = lineEl.querySelector(':scope > .we-line-badge-row');
+        if (badgeRow && showNotesMode && hasSecLabel) {
+          badgeRow.classList.remove('has-sec-label');
+        }
         if (badgeRow && badgeRow.nextSibling) {
           lineEl.insertBefore(noteRow, badgeRow.nextSibling);
         } else if (badgeRow) {
@@ -1900,6 +2097,9 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     }
 
     adjustPageHeightForNotes(lbDiv);
+    pendingHighlights.forEach(function (h) {
+      highlightLinePhrase(h.lineEl, h.legend, h.tone);
+    });
   }
 
   function observeTransposeLines(hostEl, songEntry) {
@@ -2025,23 +2225,103 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
   function ensureNotesOverlay(stage, songEntry) {
     if (!stage) return;
-    Array.prototype.forEach.call(stage.querySelectorAll('.we-notes-overlay'), function (n) {
+    Array.prototype.forEach.call(stage.querySelectorAll('.we-notes-overlay, .we-img-note-layer'), function (n) {
       n.parentNode.removeChild(n);
     });
     stage.classList.toggle('is-notes-hidden', !showNotesMode);
     var url = resolveNotesImgUrl(songEntry);
-    if (!url) return;
-    var ov = el('img', {
-      class: 'we-notes-overlay',
-      src: url,
-      alt: '',
-      'aria-hidden': 'true'
-    });
-    var hlLayer = stage.querySelector('.we-hl-layer');
     var mLayer = stage.querySelector('.we-marker-layer');
-    if (mLayer) stage.insertBefore(ov, mLayer);
-    else if (hlLayer && hlLayer.nextSibling) stage.insertBefore(ov, hlLayer.nextSibling);
-    else stage.appendChild(ov);
+    var hlLayer = stage.querySelector('.we-hl-layer');
+    if (url) {
+      var ov = el('img', {
+        class: 'we-notes-overlay',
+        src: url,
+        alt: '',
+        'aria-hidden': 'true'
+      });
+      if (mLayer) stage.insertBefore(ov, mLayer);
+      else if (hlLayer && hlLayer.nextSibling) stage.insertBefore(ov, hlLayer.nextSibling);
+      else stage.appendChild(ov);
+      return;
+    }
+
+    var notes = songEntry && Array.isArray(songEntry.notes) ? songEntry.notes : [];
+    if (!notes.length) return;
+
+    var origKey = String(songEntry.key || 'C').trim();
+    var preferFlat = !!FLAT_KEYS[origKey];
+    var layer = div('we-img-note-layer');
+
+    var groups = [];
+    var byKey = {};
+    notes.forEach(function (it, idx) {
+      if (!it || !it.text) return;
+      var hasIy = it.iy !== undefined && it.iy !== null && Number.isFinite(Number(it.iy));
+      var gKey = hasIy
+        ? ('iy:' + Number(it.iy).toFixed(4))
+        : (Number(it.line) > 0 ? ('ln:' + Number(it.line)) : ('idx:' + idx));
+      if (!byKey[gKey]) {
+        byKey[gKey] = {
+          iy: hasIy ? Number(it.iy) : null,
+          line: Number(it.line) || 0,
+          items: []
+        };
+        groups.push(byKey[gKey]);
+      }
+      byKey[gKey].items.push(it);
+    });
+
+    groups.forEach(function (g, gIdx) {
+      var topVal = (g.iy !== null)
+        ? clamp(g.iy, 0.04, 0.96)
+        : (g.line > 0 ? clamp(0.14 + (g.line - 1) * 0.115, 0.08, 0.94) : clamp(0.18 + gIdx * 0.12, 0.08, 0.94));
+      var items = g.items;
+      var hasExplicitIx = items.some(function (it) { return it.ix !== undefined && it.ix !== null && Number.isFinite(Number(it.ix)); });
+
+      if (hasExplicitIx) {
+        items.forEach(function (it) {
+          var row = div('we-img-note-row' + (it.pos === 'end' ? ' align-end' : (it.pos === 'mid' ? ' align-mid' : '')));
+          row.style.top = (topVal * 100).toFixed(2) + '%';
+          if (it.ix !== undefined && it.ix !== null && Number.isFinite(Number(it.ix))) {
+            var leftPct = (clamp(Number(it.ix), 0.01, 0.92) * 100).toFixed(2) + '%';
+            if (it.pos === 'end') {
+              row.style.left = '2%';
+              row.style.right = (clamp(1 - Number(it.ix), 0.02, 0.6) * 100).toFixed(2) + '%';
+            } else {
+              row.style.left = leftPct;
+              row.style.right = '2%';
+            }
+          }
+          var toneCls = it.tone === 'cobalt' ? ' tone-cobalt' : (it.tone === 'emerald' ? ' tone-emerald' : '');
+          row.appendChild(el('span', {
+            class: 'we-img-note-chip' + toneCls,
+            text: renderTransposedNoteText(it.text, 0, preferFlat, true)
+          }));
+          layer.appendChild(row);
+        });
+        return;
+      }
+
+      var poses = items.map(function (it) { return it.pos || 'start'; });
+      var allEnd = poses.every(function (p) { return p === 'end'; });
+      var allMid = poses.every(function (p) { return p === 'mid'; });
+      var allStart = poses.every(function (p) { return p === 'start'; });
+      var alignCls = allEnd ? ' align-end' : (allMid ? ' align-mid' : (!allStart ? ' align-between' : ''));
+      var row = div('we-img-note-row' + alignCls);
+      row.style.top = (topVal * 100).toFixed(2) + '%';
+      items.forEach(function (it) {
+        var toneCls = it.tone === 'cobalt' ? ' tone-cobalt' : (it.tone === 'emerald' ? ' tone-emerald' : '');
+        row.appendChild(el('span', {
+          class: 'we-img-note-chip' + toneCls,
+          text: renderTransposedNoteText(it.text, 0, preferFlat, true)
+        }));
+      });
+      layer.appendChild(row);
+    });
+
+    if (mLayer) stage.insertBefore(layer, mLayer);
+    else if (hlLayer && hlLayer.nextSibling) stage.insertBefore(layer, hlLayer.nextSibling);
+    else stage.appendChild(layer);
   }
 
   function syncNotesButtons() {
@@ -2111,7 +2391,9 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     var orderEl = div('we-gal-order');
     var actsEl = div('we-gal-acts');
 
-    var hasAnyNotes = songs.some(function (x) { return !!resolveNotesImgUrl(x); });
+    var hasAnyNotes = songs.some(function (x) {
+      return !!resolveNotesImgUrl(x) || (Array.isArray(x.notes) && x.notes.length > 0);
+    });
     if (hasAnyNotes) {
       var galNotesBtn = el('button', {
         class: 'we-score-dark-btn we-notes-btn' + (showNotesMode ? ' on' : ''),
@@ -2229,8 +2511,10 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
           getMarkerHls(m).forEach(function (h) {
             hlLayer.appendChild(createHlBandEl(h, tone));
           });
-          var badge = el('span', { class: 'we-marker we-tone-' + tone, text: formatSectionTag(m.tag) });
-          badge.style.left = (clamp(Number(m.x) || 0.03, 0.01, 0.96) * 100).toFixed(2) + '%';
+          var gnx = clamp(Number(m.x) || 0.012, 0.008, 0.94);
+          var gAnchorCls = gnx >= 0.85 ? ' is-right' : (m.anchor === 'above' ? ' is-above' : (gnx <= 0.08 ? ' is-left' : ''));
+          var badge = el('span', { class: 'we-marker we-tone-' + tone + gAnchorCls, text: formatSectionTag(m.tag) });
+          badge.style.left = (gnx * 100).toFixed(2) + '%';
           badge.style.top = (clamp(Number(m.y) || 0.2, 0.02, 0.98) * 100).toFixed(2) + '%';
           mLayer.appendChild(badge);
         });
@@ -2481,7 +2765,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       }
       var createdMarker = false;
       if (!found) {
-        found = { tag: tag, x: 0.03, y: round3(clamp(y + h / 2, 0.03, 0.97)), hls: [] };
+        found = { tag: tag, x: 0.012, y: round3(clamp(y + h / 2, 0.03, 0.97)), hls: [] };
         songEntry.markers.push(found);
         createdMarker = true;
       }
@@ -2506,8 +2790,89 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     });
   }
 
+  function applyDefaultTargetKey(wrapRoot, songEntry) {
+    if (!wrapRoot || !songEntry || !songEntry.targetKey || songEntry.targetKey === (songEntry.key || '')) return;
+    if (wrapRoot.__weTargetKeyApplied) return;
+    if (!wrapRoot.isConnected || wrapRoot.offsetWidth <= 0) return;
+    wrapRoot.__weTargetKeyApplied = true;
+
+    if (!wrapRoot.querySelector('.we-target-key-banner')) {
+      var banner = el('div', {
+        class: 'we-target-key-banner',
+        text: '已自动移调至 1 = ' + songEntry.targetKey + '（曲库原调 ' + (songEntry.key || '') + '）'
+      });
+      var swPanelEl = wrapRoot.querySelector('.sw-panel');
+      if (swPanelEl && swPanelEl.parentNode === wrapRoot) {
+        wrapRoot.insertBefore(banner, swPanelEl);
+      } else {
+        wrapRoot.appendChild(banner);
+      }
+    }
+
+    var normKey = function (k) {
+      return String(k || '').trim().replace(/♯/g, '#').replace(/♭/g, 'b');
+    };
+    var targetKey = normKey(songEntry.targetKey);
+    var btns = wrapRoot.querySelectorAll('.sw-kg:not(.sw-key-actions) .sw-kb');
+    var matchBtn = null;
+    for (var i = 0; i < btns.length; i++) {
+      if (normKey(btns[i].textContent) === targetKey) { matchBtn = btns[i]; break; }
+    }
+    if (!matchBtn) {
+      var enhBtn = wrapRoot.querySelectorAll('.sw-key-actions .sw-kb')[3];
+      if (enhBtn) enhBtn.click();
+      btns = wrapRoot.querySelectorAll('.sw-kg:not(.sw-key-actions) .sw-kb');
+      for (var j = 0; j < btns.length; j++) {
+        if (normKey(btns[j].textContent) === targetKey) { matchBtn = btns[j]; break; }
+      }
+    }
+    if (matchBtn) matchBtn.click();
+
+    var tog = wrapRoot.querySelector('.sw-tog');
+    var panel = wrapRoot.querySelector('.sw-panel');
+    if (tog && panel && !panel.classList.contains('open')) tog.click();
+
+    if (panel && panel.classList.contains('open')) {
+      requestAnimationFrame(function () {
+        if (!wrapRoot.isConnected) return;
+        panel.classList.remove('we-fitting');
+        var pg = panel.querySelector('.sw-page');
+        var lb = panel.querySelector('.sw-lb');
+        if ((pg && pg.classList.contains('is-fitting')) || panel.offsetHeight < 40) {
+          if (pg) pg.classList.remove('is-fitting');
+          try { window.dispatchEvent(new Event('resize')); } catch (_) {}
+        }
+        if (lb && lb.__weSyncBadges) lb.__weSyncBadges();
+      });
+    }
+  }
+
+  function renderNotesCard(wrapRoot, scoreBox, songEntry) {
+    if (!wrapRoot || !songEntry || !songEntry.notesCard || wrapRoot.querySelector('.we-extra-card')) return;
+    var nc = songEntry.notesCard;
+    var card = div('we-extra-card');
+    if (nc.title) card.appendChild(el('p', { class: 'we-extra-title', text: nc.title }));
+    var grid = div('we-extra-grid');
+    (nc.sections || []).forEach(function (sec) {
+      if (!sec) return;
+      var col = div('we-extra-sec');
+      if (sec.label) col.appendChild(el('p', { class: 'we-extra-sec-lbl', text: sec.label }));
+      var linesText = Array.isArray(sec.lines) ? sec.lines.join('\n') : String(sec.lines || '');
+      if (linesText) col.appendChild(el('p', { class: 'we-extra-lines', text: linesText }));
+      grid.appendChild(col);
+    });
+    card.appendChild(grid);
+    if (scoreBox && scoreBox.parentNode === wrapRoot) {
+      wrapRoot.insertBefore(card, scoreBox);
+    } else {
+      wrapRoot.appendChild(card);
+    }
+  }
+
   function attachScoreAnnotations(hostEl, songEntry, onChanged) {
     var scoreBox = hostEl.querySelector('.sw-score');
+    var wrapRoot = hostEl.querySelector('.sw-wrap') || hostEl;
+    renderNotesCard(wrapRoot, scoreBox, songEntry);
     if (scoreBox) {
       // 在简谱标题栏注入「手写笔记」与「暗色谱面」开关
       var scoreTop = scoreBox.querySelector('.sw-score-top');
@@ -2600,6 +2965,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     }
 
     observeTransposeLines(hostEl, songEntry);
+    applyDefaultTargetKey(wrapRoot, songEntry);
   }
 
   /* ══════════════ 吸顶编曲顺序条（原地更新 DOM，保持 sticky 稳固）══════════════ */
@@ -3000,19 +3366,51 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       mountSession();
     }
 
+    function buildSessionDayMap() {
+      var map = {};
+      var days = Array.isArray(W.scheduleDays) ? W.scheduleDays : [];
+      days.forEach(function (d) {
+        if (!d || !Array.isArray(d.items)) return;
+        var fullLabel = d.label || '';
+        var shortLabel = fullLabel.replace(/^\d+月(\d+)号?$/, '$1日');
+        d.items.forEach(function (it) {
+          if (it && it.ref && it.ref.type === 'worship' && it.ref.id) {
+            map[it.ref.id] = { full: fullLabel, short: shortLabel };
+          }
+        });
+      });
+      return map;
+    }
+
     function renderNavAndTabs() {
       sessionsWrap.innerHTML = '';
+      var dayMap = buildSessionDayMap();
       (W.sessions || []).forEach(function (sess) {
         var songs = sess.songs || [];
         var isAct = sess.id === activeSessionId;
+        var rawLabel = String(sess.label || sess.id || '').trim();
+        var mTeam = rawLabel.match(/^(.*?)\s+([A-Z]{2,4})$/);
+        var baseName = (mTeam ? mTeam[1] : rawLabel).replace(/([\u4e00-\u9fff])(\d+)/g, '$1 $2');
+        var teamCode = sess.team || (mTeam ? mTeam[2] : '');
+        var startTime = String(sess.time || '').split(/[-–—]/)[0].trim();
+        var dayInfo = dayMap[sess.id] || null;
+        var dayShort = dayInfo ? dayInfo.short : '';
+
         var tab = el('button', {
           class: 'we-sess-tab' + (isAct ? ' active' : ''),
           type: 'button'
         });
-        tab.appendChild(el('span', { class: 't-name', text: sess.label || sess.id }));
+        var topRow = div('t-top');
+        topRow.appendChild(el('span', { class: 't-name', text: baseName }));
+        if (teamCode) {
+          var tLow = teamCode.toLowerCase();
+          var teamCls = tLow === 'pd' ? ' team-pd' : (tLow === 'rn' ? ' team-rn' : (tLow === 'bo' ? ' team-bo' : ''));
+          topRow.appendChild(el('span', { class: 't-team' + teamCls, text: teamCode }));
+        }
+        tab.appendChild(topRow);
         tab.appendChild(el('span', {
           class: 't-meta',
-          text: [sess.time, songs.length + ' 首'].filter(Boolean).join(' · ')
+          text: [dayShort ? (dayShort + (startTime ? ' ' + startTime : '')) : startTime, songs.length + '首'].filter(Boolean).join(' · ')
         }));
         tab.addEventListener('click', function () { selectSession(sess.id); });
         sessionsWrap.appendChild(tab);
@@ -3215,6 +3613,18 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         Array.prototype.forEach.call(activePanelEntry.host.querySelectorAll('audio'), function (a) {
           if (a.preload === 'none') a.preload = 'metadata';
         });
+        var openSwPanel = activePanelEntry.host.querySelector('.sw-panel.open');
+        if (openSwPanel) {
+          requestAnimationFrame(function () {
+            if (!openSwPanel.isConnected) return;
+            openSwPanel.classList.remove('we-fitting');
+            var pg = openSwPanel.querySelector('.sw-page');
+            if (pg) pg.classList.remove('is-fitting');
+            try { window.dispatchEvent(new Event('resize')); } catch (_) {}
+            var lb = openSwPanel.querySelector('.sw-lb');
+            if (lb && lb.__weSyncBadges) lb.__weSyncBadges();
+          });
+        }
       }
 
       if (opts.scroll) {
@@ -3236,7 +3646,10 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         return;
       }
 
-      if (sess.note) workspace.appendChild(el('p', { class: 'we-sess-note', text: sess.note }));
+      var dayMap = buildSessionDayMap();
+      var dayInfo = dayMap[sess.id];
+      var sessBanner = [dayInfo ? dayInfo.full : '', sess.time, sess.note].filter(Boolean).join(' · ');
+      if (sessBanner) workspace.appendChild(el('p', { class: 'we-sess-note', text: sessBanner }));
 
       var songs = sess.songs || [];
       if (!songs.length) {
@@ -3255,7 +3668,11 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         });
         pill.appendChild(el('span', { class: 'we-song-num', text: (idx + 1 < 10 ? '0' : '') + (idx + 1) }));
         pill.appendChild(el('span', { text: song.title || song.id }));
-        if (song.key) pill.appendChild(el('span', { class: 'we-song-key', text: song.key }));
+        var pillKey = song.targetKey || song.key;
+        if (pillKey) pill.appendChild(el('span', { class: 'we-song-key', text: pillKey }));
+        if (song.targetKey && song.targetKey !== song.key) {
+          pill.title = '曲库原调 ' + song.key + ' → 移调 ' + song.targetKey;
+        }
 
         var copySpan = el('span', {
           class: 'we-song-copy',
