@@ -547,9 +547,9 @@
           "title": "圣洁到永远",
           "artist": "其他",
           "key": "E",
-          "targetKey": "C",
+          "targetKey": "G",
           "bpm": 72,
-          "note": "BO 定调 1 = C（原调 E 降 4 半音，已自动展开 C 调移调谱）",
+          "note": "BO 定调 1 = G（原调 E 升 3 半音，已自动展开 G 调移调谱）",
           "order": [],
           "legend": [
             { "tag": "副歌", "text": "众天使呼喊圣" }
