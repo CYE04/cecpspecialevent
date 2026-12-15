@@ -922,6 +922,13 @@ window.WorshipEngine = {};
   --we-ctrl-bg:#1D1D1F;--we-ctrl-fg:#FFFFFF;
   --we-accent:#B8863B;--we-accent-hover:#9C6F2E;--we-accent-text:#8F6425;--we-accent-soft:rgba(184,134,59,.10);--we-on-accent:#FFFFFF;
   --we-gold:var(--we-accent-text);--we-gold-soft:var(--we-accent-soft);--we-mint:#6E6E73;--we-mint-soft:rgba(0,0,0,.05);
+  --t-pd:#B8863B;--t-pd-soft:rgba(184,134,59,.12);--t-pd-ink:#8F6425;
+  --t-rn:#2563EB;--t-rn-soft:rgba(37,99,235,.10);--t-rn-ink:#1D4ED8;
+  --t-bo:#059669;--t-bo-soft:rgba(5,150,105,.10);--t-bo-ink:#047857;
+  --t-mi:#7C3AED;--t-mi-soft:rgba(124,58,237,.10);--t-mi-ink:#6D28D9;
+  --t-fe:#E11D48;--t-fe-soft:rgba(225,29,72,.10);--t-fe-ink:#BE123C;
+  --t-other:#0891B2;--t-other-soft:rgba(8,145,178,.10);--t-other-ink:#0E7490;
+  --ws-key-fg:#FFFFFF;
   --we-serif:Georgia,"Songti SC","Noto Serif SC","Source Han Serif SC","STSong",serif;
   --we-mono:'DM Mono','SF Mono',ui-monospace,monospace;
 }
@@ -934,6 +941,13 @@ window.WorshipEngine = {};
     --we-ctrl-bg:#F5F5F7;--we-ctrl-fg:#111113;
     --we-accent:#D4A85C;--we-accent-hover:#E2BC76;--we-accent-text:#D4A85C;--we-accent-soft:rgba(212,168,92,.14);--we-on-accent:#1A140A;
     --we-gold:var(--we-accent-text);--we-gold-soft:var(--we-accent-soft);--we-mint:#A1A1A6;--we-mint-soft:rgba(255,255,255,.06);
+    --t-pd:#D4A85C;--t-pd-soft:rgba(212,168,92,.16);--t-pd-ink:#E5BF78;
+    --t-rn:#60A5FA;--t-rn-soft:rgba(96,165,250,.15);--t-rn-ink:#93C5FD;
+    --t-bo:#34D399;--t-bo-soft:rgba(52,211,153,.15);--t-bo-ink:#6EE7B7;
+    --t-mi:#A78BFA;--t-mi-soft:rgba(167,139,250,.16);--t-mi-ink:#C4B5FD;
+    --t-fe:#FB7185;--t-fe-soft:rgba(251,113,133,.15);--t-fe-ink:#FDA4AF;
+    --t-other:#22D3EE;--t-other-soft:rgba(34,211,238,.14);--t-other-ink:#67E8F9;
+    --ws-key-fg:#111113;
   }
 }
 html.dark{
@@ -944,6 +958,13 @@ html.dark{
   --we-ctrl-bg:#F5F5F7;--we-ctrl-fg:#111113;
   --we-accent:#D4A85C;--we-accent-hover:#E2BC76;--we-accent-text:#D4A85C;--we-accent-soft:rgba(212,168,92,.14);--we-on-accent:#1A140A;
   --we-gold:var(--we-accent-text);--we-gold-soft:var(--we-accent-soft);--we-mint:#A1A1A6;--we-mint-soft:rgba(255,255,255,.06);
+  --t-pd:#D4A85C;--t-pd-soft:rgba(212,168,92,.16);--t-pd-ink:#E5BF78;
+  --t-rn:#60A5FA;--t-rn-soft:rgba(96,165,250,.15);--t-rn-ink:#93C5FD;
+  --t-bo:#34D399;--t-bo-soft:rgba(52,211,153,.15);--t-bo-ink:#6EE7B7;
+  --t-mi:#A78BFA;--t-mi-soft:rgba(167,139,250,.16);--t-mi-ink:#C4B5FD;
+  --t-fe:#FB7185;--t-fe-soft:rgba(251,113,133,.15);--t-fe-ink:#FDA4AF;
+  --t-other:#22D3EE;--t-other-soft:rgba(34,211,238,.14);--t-other-ink:#67E8F9;
+  --ws-key-fg:#111113;
 }
 ${toneCss}
 
@@ -1016,18 +1037,32 @@ ${toneCss}
 .we-page.we-focus-mode .we-sess-note,
 .we-page.we-focus-mode .we-setlist{display:none!important}
 
-/* ── 极简编辑型页头 Masthead（与 cecp.it New Theme 同源黑白 + 香槟金点缀）── */
-.we-mast{padding:14px 0 16px;border-bottom:1px solid var(--we-line)}
-.we-mast-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+/* ── 极简编辑型页头卡片 Masthead（与日程/分组/场次对齐 + 多色团队顶条）── */
+.we-mast{
+  position:relative;overflow:hidden;border-radius:14px;border:1px solid var(--we-line);
+  padding:20px 20px 18px;margin:4px 0 12px;
+  background:radial-gradient(620px 200px at 100% 0%,rgba(212,168,92,.11),transparent 65%),
+             radial-gradient(480px 180px at 0% 100%,rgba(96,165,250,.08),transparent 60%),var(--we-elev);
+}
+.we-mast::before{
+  content:'';position:absolute;left:0;right:0;top:0;height:3px;
+  background:linear-gradient(90deg,var(--t-pd) 0%,var(--t-rn) 35%,var(--t-bo) 70%,var(--t-mi) 100%);
+}
+.we-mast-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:8px}
 .we-page .we-eyebrow{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.16em;color:var(--we-ink2);margin:0}
 .we-eyebrow-dot{width:5px;height:5px;border-radius:50%;background:var(--we-accent);flex:0 0 auto}
 .we-mast-badge{
   font-size:11.5px;font-weight:500;padding:2px 9px;border-radius:999px;
   border:1px solid var(--we-line);background:var(--we-elev2);color:var(--we-ink2);white-space:nowrap;
 }
-.we-page h1.we-mast-title{font-family:var(--we-serif);font-weight:400;font-size:clamp(28px,5vw,40px);line-height:1.18;letter-spacing:.01em;color:var(--we-ink);margin:10px 0 6px}
-.we-page p.we-mast-sub{font-family:var(--we-serif);font-size:clamp(16px,3.2vw,20px);color:var(--we-ink2);margin:0 0 12px;line-height:1.5}
-.we-mast-meta{font-family:var(--we-mono);font-size:12.5px;color:var(--we-ink3);letter-spacing:.02em}
+.we-page h1.we-mast-title{font-family:var(--we-serif);font-weight:600;font-size:clamp(26px,4.8vw,36px);line-height:1.18;letter-spacing:.02em;color:var(--we-ink);margin:0 0 6px}
+.we-page p.we-mast-sub{font-family:var(--we-serif);font-size:clamp(16px,3.2vw,20px);color:var(--we-accent-text);margin:0 0 14px;line-height:1.45;font-weight:500}
+.we-mast-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-family:var(--we-mono);font-size:12px;color:var(--we-ink2);letter-spacing:.01em}
+.we-mast-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
+  border:1px solid var(--we-line);background:var(--we-elev2);line-height:1.35;color:var(--we-ink2);
+}
+.we-mast-teams{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
 .we-team-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
 .we-team-chip{
   font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;
@@ -1036,18 +1071,38 @@ ${toneCss}
 
 /* ── 轻量收起式当日流程条 ── */
 .we-sch{
-  background:var(--we-elev2);border:1px solid var(--we-line);border-radius:12px;
-  margin:14px 0 4px;padding:0 14px;
+  --sch-sermon-bg:rgba(59,91,219,.07);--sch-sermon-bd:rgba(59,91,219,.22);--sch-sermon-bar:#3B5BDB;--sch-sermon-ink:#2B45B5;--sch-sermon-pill:rgba(59,91,219,.10);
+  --sch-hl-bg:rgba(31,122,82,.07);--sch-hl-bd:rgba(31,122,82,.22);--sch-hl-bar:#1F7A52;--sch-hl-ink:#1B6B47;
+  background:var(--we-elev2);border:1px solid var(--we-line);border-radius:14px;
+  margin:12px 0 0;padding:0 18px;
+}
+@media(prefers-color-scheme:dark){
+  :root:not(.light) .we-sch{
+    --sch-sermon-bg:rgba(99,132,255,.11);--sch-sermon-bd:rgba(124,154,255,.28);--sch-sermon-bar:#6C8EFF;--sch-sermon-ink:#9BB5FF;--sch-sermon-pill:rgba(108,142,255,.16);
+    --sch-hl-bg:rgba(56,178,123,.10);--sch-hl-bd:rgba(56,178,123,.26);--sch-hl-bar:#38B27B;--sch-hl-ink:#6CD4A3;
+  }
+}
+html.dark .we-sch{
+  --sch-sermon-bg:rgba(99,132,255,.11);--sch-sermon-bd:rgba(124,154,255,.28);--sch-sermon-bar:#6C8EFF;--sch-sermon-ink:#9BB5FF;--sch-sermon-pill:rgba(108,142,255,.16);
+  --sch-hl-bg:rgba(56,178,123,.10);--sch-hl-bd:rgba(56,178,123,.26);--sch-hl-bar:#38B27B;--sch-hl-ink:#6CD4A3;
 }
 .we-sch-head{
-  width:100%;display:flex;align-items:center;gap:10px;padding:12px 0;border:none;background:none;
-  color:var(--we-ink);font:inherit;text-align:left;cursor:pointer;
+  width:100%;display:flex;align-items:center;gap:10px;padding:13px 0;border:none;background:none;
+  color:var(--we-ink);font:inherit;text-align:left;cursor:pointer;outline:none;
 }
+.we-sch-head:focus{outline:none}
+.we-sch-head:focus-visible{outline:2px solid var(--we-accent);outline-offset:-2px;border-radius:10px}
+.we-sch-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--we-accent)}
+.we-groups .we-sch-dot{background:var(--t-bo)}
 .we-sch-title{font-family:var(--we-serif);font-size:17px;color:var(--we-ink);flex:1;min-width:0}
 .we-sch-times{font-family:var(--we-mono);font-size:12px;color:var(--we-ink2);white-space:nowrap}
-.we-sch-arrow{color:var(--we-ink3);transition:transform .2s ease;font-size:15px}
+.we-sch-arrow{
+  width:24px;height:24px;border-radius:999px;display:inline-grid;place-items:center;
+  background:var(--we-sunken);color:var(--we-ink2);font-size:14px;line-height:1;flex:0 0 auto;
+  transition:transform .2s ease,background .15s;
+}
 .we-sch.open .we-sch-arrow{transform:rotate(90deg)}
-.we-sch-body{display:none;border-top:1px solid var(--we-line);padding:4px 0 8px}
+.we-sch-body{display:none;border-top:1px solid var(--we-line);padding:4px 0 12px}
 .we-sch.open .we-sch-body{display:block}
 .we-sch-days{
   display:flex;align-items:center;gap:6px;flex-wrap:wrap;
@@ -1061,30 +1116,100 @@ ${toneCss}
 .we-sch-day-tab:hover{border-color:var(--we-line-strong);color:var(--we-ink)}
 .we-sch-day-tab.active{background:var(--we-ctrl-bg);color:var(--we-ctrl-fg);border-color:transparent}
 .we-sch-day-sub{font-family:var(--we-mono);font-size:11px;opacity:.72;font-weight:500}
+.we-sch-legend{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:6px 2px 8px;font-size:11.5px;color:var(--we-ink3);
+}
+.we-sch-leg-item{display:inline-flex;align-items:center;gap:5px}
+.we-sch-leg-dot{width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+.we-sch-leg-dot.is-worship{background:var(--we-accent)}
+.we-sch-leg-dot.is-sermon{background:var(--sch-sermon-bar)}
+.we-sch-leg-dot.is-highlight{background:var(--sch-hl-bar)}
 .we-sch-day-pane{display:none}
-.we-sch-day-pane.active{display:block}
+.we-sch-day-pane.active{display:flex;flex-direction:column;gap:4px;padding:2px 0 4px}
 .we-ord-row{
-  display:grid;grid-template-columns:22px 116px 1fr auto;gap:12px;align-items:baseline;
-  width:100%;padding:11px 4px;border:0;border-bottom:1px solid var(--we-line-soft);
+  display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:12px;align-items:center;
+  width:100%;padding:10px 14px;border:1px solid transparent;border-left:3px solid transparent;border-radius:10px;
   background:none;text-align:left;font:inherit;color:var(--we-ink);
 }
-.we-ord-row:last-child{border-bottom:0}
-.we-ord-num{font-family:var(--we-serif);font-size:13px;color:var(--we-ink3)}
-.we-ord-time{font-family:var(--we-mono);font-size:13px;font-weight:500;color:var(--we-ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.we-ord-time{font-family:var(--we-mono);font-size:12.5px;font-weight:500;color:var(--we-ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
 .we-ord-main{min-width:0;display:flex;flex-direction:column;gap:1px}
-.we-ord-name{font-family:var(--we-serif);font-size:16px;color:var(--we-ink)}
+.we-ord-name{font-family:var(--we-serif);font-size:15.5px;line-height:1.4;color:var(--we-ink)}
 .we-ord-it{font-size:11.5px;color:var(--we-ink3);line-height:1.35;font-weight:400}
 .we-ord-tag{font-family:var(--we-mono);font-size:11.5px;color:var(--we-ink3);white-space:nowrap}
-button.we-ord-row{cursor:pointer;border-radius:8px;transition:background .15s}
-button.we-ord-row:hover{background:var(--we-accent-soft)}
-button.we-ord-row .we-ord-name{color:var(--we-accent-text);font-weight:600}
-button.we-ord-row .we-ord-tag{color:var(--we-accent-text)}
-.we-ord-row.is-other .we-ord-name{color:var(--we-ink2)}
-.we-ord-row.is-highlight .we-ord-name{color:var(--we-accent-text)}
-@media(max-width:520px){.we-ord-row{grid-template-columns:18px 92px 1fr auto;gap:8px}.we-ord-time{font-size:12px}}
+.we-ord-tag:empty{display:none}
+button.we-ord-row.is-worship{
+  cursor:pointer;outline:none;
+  background:color-mix(in srgb,var(--we-accent-soft) 55%,var(--we-elev));
+  border-color:color-mix(in srgb,var(--we-accent) 26%,var(--we-line));
+  border-left:3px solid var(--we-accent);
+  transition:background .15s,border-color .15s;
+}
+button.we-ord-row.is-worship:hover{
+  background:color-mix(in srgb,var(--we-accent-soft) 88%,var(--we-elev));
+  border-color:color-mix(in srgb,var(--we-accent) 44%,var(--we-line));
+}
+button.we-ord-row.is-worship:focus-visible{outline:2px solid var(--we-accent);outline-offset:1px}
+button.we-ord-row.is-worship .we-ord-time{color:var(--we-accent-text);font-weight:600}
+button.we-ord-row.is-worship .we-ord-name{color:var(--we-accent-text);font-weight:700}
+button.we-ord-row.is-worship .we-ord-tag{
+  display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;
+  background:var(--we-accent-soft);border:1px solid color-mix(in srgb,var(--we-accent) 32%,transparent);
+  color:var(--we-accent-text);font-weight:600;font-size:11.5px;
+}
+.we-ord-team{
+  padding:1px 6px;border-radius:5px;font-weight:700;font-size:10.5px;line-height:1.35;letter-spacing:.03em;
+}
+.we-ord-row.is-sermon{
+  background:var(--sch-sermon-bg);border-color:var(--sch-sermon-bd);border-left:3px solid var(--sch-sermon-bar);
+}
+.we-ord-row.is-sermon .we-ord-time{color:var(--sch-sermon-ink);font-weight:600}
+.we-ord-row.is-sermon .we-ord-name{color:var(--we-ink);font-weight:700}
+.we-ord-row.is-sermon .we-ord-it{color:var(--we-ink2)}
+.we-ord-row.is-sermon .we-ord-tag{
+  display:inline-flex;align-items:center;padding:3px 9px;border-radius:999px;
+  background:var(--sch-sermon-pill);border:1px solid var(--sch-sermon-bd);
+  color:var(--sch-sermon-ink);font-weight:600;font-size:11.5px;
+}
+div.we-ord-row.is-other{
+  background:color-mix(in srgb,var(--we-elev) 65%,transparent);border-color:var(--we-line);
+}
+div.we-ord-row.is-other .we-ord-name{color:var(--we-ink);font-weight:500}
+div.we-ord-row.is-other .we-ord-tag{
+  display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;
+  border:1px solid var(--we-line);color:var(--we-ink2);font-size:11px;
+}
+.we-ord-row.is-highlight{
+  background:var(--sch-hl-bg);border-color:var(--sch-hl-bd);border-left:3px solid var(--sch-hl-bar);
+}
+.we-ord-row.is-highlight .we-ord-time{color:var(--sch-hl-ink);font-weight:600}
+.we-ord-row.is-highlight .we-ord-name{color:var(--sch-hl-ink);font-weight:600}
+.we-ord-row.is-highlight .we-ord-tag{color:var(--sch-hl-ink)}
+.we-ord-row.is-quiet{padding:6px 14px;border-radius:8px;opacity:.76}
+.we-ord-row.is-quiet .we-ord-name{font-size:14.5px;color:var(--we-ink2)}
+@media(max-width:560px){
+  .we-mast{padding:16px 14px 14px}
+  .we-sch{padding:0 12px}
+  .we-sch-head{gap:8px;padding:12px 0}
+  .we-sch-title{font-size:15.5px}
+  .we-sch-times{font-size:11px}
+  .we-sch-legend{gap:10px;font-size:11px}
+  .we-ord-row{
+    grid-template-columns:1fr auto;
+    grid-template-areas:"time tag" "main main";
+    gap:4px 8px;padding:9px 10px;align-items:center;
+  }
+  .we-ord-row.is-quiet{padding:6px 10px}
+  .we-ord-time{grid-area:time;font-size:12px}
+  .we-ord-tag{grid-area:tag;justify-self:end;font-size:11px}
+  .we-ord-main{grid-area:main}
+  .we-ord-name{font-size:15px;line-height:1.38}
+  .we-ord-row.is-quiet .we-ord-name{font-size:14px}
+  .we-ord-it{font-size:11px}
+}
 
 /* ── 营会分组名单（默认折叠 · 搜索 + 筛选 + 组长高亮）── */
-.we-groups{margin-top:8px}
+.we-groups{margin-top:12px}
 .we-grp-toolbar{
   display:flex;align-items:center;flex-wrap:wrap;gap:8px;
   padding:10px 0 8px;border-bottom:1px solid var(--we-line-soft);
@@ -1143,6 +1268,12 @@ button.we-ord-row .we-ord-tag{color:var(--we-accent-text)}
 html.dark .we-mem.is-leader{border-color:rgba(244,63,94,.42);background:rgba(244,63,94,.16);color:#FDA4AF}
 html.dark .we-mem-lead-tag{background:rgba(244,63,94,.24);color:#FECDD3}
 .we-mem-ch{font-family:var(--we-mono);font-size:10.5px;color:var(--we-ink3);font-weight:500}
+.we-mem:not(.is-leader) .we-mem-ch[data-ch]{padding:0 4px;border-radius:4px;font-weight:600}
+.we-mem:not(.is-leader) .we-mem-ch[data-ch="pd"]{background:var(--t-pd-soft);color:var(--t-pd-ink)}
+.we-mem:not(.is-leader) .we-mem-ch[data-ch="rn"]{background:var(--t-rn-soft);color:var(--t-rn-ink)}
+.we-mem:not(.is-leader) .we-mem-ch[data-ch="bo"]{background:var(--t-bo-soft);color:var(--t-bo-ink)}
+.we-mem:not(.is-leader) .we-mem-ch[data-ch="mi"]{background:var(--t-mi-soft);color:var(--t-mi-ink)}
+.we-mem:not(.is-leader) .we-mem-ch[data-ch="fe"]{background:var(--t-fe-soft);color:var(--t-fe-ink)}
 .we-mem.is-leader .we-mem-ch{color:inherit;opacity:.82}
 .we-mem.is-hit{
   border-color:var(--we-accent);background:var(--we-accent-soft);
@@ -1154,76 +1285,109 @@ html.dark .we-mem-lead-tag{background:rgba(244,63,94,.24);color:#FECDD3}
   .we-grp-stat{width:100%;margin-left:0}
 }
 
-/* ── 场次切换卡片栏（两行紧凑排版：场次+团队角标 / 日期时间·首数）── */
+/* ── 场次切换卡片栏（对称网格 · 团队配色 · 两行紧凑排版）── */
 .we-sess-tabs{
-  display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding-bottom:14px;
-  border-bottom:1px solid var(--we-line);
+  display:grid;grid-template-columns:repeat(var(--sess-cols,4),minmax(0,1fr));gap:9px;
+  margin-top:12px;padding-bottom:14px;border-bottom:1px solid var(--we-line);
 }
 .we-sess-tab{
-  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
-  min-width:128px;padding:9px 13px 10px;border-radius:11px;
+  --tab-accent:var(--we-accent);--tab-soft:var(--we-accent-soft);--tab-ink:var(--we-accent-text);
+  position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+  min-width:0;padding:10px 13px 11px;border-radius:12px;
   border:1px solid var(--we-line);background:var(--we-elev2);
   color:var(--we-ink2);font:inherit;text-align:left;cursor:pointer;
   transition:background .16s ease,border-color .16s ease,color .16s ease,transform .12s ease;
 }
-.we-sess-tab:hover{background:var(--we-elev);border-color:var(--we-line-strong);color:var(--we-ink)}
+.we-sess-tab[data-team="pd"]{--tab-accent:var(--t-pd);--tab-soft:var(--t-pd-soft);--tab-ink:var(--t-pd-ink)}
+.we-sess-tab[data-team="rn"]{--tab-accent:var(--t-rn);--tab-soft:var(--t-rn-soft);--tab-ink:var(--t-rn-ink)}
+.we-sess-tab[data-team="bo"]{--tab-accent:var(--t-bo);--tab-soft:var(--t-bo-soft);--tab-ink:var(--t-bo-ink)}
+.we-sess-tab[data-team="mi"]{--tab-accent:var(--t-mi);--tab-soft:var(--t-mi-soft);--tab-ink:var(--t-mi-ink)}
+.we-sess-tab:hover{
+  background:var(--we-elev);color:var(--we-ink);
+  border-color:color-mix(in srgb,var(--tab-accent) 42%,var(--we-line));
+}
 .we-sess-tab:active{transform:scale(.98)}
 .we-sess-tab .t-top{display:flex;align-items:center;gap:6px;width:100%}
 .we-sess-tab .t-name{
   font-family:-apple-system,system-ui,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
   font-size:15px;font-weight:600;line-height:1.25;letter-spacing:.01em;
-  font-variant-numeric:lining-nums tabular-nums;color:var(--we-ink);opacity:.82;
+  font-variant-numeric:lining-nums tabular-nums;color:var(--we-ink);opacity:.84;
 }
 .we-sess-tab .t-team{
   font-family:var(--we-mono);font-size:10.5px;font-weight:700;letter-spacing:.04em;
   padding:1px 6px;border-radius:5px;line-height:1.4;
   background:rgba(128,128,128,.14);color:var(--we-ink2);margin-left:auto;
 }
-.we-sess-tab .t-team.team-pd{background:var(--we-accent-soft);color:var(--we-accent-text)}
-.we-sess-tab .t-team.team-rn{background:rgba(59,130,246,.13);color:#60A5FA}
-:root:not(.dark) .we-sess-tab .t-team.team-rn{color:#2563EB}
-@media(prefers-color-scheme:dark){:root:not(.light) .we-sess-tab .t-team.team-rn{color:#60A5FA}}
-.we-sess-tab .t-team.team-bo{background:rgba(16,185,129,.14);color:#34D399}
-:root:not(.dark) .we-sess-tab .t-team.team-bo{color:#059669}
-@media(prefers-color-scheme:dark){:root:not(.light) .we-sess-tab .t-team.team-bo{color:#34D399}}
-.we-sess-tab .t-team.team-mi{background:rgba(139,92,246,.14);color:#A78BFA}
-:root:not(.dark) .we-sess-tab .t-team.team-mi{color:#7C3AED}
-@media(prefers-color-scheme:dark){:root:not(.light) .we-sess-tab .t-team.team-mi{color:#A78BFA}}
+.team-pd{background:var(--t-pd-soft);color:var(--t-pd-ink)}
+.team-rn{background:var(--t-rn-soft);color:var(--t-rn-ink)}
+.team-bo{background:var(--t-bo-soft);color:var(--t-bo-ink)}
+.team-mi{background:var(--t-mi-soft);color:var(--t-mi-ink)}
+.team-fe{background:var(--t-fe-soft);color:var(--t-fe-ink)}
+.we-mast-teams .t-team{
+  font-family:var(--we-mono);font-size:11px;font-weight:700;letter-spacing:.04em;
+  padding:3px 8px;border-radius:999px;line-height:1.35;
+}
+.we-sess-tab .t-team.team-pd,.we-ord-team.team-pd,.we-mast-teams .t-team.team-pd{background:var(--t-pd-soft);color:var(--t-pd-ink)}
+.we-sess-tab .t-team.team-rn,.we-ord-team.team-rn,.we-mast-teams .t-team.team-rn{background:var(--t-rn-soft);color:var(--t-rn-ink)}
+.we-sess-tab .t-team.team-bo,.we-ord-team.team-bo,.we-mast-teams .t-team.team-bo{background:var(--t-bo-soft);color:var(--t-bo-ink)}
+.we-sess-tab .t-team.team-mi,.we-ord-team.team-mi,.we-mast-teams .t-team.team-mi{background:var(--t-mi-soft);color:var(--t-mi-ink)}
+.we-sess-tab .t-team.team-fe,.we-ord-team.team-fe,.we-mast-teams .t-team.team-fe{background:var(--t-fe-soft);color:var(--t-fe-ink)}
 .we-sess-tab .t-meta{
   font-family:var(--we-mono);font-size:11.5px;line-height:1.25;color:var(--we-ink3);
   font-variant-numeric:tabular-nums;white-space:nowrap;
 }
 .we-sess-tab.active{
-  background:var(--we-elev);border-color:var(--we-accent);
-  box-shadow:0 0 0 1px color-mix(in srgb,var(--we-accent) 40%,transparent);
+  background:color-mix(in srgb,var(--tab-soft) 55%,var(--we-elev));
+  border-color:var(--tab-accent);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--tab-accent) 36%,transparent);
 }
 .we-sess-tab.active .t-name{opacity:1;color:var(--we-ink)}
 .we-sess-tab.active .t-meta{color:var(--we-ink2)}
 .we-sess-tab.active::after{
   content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:2px;
-  border-radius:2px;background:var(--we-accent);
+  border-radius:2px;background:var(--tab-accent);
+}
+@media(max-width:720px){
+  .we-sess-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 }
 @media(max-width:560px){
-  .we-sess-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  .we-sess-tab{min-width:0;padding:8px 10px 9px}
+  .we-sess-tab{padding:8px 10px 9px}
   .we-sess-tab .t-name{font-size:14px}
   .we-sess-tab .t-meta{font-size:11px}
 }
 
-/* ── 无边框工作区与高对比黑白歌单胶囊 ── */
-.we-workspace{padding-top:14px;width:100%;max-width:100%}
-.we-page p.we-sess-note{margin:0 0 12px;font-size:14px;color:var(--we-ink2)}
+/* ── 无边框工作区与团队配色歌单胶囊 ── */
+.we-workspace{
+  --ws-accent:var(--we-accent);--ws-soft:var(--we-accent-soft);--ws-ink:var(--we-accent-text);
+  padding-top:14px;width:100%;max-width:100%;
+}
+.we-workspace[data-team="pd"]{--ws-accent:var(--t-pd);--ws-soft:var(--t-pd-soft);--ws-ink:var(--t-pd-ink)}
+.we-workspace[data-team="rn"]{--ws-accent:var(--t-rn);--ws-soft:var(--t-rn-soft);--ws-ink:var(--t-rn-ink)}
+.we-workspace[data-team="bo"]{--ws-accent:var(--t-bo);--ws-soft:var(--t-bo-soft);--ws-ink:var(--t-bo-ink)}
+.we-workspace[data-team="mi"]{--ws-accent:var(--t-mi);--ws-soft:var(--t-mi-soft);--ws-ink:var(--t-mi-ink)}
+.we-page p.we-sess-note{
+  display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13.5px;color:var(--we-ink2);
+}
+.we-page p.we-sess-note::before{
+  content:'';width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--ws-accent);
+}
 .we-setlist{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
 .we-song-pill{
-  display:inline-flex;align-items:center;gap:7px;padding:8px 14px;border-radius:10px;
+  display:inline-flex;align-items:center;gap:7px;min-height:38px;padding:7px 14px;border-radius:10px;
   border:1px solid var(--we-line);background:var(--we-elev2);color:var(--we-ink2);
   font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:all .16s ease;
 }
 .we-song-pill:hover{color:var(--we-ink);border-color:var(--we-line-strong);background:var(--we-elev)}
-.we-song-pill.active{background:var(--we-ctrl-bg);color:var(--we-ctrl-fg);border-color:transparent;font-weight:600}
+.we-song-pill.active{
+  background:color-mix(in srgb,var(--ws-soft) 90%,var(--we-elev));
+  color:var(--we-ink);border-color:var(--ws-accent);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--ws-accent) 32%,transparent);
+  font-weight:600;
+}
 .we-song-num{font-family:var(--we-mono);font-size:12px;opacity:.7}
+.we-song-pill.active .we-song-num{color:var(--ws-ink);opacity:1}
 .we-song-key{font-family:var(--we-mono);font-size:11px;padding:1px 6px;border-radius:5px;background:rgba(128,128,128,.16)}
-.we-song-pill.active .we-song-key{background:color-mix(in srgb,var(--we-ctrl-fg) 15%,transparent);color:var(--we-ctrl-fg)}
+.we-song-pill.active .we-song-key{background:var(--ws-ink);color:var(--ws-key-fg);font-weight:700}
 .we-song-copy{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:5px;opacity:.6}
 .we-song-copy:hover{opacity:1;background:rgba(128,128,128,.22)}
 
@@ -1663,7 +1827,20 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     document.head.appendChild(style);
   }
 
-  /* ══════════════ 页头 Masthead（极简编辑风）══════════════ */
+  function extractSessionTeam(sess) {
+    if (!sess) return '';
+    if (sess.team) return String(sess.team).trim().toUpperCase();
+    var rawLabel = String(sess.label || sess.id || '').trim();
+    var mTeam = rawLabel.match(/^(.*?)\s+([A-Z]{2,4})$/);
+    return mTeam ? mTeam[2] : '';
+  }
+
+  function teamColorClass(code) {
+    var tLow = String(code || '').trim().toLowerCase();
+    return (tLow === 'pd' || tLow === 'rn' || tLow === 'bo' || tLow === 'mi' || tLow === 'fe') ? (' team-' + tLow) : '';
+  }
+
+  /* ══════════════ 页头 Masthead（框架感编辑风）══════════════ */
   function buildMasthead() {
     var mast = el('header', { class: 'we-mast' });
     if (W.church || W.statusBadge) {
@@ -1684,8 +1861,27 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
     var sessions = W.sessions || [];
     var totalSongs = sessions.reduce(function (sum, s) { return sum + ((s.songs || []).length); }, 0);
-    var metaParts = [W.date, sessions.length + ' 场敬拜 · ' + totalSongs + ' 首诗歌'].filter(Boolean);
-    mast.appendChild(div('we-mast-meta', [document.createTextNode(metaParts.join('  ·  '))]));
+    var metaWrap = div('we-mast-meta');
+    if (W.date) metaWrap.appendChild(el('span', { class: 'we-mast-pill', text: W.date }));
+    if (sessions.length) metaWrap.appendChild(el('span', { class: 'we-mast-pill', text: sessions.length + ' 场敬拜 · ' + totalSongs + ' 首诗歌' }));
+
+    var teamsSeen = {};
+    var uniqueTeams = [];
+    sessions.forEach(function (s) {
+      var code = extractSessionTeam(s);
+      if (code && !teamsSeen[code]) {
+        teamsSeen[code] = true;
+        uniqueTeams.push(code);
+      }
+    });
+    if (uniqueTeams.length) {
+      var teamsBox = div('we-mast-teams');
+      uniqueTeams.forEach(function (code) {
+        teamsBox.appendChild(el('span', { class: 't-team' + teamColorClass(code), text: code }));
+      });
+      metaWrap.appendChild(teamsBox);
+    }
+    if (metaWrap.childNodes.length) mast.appendChild(metaWrap);
 
     if (Array.isArray(W.team) && W.team.length) {
       var teamRow = div('we-team-row');
@@ -1711,6 +1907,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
     var sec = el('section', { class: 'we-sch' });
     var head = el('button', { class: 'we-sch-head', type: 'button', 'aria-expanded': 'false' });
+    head.appendChild(el('span', { class: 'we-sch-dot' }));
     head.appendChild(el('span', { class: 'we-sch-title', text: W.scheduleDayLabel || '当日流程顺序' }));
 
     if (days.length > 1) {
@@ -1729,23 +1926,49 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     }
     head.appendChild(el('span', { class: 'we-sch-arrow', text: '›' }));
 
-    function renderScheduleRow(item, i) {
-      var isPd = item.ref && item.ref.type === 'worship';
+    function buildScheduleLegend() {
+      var leg = div('we-sch-legend');
+      [
+        { cls: 'is-worship', label: '敬拜（点击查看歌单）' },
+        { cls: 'is-sermon', label: '信息证道' },
+        { cls: 'is-highlight', label: '特别环节' }
+      ].forEach(function (it) {
+        var item = el('span', { class: 'we-sch-leg-item' });
+        item.appendChild(el('span', { class: 'we-sch-leg-dot ' + it.cls }));
+        item.appendChild(document.createTextNode(it.label));
+        leg.appendChild(item);
+      });
+      return leg;
+    }
+
+    function renderScheduleRow(item) {
+      var isWorship = !!(item.ref && item.ref.type === 'worship');
+      var ev = item.event || '';
+      var isSermon = item.kind === 'sermon' || /信息|证道/.test(ev);
+      var isQuiet = !isWorship && !isSermon && !item.highlight && (item.kind === 'quiet' || /^(?:早餐|午餐|晚餐|休息|晚安)/.test(ev));
       var cls = 'we-ord-row' +
-        (item.kind === 'other-worship' ? ' is-other' : '') +
-        (item.highlight ? ' is-highlight' : '');
-      var row = el(isPd ? 'button' : 'div', isPd ? { class: cls, type: 'button' } : { class: cls });
-      row.appendChild(el('span', { class: 'we-ord-num', text: (i + 1 < 10 ? '0' : '') + (i + 1) }));
+        (isWorship ? ' is-worship' : '') +
+        (isSermon ? ' is-sermon' : '') +
+        (item.kind === 'other-worship' && !isWorship ? ' is-other' : '') +
+        (item.highlight ? ' is-highlight' : '') +
+        (isQuiet ? ' is-quiet' : '');
+      var row = el(isWorship ? 'button' : 'div', isWorship ? { class: cls, type: 'button' } : { class: cls });
       row.appendChild(el('span', { class: 'we-ord-time', text: item.time || '' }));
       var mainCol = div('we-ord-main');
-      mainCol.appendChild(el('span', { class: 'we-ord-name', text: item.event || '' }));
+      mainCol.appendChild(el('span', { class: 'we-ord-name', text: ev }));
       if (item.it) mainCol.appendChild(el('span', { class: 'we-ord-it', text: item.it }));
       row.appendChild(mainCol);
-      row.appendChild(el('span', {
-        class: 'we-ord-tag',
-        text: isPd ? ((item.badge ? item.badge + ' · ' : '') + '查看歌单 →') : (item.badge || '')
-      }));
-      if (isPd) {
+      var tagEl = el('span', { class: 'we-ord-tag' });
+      if (isWorship) {
+        if (item.badge) {
+          tagEl.appendChild(el('span', { class: 'we-ord-team' + teamColorClass(item.badge), text: item.badge }));
+        }
+        tagEl.appendChild(document.createTextNode('查看歌单 →'));
+      } else if (item.badge) {
+        tagEl.textContent = item.badge;
+      }
+      row.appendChild(tagEl);
+      if (isWorship) {
         row.addEventListener('click', function () {
           onSelectSession(item.ref.id);
           var ws = ROOT.querySelector('#we-workspace');
@@ -1774,16 +1997,18 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         tabBar.appendChild(tab);
 
         var pane = div('we-sch-day-pane' + (di === 0 ? ' active' : ''));
-        (day.items || []).forEach(function (item, idx) {
-          pane.appendChild(renderScheduleRow(item, idx));
+        (day.items || []).forEach(function (item) {
+          pane.appendChild(renderScheduleRow(item));
         });
         panes.push(pane);
       });
       body.appendChild(tabBar);
+      body.appendChild(buildScheduleLegend());
       panes.forEach(function (p) { body.appendChild(p); });
     } else {
-      (days[0].items || []).forEach(function (item, idx) {
-        body.appendChild(renderScheduleRow(item, idx));
+      body.appendChild(buildScheduleLegend());
+      (days[0].items || []).forEach(function (item) {
+        body.appendChild(renderScheduleRow(item));
       });
     }
 
@@ -1813,6 +2038,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
     var sec = el('section', { class: 'we-sch we-groups' });
     var head = el('button', { class: 'we-sch-head', type: 'button', 'aria-expanded': 'false' });
+    head.appendChild(el('span', { class: 'we-sch-dot' }));
     head.appendChild(el('span', { class: 'we-sch-title', text: W.groupsTitle || '营会分组名单' }));
     var sumParts = [];
     if (smallCount) sumParts.push(smallCount + ' 组');
@@ -1915,7 +2141,13 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
           });
           if (m.leader) chip.appendChild(el('span', { class: 'we-mem-lead-tag', text: '组长' }));
           chip.appendChild(el('span', { text: m.name }));
-          if (m.church) chip.appendChild(el('span', { class: 'we-mem-ch', text: m.church }));
+          if (m.church) {
+            chip.appendChild(el('span', {
+              class: 'we-mem-ch',
+              'data-ch': String(m.church).trim().toLowerCase(),
+              text: m.church
+            }));
+          }
           mWrap.appendChild(chip);
         });
         card.appendChild(mWrap);
@@ -3607,13 +3839,16 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     function renderNavAndTabs() {
       sessionsWrap.innerHTML = '';
       var dayMap = buildSessionDayMap();
-      (W.sessions || []).forEach(function (sess) {
+      var sessList = W.sessions || [];
+      sessionsWrap.style.setProperty('--sess-cols', String(Math.min(4, Math.max(1, sessList.length))));
+      sessList.forEach(function (sess) {
         var songs = sess.songs || [];
         var isAct = sess.id === activeSessionId;
         var rawLabel = String(sess.label || sess.id || '').trim();
         var mTeam = rawLabel.match(/^(.*?)\s+([A-Z]{2,4})$/);
         var baseName = (mTeam ? mTeam[1] : rawLabel).replace(/([\u4e00-\u9fff])(\d+)/g, '$1 $2');
-        var teamCode = sess.team || (mTeam ? mTeam[2] : '');
+        var teamCode = extractSessionTeam(sess);
+        var tLow = teamCode ? teamCode.toLowerCase() : '';
         var startTime = String(sess.time || '').split(/[-–—]/)[0].trim();
         var dayInfo = dayMap[sess.id] || null;
         var dayShort = dayInfo ? dayInfo.short : '';
@@ -3622,12 +3857,11 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
           class: 'we-sess-tab' + (isAct ? ' active' : ''),
           type: 'button'
         });
+        if (tLow) tab.setAttribute('data-team', tLow);
         var topRow = div('t-top');
         topRow.appendChild(el('span', { class: 't-name', text: baseName }));
         if (teamCode) {
-          var tLow = teamCode.toLowerCase();
-          var teamCls = tLow === 'pd' ? ' team-pd' : (tLow === 'rn' ? ' team-rn' : (tLow === 'bo' ? ' team-bo' : (tLow === 'mi' ? ' team-mi' : '')));
-          topRow.appendChild(el('span', { class: 't-team' + teamCls, text: teamCode }));
+          topRow.appendChild(el('span', { class: 't-team' + teamColorClass(teamCode), text: teamCode }));
         }
         tab.appendChild(topRow);
         tab.appendChild(el('span', {
@@ -3863,10 +4097,15 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
       var sess = findSession(activeSessionId);
       if (!sess) {
+        workspace.removeAttribute('data-team');
         workspace.appendChild(el('p', { class: 'we-loading', text: '暂无敬拜场次' }));
         updateDock();
         return;
       }
+
+      var sessTeamLow = extractSessionTeam(sess).toLowerCase();
+      if (sessTeamLow) workspace.setAttribute('data-team', sessTeamLow);
+      else workspace.removeAttribute('data-team');
 
       var dayMap = buildSessionDayMap();
       var dayInfo = dayMap[sess.id];

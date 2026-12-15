@@ -1,5 +1,5 @@
 {
-  "title": "2027 一月营会",
+  "title": "2027北部青年营会",
   "subtitle": "认识世界，拥抱天国",
   "date": "2027年1月4日 – 6日",
   "dateIso": "2027-01-04",
@@ -13,16 +13,16 @@
         { "time": "10:10 – 12:30", "event": "报到 + 开幕破冰", "it": "Check-in · Apertura Campus" },
         { "time": "12:30 – 14:00", "event": "午餐", "it": "Pranzo" },
         { "time": "14:00 – 14:30", "event": "敬拜1 PD", "it": "Adorazione (1)", "badge": "PD", "ref": { "type": "worship", "id": "w1" } },
-        { "time": "14:30 – 15:15", "event": "第一堂信息 · 我知我所信", "it": "Messaggio (1)", "badge": "太1-4章" },
+        { "time": "14:30 – 15:15", "event": "第一堂信息 · 我知我所信", "it": "Messaggio (1)", "kind": "sermon", "badge": "太1-4章" },
         { "time": "15:15 – 15:25", "event": "回应祷告", "it": "Preghiera di Risposta" },
         { "time": "15:25 – 15:55", "event": "敬拜2 PD", "it": "Adorazione (2)", "badge": "PD", "ref": { "type": "worship", "id": "w2" } },
-        { "time": "15:55 – 16:40", "event": "第二堂信息 · 王的宴席", "it": "Messaggio (2)", "badge": "太14:1-33" },
+        { "time": "15:55 – 16:40", "event": "第二堂信息 · 王的宴席", "it": "Messaggio (2)", "kind": "sermon", "badge": "太14:1-33" },
         { "time": "16:40 – 16:50", "event": "回应祷告", "it": "Preghiera di Risposta" },
         { "time": "16:50 – 17:00", "event": "拍照留念", "it": "Foto", "highlight": true },
         { "time": "17:00 – 19:00", "event": "小组分享 + 休息", "it": "Condivisione di gruppo + Pausa" },
         { "time": "19:00 – 20:00", "event": "晚餐", "it": "Cena" },
         { "time": "20:00 – 20:30", "event": "敬拜3 RN", "it": "Adorazione (3)", "kind": "other-worship", "badge": "RN", "ref": { "type": "worship", "id": "w3" } },
-        { "time": "20:30 – 21:30", "event": "第三堂信息 · 讨价还价的秘密", "it": "Messaggio (3)", "badge": "出8-10章" },
+        { "time": "20:30 – 21:30", "event": "第三堂信息 · 讨价还价的秘密", "it": "Messaggio (3)", "kind": "sermon", "badge": "出8-10章" },
         { "time": "21:30 – 22:00", "event": "小组分享", "it": "Condivisione di gruppo" },
         { "time": "22:00", "event": "晚安", "it": "Buona Notte" }
       ]
@@ -36,22 +36,22 @@
         { "time": "08:30 – 09:30", "event": "小组灵修", "it": "Meditazione di gruppo" },
         { "time": "09:30 – 09:40", "event": "休息", "it": "Pausa" },
         { "time": "09:40 – 10:10", "event": "敬拜4 BO", "it": "Adorazione (4)", "kind": "other-worship", "badge": "BO", "ref": { "type": "worship", "id": "w4" } },
-        { "time": "10:10 – 10:55", "event": "第四堂信息 · 柔和谦卑的人", "it": "Messaggio (4)", "badge": "太11章" },
+        { "time": "10:10 – 10:55", "event": "第四堂信息 · 柔和谦卑的人", "it": "Messaggio (4)", "kind": "sermon", "badge": "太11章" },
         { "time": "10:55 – 11:05", "event": "回应祷告", "it": "Preghiera di Risposta" },
         { "time": "11:05 – 11:35", "event": "敬拜5 BO", "it": "Adorazione (5)", "kind": "other-worship", "badge": "BO", "ref": { "type": "worship", "id": "w5" } },
-        { "time": "11:35 – 12:20", "event": "第五堂信息 · 让在后的可以在前", "it": "Messaggio (5)", "badge": "太19:16-20:16" },
+        { "time": "11:35 – 12:20", "event": "第五堂信息 · 让在后的可以在前", "it": "Messaggio (5)", "kind": "sermon", "badge": "太19:16-20:16" },
         { "time": "12:20 – 12:30", "event": "回应祷告", "it": "Preghiera di Risposta" },
         { "time": "12:30 – 14:00", "event": "午餐", "it": "Pranzo" },
         { "time": "14:00 – 14:30", "event": "敬拜6 FE", "it": "Adorazione (6)", "kind": "other-worship", "badge": "FE" },
-        { "time": "14:30 – 15:15", "event": "第六堂信息 · 神的物当归给神", "it": "Messaggio (6)", "badge": "太22:15-22" },
+        { "time": "14:30 – 15:15", "event": "第六堂信息 · 神的物当归给神", "it": "Messaggio (6)", "kind": "sermon", "badge": "太22:15-22" },
         { "time": "15:15 – 15:25", "event": "回应祷告", "it": "Preghiera di Risposta" },
         { "time": "15:25 – 15:55", "event": "敬拜7 FE", "it": "Adorazione (7)", "kind": "other-worship", "badge": "FE" },
-        { "time": "15:55 – 16:40", "event": "第七堂信息 · 主要向那右边的说", "it": "Messaggio (7)", "badge": "太25:31-46" },
+        { "time": "15:55 – 16:40", "event": "第七堂信息 · 主要向那右边的说", "it": "Messaggio (7)", "kind": "sermon", "badge": "太25:31-46" },
         { "time": "16:40 – 16:50", "event": "回应祷告", "it": "Preghiera di Risposta" },
         { "time": "16:50 – 19:00", "event": "小组分享 + 休息", "it": "Condivisione di gruppo + Pausa" },
         { "time": "19:00 – 20:00", "event": "晚餐", "it": "Cena" },
         { "time": "20:00 – 20:30", "event": "敬拜8 RN", "it": "Adorazione (8)", "kind": "other-worship", "badge": "RN", "ref": { "type": "worship", "id": "w8" } },
-        { "time": "20:30 – 21:30", "event": "第八堂信息 · 彼此相爱的真意", "it": "Messaggio (8)", "badge": "约13" },
+        { "time": "20:30 – 21:30", "event": "第八堂信息 · 彼此相爱的真意", "it": "Messaggio (8)", "kind": "sermon", "badge": "约13" },
         { "time": "21:30 – 22:00", "event": "小组分享", "it": "Condivisione di gruppo" },
         { "time": "22:00", "event": "晚安", "it": "Buona Notte" }
       ]
@@ -65,9 +65,9 @@
         { "time": "08:30 – 09:30", "event": "小组灵修", "it": "Meditazione di gruppo" },
         { "time": "09:30 – 09:40", "event": "休息", "it": "Pausa" },
         { "time": "09:40 – 10:10", "event": "敬拜9 MI", "it": "Adorazione (9)", "kind": "other-worship", "badge": "MI", "ref": { "type": "worship", "id": "w9" } },
-        { "time": "10:10 – 10:55", "event": "第九堂信息 · 大卫的勇士", "it": "Messaggio (9)", "badge": "代上11:10-47" },
+        { "time": "10:10 – 10:55", "event": "第九堂信息 · 大卫的勇士", "it": "Messaggio (9)", "kind": "sermon", "badge": "代上11:10-47" },
         { "time": "10:55 – 11:05", "event": "休息", "it": "Pausa" },
-        { "time": "11:05 – 11:50", "event": "第十堂信息 · 苦难中的荣耀", "it": "Messaggio (10)", "badge": "约1" },
+        { "time": "11:05 – 11:50", "event": "第十堂信息 · 苦难中的荣耀", "it": "Messaggio (10)", "kind": "sermon", "badge": "约1" },
         { "time": "11:50 – 12:30", "event": "小组分享", "it": "Condivisione di gruppo" },
         { "time": "12:30 – 14:00", "event": "午餐", "it": "Pranzo" },
         { "time": "14:00 – 14:30", "event": "敬拜10 MI", "it": "Adorazione (10)", "kind": "other-worship", "badge": "MI", "ref": { "type": "worship", "id": "w10" } },
@@ -1117,6 +1117,103 @@
       "note": "第三天上午敬拜 · MI 敬拜团（3 首）",
       "songs": [
         {
+          "id": "dakaitianchuang",
+          "title": "打开天窗",
+          "artist": "赞美之泉",
+          "key": "D",
+          "bpm": 66,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "打开天窗，打开天窗" },
+            { "tag": "桥段", "text": "愿我的祷告如香" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.015,
+              "y": 0.505,
+              "line": 4,
+              "hls": [
+                { "x": 0.172, "y": 0.495, "w": 0.346, "h": 0.020 }
+              ]
+            },
+            {
+              "tag": "桥段",
+              "x": 0.015,
+              "y": 0.813,
+              "line": 7,
+              "hls": [
+                { "x": 0.124, "y": 0.803, "w": 0.262, "h": 0.020 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shenglingqingnilaichongmanwoxin",
+          "title": "圣灵请你来充满我心",
+          "artist": "约书亚乐团",
+          "key": "G",
+          "bpm": 67,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "我要追" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.922,
+              "y": 0.440,
+              "line": 3,
+              "hls": [
+                { "x": 0.810, "y": 0.430, "w": 0.097, "h": 0.020 },
+                { "x": 0.102, "y": 0.584, "w": 0.415, "h": 0.021 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wozaizheli",
+          "title": "我在这里",
+          "artist": "赞美之泉",
+          "key": "D",
+          "bpm": 65,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "主耶稣，我的耶" },
+            { "tag": "桥段", "text": "我在这里，我在这里" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.922,
+              "y": 0.531,
+              "line": 4,
+              "hls": [
+                { "x": 0.648, "y": 0.520, "w": 0.268, "h": 0.021 },
+                { "x": 0.113, "y": 0.653, "w": 0.344, "h": 0.022 }
+              ]
+            },
+            {
+              "tag": "桥段",
+              "x": 0.495,
+              "y": 0.790,
+              "anchor": "above",
+              "line": 6,
+              "hls": [
+                { "x": 0.563, "y": 0.780, "w": 0.353, "h": 0.021 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "label": "敬拜10 MI",
+      "time": "14:00 – 14:30",
+      "note": "第三天下午敬拜 · MI 敬拜团（3 首）",
+      "songs": [
+        {
           "id": "hedengrongmeideming",
           "title": "何等荣美的名",
           "artist": "约书亚乐团",
@@ -1202,103 +1299,6 @@
               "line": 5,
               "hls": [
                 { "x": 0.449, "y": 0.596, "w": 0.439, "h": 0.021 }
-              ]
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "w10",
-      "label": "敬拜10 MI",
-      "time": "14:00 – 14:30",
-      "note": "第三天下午敬拜 · MI 敬拜团（3 首）",
-      "songs": [
-        {
-          "id": "dakaitianchuang",
-          "title": "打开天窗",
-          "artist": "赞美之泉",
-          "key": "D",
-          "bpm": 66,
-          "order": [],
-          "legend": [
-            { "tag": "副歌", "text": "打开天窗，打开天窗" },
-            { "tag": "桥段", "text": "愿我的祷告如香" }
-          ],
-          "markers": [
-            {
-              "tag": "副歌",
-              "x": 0.015,
-              "y": 0.505,
-              "line": 4,
-              "hls": [
-                { "x": 0.172, "y": 0.495, "w": 0.346, "h": 0.020 }
-              ]
-            },
-            {
-              "tag": "桥段",
-              "x": 0.015,
-              "y": 0.813,
-              "line": 7,
-              "hls": [
-                { "x": 0.124, "y": 0.803, "w": 0.262, "h": 0.020 }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "shenglingqingnilaichongmanwoxin",
-          "title": "圣灵请你来充满我心",
-          "artist": "约书亚乐团",
-          "key": "G",
-          "bpm": 67,
-          "order": [],
-          "legend": [
-            { "tag": "副歌", "text": "我要追" }
-          ],
-          "markers": [
-            {
-              "tag": "副歌",
-              "x": 0.922,
-              "y": 0.440,
-              "line": 3,
-              "hls": [
-                { "x": 0.810, "y": 0.430, "w": 0.097, "h": 0.020 },
-                { "x": 0.102, "y": 0.584, "w": 0.415, "h": 0.021 }
-              ]
-            }
-          ]
-        },
-        {
-          "id": "wozaizheli",
-          "title": "我在这里",
-          "artist": "赞美之泉",
-          "key": "D",
-          "bpm": 65,
-          "order": [],
-          "legend": [
-            { "tag": "副歌", "text": "主耶稣，我的耶" },
-            { "tag": "桥段", "text": "我在这里，我在这里" }
-          ],
-          "markers": [
-            {
-              "tag": "副歌",
-              "x": 0.922,
-              "y": 0.531,
-              "line": 4,
-              "hls": [
-                { "x": 0.648, "y": 0.520, "w": 0.268, "h": 0.021 },
-                { "x": 0.113, "y": 0.653, "w": 0.344, "h": 0.022 }
-              ]
-            },
-            {
-              "tag": "桥段",
-              "x": 0.495,
-              "y": 0.790,
-              "anchor": "above",
-              "line": 6,
-              "hls": [
-                { "x": 0.563, "y": 0.780, "w": 0.353, "h": 0.021 }
               ]
             }
           ]
