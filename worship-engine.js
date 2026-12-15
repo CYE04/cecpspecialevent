@@ -1071,7 +1071,9 @@ ${toneCss}
 .we-ord-row:last-child{border-bottom:0}
 .we-ord-num{font-family:var(--we-serif);font-size:13px;color:var(--we-ink3)}
 .we-ord-time{font-family:var(--we-mono);font-size:13px;font-weight:500;color:var(--we-ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.we-ord-main{min-width:0;display:flex;flex-direction:column;gap:1px}
 .we-ord-name{font-family:var(--we-serif);font-size:16px;color:var(--we-ink)}
+.we-ord-it{font-size:11.5px;color:var(--we-ink3);line-height:1.35;font-weight:400}
 .we-ord-tag{font-family:var(--we-mono);font-size:11.5px;color:var(--we-ink3);white-space:nowrap}
 button.we-ord-row{cursor:pointer;border-radius:8px;transition:background .15s}
 button.we-ord-row:hover{background:var(--we-accent-soft)}
@@ -1080,6 +1082,77 @@ button.we-ord-row .we-ord-tag{color:var(--we-accent-text)}
 .we-ord-row.is-other .we-ord-name{color:var(--we-ink2)}
 .we-ord-row.is-highlight .we-ord-name{color:var(--we-accent-text)}
 @media(max-width:520px){.we-ord-row{grid-template-columns:18px 92px 1fr auto;gap:8px}.we-ord-time{font-size:12px}}
+
+/* ── 营会分组名单（默认折叠 · 搜索 + 筛选 + 组长高亮）── */
+.we-groups{margin-top:8px}
+.we-grp-toolbar{
+  display:flex;align-items:center;flex-wrap:wrap;gap:8px;
+  padding:10px 0 8px;border-bottom:1px solid var(--we-line-soft);
+}
+.we-grp-search{
+  flex:1;min-width:190px;padding:6px 10px;border-radius:8px;
+  border:1px solid var(--we-line);background:var(--we-elev);color:var(--we-ink);
+  font:inherit;font-size:13px;outline:none;transition:border-color .15s,box-shadow .15s;
+}
+.we-grp-search:focus{border-color:var(--we-accent);box-shadow:0 0 0 2px var(--we-accent-soft)}
+.we-grp-tabs{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.we-grp-tab{
+  padding:4px 10px;border-radius:999px;border:1px solid var(--we-line);
+  background:transparent;color:var(--we-ink2);font:inherit;font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+}
+.we-grp-tab:hover{border-color:var(--we-line-strong);color:var(--we-ink)}
+.we-grp-tab.active{background:var(--we-ctrl-bg);color:var(--we-ctrl-fg);border-color:transparent}
+.we-grp-stat{font-family:var(--we-mono);font-size:11.5px;color:var(--we-ink3);margin-left:auto;white-space:nowrap}
+.we-grp-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(256px,1fr));gap:10px;padding:10px 0 6px;
+}
+.we-grp-card{
+  background:var(--we-elev);border:1px solid var(--we-line);border-radius:10px;
+  padding:10px 12px;display:flex;flex-direction:column;gap:8px;
+}
+.we-grp-card.is-staff{
+  background:color-mix(in srgb,var(--we-accent-soft) 42%,var(--we-elev));
+  border-color:color-mix(in srgb,var(--we-accent) 26%,var(--we-line));
+}
+.we-grp-card-head{display:flex;align-items:center;gap:6px}
+.we-grp-name{font-family:var(--we-serif);font-size:15px;font-weight:700;color:var(--we-ink)}
+.we-grp-role{
+  font-family:var(--we-mono);font-size:10px;font-weight:700;padding:1px 6px;border-radius:5px;
+  background:var(--we-accent-soft);color:var(--we-accent-text);
+}
+.we-grp-cnt{font-family:var(--we-mono);font-size:11px;color:var(--we-ink3);margin-left:auto}
+.we-grp-members{display:flex;flex-wrap:wrap;gap:5px 6px}
+.we-mem{
+  display:inline-flex;align-items:baseline;gap:4px;padding:3px 7px;border-radius:7px;
+  border:1px solid var(--we-line);background:var(--we-elev2);
+  font-size:12.5px;line-height:1.35;color:var(--we-ink);
+}
+.we-mem.is-leader{
+  border-color:rgba(196,30,58,.32);background:rgba(196,30,58,.08);
+  font-weight:600;color:#B91C1C;
+}
+.we-mem-lead-tag{
+  font-size:10px;font-weight:700;padding:0 4px;border-radius:4px;
+  background:rgba(196,30,58,.14);color:#B91C1C;line-height:1.4;
+}
+@media(prefers-color-scheme:dark){
+  :root:not(.light) .we-mem.is-leader{border-color:rgba(244,63,94,.42);background:rgba(244,63,94,.16);color:#FDA4AF}
+  :root:not(.light) .we-mem-lead-tag{background:rgba(244,63,94,.24);color:#FECDD3}
+}
+html.dark .we-mem.is-leader{border-color:rgba(244,63,94,.42);background:rgba(244,63,94,.16);color:#FDA4AF}
+html.dark .we-mem-lead-tag{background:rgba(244,63,94,.24);color:#FECDD3}
+.we-mem-ch{font-family:var(--we-mono);font-size:10.5px;color:var(--we-ink3);font-weight:500}
+.we-mem.is-leader .we-mem-ch{color:inherit;opacity:.82}
+.we-mem.is-hit{
+  border-color:var(--we-accent);background:var(--we-accent-soft);
+  box-shadow:0 0 0 1px color-mix(in srgb,var(--we-accent) 45%,transparent);
+}
+.we-grp-empty{padding:22px 12px;text-align:center;font-size:13px;color:var(--we-ink3);margin:0}
+@media(max-width:560px){
+  .we-grp-grid{grid-template-columns:1fr}
+  .we-grp-stat{width:100%;margin-left:0}
+}
 
 /* ── 场次切换卡片栏（两行紧凑排版：场次+团队角标 / 日期时间·首数）── */
 .we-sess-tabs{
@@ -1113,6 +1186,9 @@ button.we-ord-row .we-ord-tag{color:var(--we-accent-text)}
 .we-sess-tab .t-team.team-bo{background:rgba(16,185,129,.14);color:#34D399}
 :root:not(.dark) .we-sess-tab .t-team.team-bo{color:#059669}
 @media(prefers-color-scheme:dark){:root:not(.light) .we-sess-tab .t-team.team-bo{color:#34D399}}
+.we-sess-tab .t-team.team-mi{background:rgba(139,92,246,.14);color:#A78BFA}
+:root:not(.dark) .we-sess-tab .t-team.team-mi{color:#7C3AED}
+@media(prefers-color-scheme:dark){:root:not(.light) .we-sess-tab .t-team.team-mi{color:#A78BFA}}
 .we-sess-tab .t-meta{
   font-family:var(--we-mono);font-size:11.5px;line-height:1.25;color:var(--we-ink3);
   font-variant-numeric:tabular-nums;white-space:nowrap;
@@ -1661,7 +1737,10 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       var row = el(isPd ? 'button' : 'div', isPd ? { class: cls, type: 'button' } : { class: cls });
       row.appendChild(el('span', { class: 'we-ord-num', text: (i + 1 < 10 ? '0' : '') + (i + 1) }));
       row.appendChild(el('span', { class: 'we-ord-time', text: item.time || '' }));
-      row.appendChild(el('span', { class: 'we-ord-name', text: item.event || '' }));
+      var mainCol = div('we-ord-main');
+      mainCol.appendChild(el('span', { class: 'we-ord-name', text: item.event || '' }));
+      if (item.it) mainCol.appendChild(el('span', { class: 'we-ord-it', text: item.it }));
+      row.appendChild(mainCol);
       row.appendChild(el('span', {
         class: 'we-ord-tag',
         text: isPd ? ((item.badge ? item.badge + ' · ' : '') + '查看歌单 →') : (item.badge || '')
@@ -1713,6 +1792,149 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       head.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
+    sec.appendChild(head);
+    sec.appendChild(body);
+    return sec;
+  }
+
+  /* ══════════════ 营会分组名单（默认折叠 · 支持搜索姓名 / 教会 / 组别与筛选）══════════════ */
+  function buildGroups() {
+    var groups = Array.isArray(W.groups) ? W.groups.filter(function (g) { return g && Array.isArray(g.members); }) : [];
+    if (!groups.length) return null;
+
+    var smallCount = 0;
+    var staffCount = 0;
+    var totalPeople = 0;
+    groups.forEach(function (g) {
+      if (g.kind === 'staff') staffCount++;
+      else smallCount++;
+      totalPeople += g.members.length;
+    });
+
+    var sec = el('section', { class: 'we-sch we-groups' });
+    var head = el('button', { class: 'we-sch-head', type: 'button', 'aria-expanded': 'false' });
+    head.appendChild(el('span', { class: 'we-sch-title', text: W.groupsTitle || '营会分组名单' }));
+    var sumParts = [];
+    if (smallCount) sumParts.push(smallCount + ' 组');
+    if (staffCount) sumParts.push('同工/音控');
+    sumParts.push('共 ' + totalPeople + ' 人');
+    head.appendChild(el('span', { class: 'we-sch-times', text: sumParts.join(' · ') }));
+    head.appendChild(el('span', { class: 'we-sch-arrow', text: '›' }));
+
+    var body = div('we-sch-body');
+    var toolbar = div('we-grp-toolbar');
+    var searchIn = el('input', {
+      class: 'we-grp-search',
+      type: 'search',
+      placeholder: '搜姓名 / 教会简写(如 PD, MI) / 组别…',
+      'aria-label': '搜索营会分组成员'
+    });
+    var tabsBox = div('we-grp-tabs');
+    var statEl = el('span', { class: 'we-grp-stat' });
+    toolbar.appendChild(searchIn);
+    toolbar.appendChild(tabsBox);
+    toolbar.appendChild(statEl);
+
+    var grid = div('we-grp-grid');
+    var emptyEl = el('p', { class: 'we-grp-empty', text: '没有找到匹配的姓名或教会' });
+    emptyEl.style.display = 'none';
+
+    body.appendChild(toolbar);
+    body.appendChild(grid);
+    body.appendChild(emptyEl);
+
+    var curFilter = 'all';
+    var filterDefs = [{ id: 'all', label: '全部 (' + groups.length + ')' }];
+    if (smallCount) filterDefs.push({ id: 'small', label: '小组 (' + smallCount + ')' });
+    if (staffCount) filterDefs.push({ id: 'staff', label: '同工 / 音控 (' + staffCount + ')' });
+
+    var filterBtns = [];
+    filterDefs.forEach(function (fd) {
+      var btn = el('button', {
+        class: 'we-grp-tab' + (fd.id === curFilter ? ' active' : ''),
+        type: 'button',
+        text: fd.label
+      });
+      btn.addEventListener('click', function () {
+        curFilter = fd.id;
+        filterBtns.forEach(function (b, idx) { b.classList.toggle('active', filterDefs[idx].id === curFilter); });
+        renderGrid();
+      });
+      filterBtns.push(btn);
+      tabsBox.appendChild(btn);
+    });
+
+    function renderGrid() {
+      var q = String(searchIn.value || '').trim().toLowerCase();
+      grid.innerHTML = '';
+      var shownGroups = 0;
+      var shownPeople = 0;
+      var hitPeople = 0;
+
+      groups.forEach(function (g) {
+        var isStaff = g.kind === 'staff';
+        if (curFilter === 'small' && isStaff) return;
+        if (curFilter === 'staff' && !isStaff) return;
+
+        var gNameLower = String(g.name || '').toLowerCase();
+        var groupNameHit = !!(q && gNameLower.indexOf(q) >= 0);
+        var matchedMembers = [];
+
+        g.members.forEach(function (m) {
+          if (!m || !m.name) return;
+          var mName = String(m.name || '').toLowerCase();
+          var mChurch = String(m.church || '').toLowerCase();
+          var isHit = !!(q && (mName.indexOf(q) >= 0 || mChurch.indexOf(q) >= 0));
+          if (!q || groupNameHit || isHit) {
+            matchedMembers.push({ member: m, isHit: isHit });
+          }
+        });
+
+        if (!matchedMembers.length) return;
+        shownGroups++;
+        shownPeople += matchedMembers.length;
+        matchedMembers.forEach(function (x) { if (x.isHit) hitPeople++; });
+
+        var card = div('we-grp-card' + (isStaff ? ' is-staff' : ''));
+        var cHead = div('we-grp-card-head');
+        cHead.appendChild(el('span', { class: 'we-grp-name', text: g.name || '' }));
+        if (isStaff) cHead.appendChild(el('span', { class: 'we-grp-role', text: g.name === '音控组' ? '音控' : '同工' }));
+        cHead.appendChild(el('span', {
+          class: 'we-grp-cnt',
+          text: (q && matchedMembers.length !== g.members.length)
+            ? (matchedMembers.length + '/' + g.members.length + '人')
+            : (g.members.length + '人')
+        }));
+        card.appendChild(cHead);
+
+        var mWrap = div('we-grp-members');
+        matchedMembers.forEach(function (entry) {
+          var m = entry.member;
+          var chip = el('span', {
+            class: 'we-mem' + (m.leader ? ' is-leader' : '') + (entry.isHit ? ' is-hit' : '')
+          });
+          if (m.leader) chip.appendChild(el('span', { class: 'we-mem-lead-tag', text: '组长' }));
+          chip.appendChild(el('span', { text: m.name }));
+          if (m.church) chip.appendChild(el('span', { class: 'we-mem-ch', text: m.church }));
+          mWrap.appendChild(chip);
+        });
+        card.appendChild(mWrap);
+        grid.appendChild(card);
+      });
+
+      emptyEl.style.display = shownGroups ? 'none' : 'block';
+      statEl.textContent = q
+        ? ('匹配 ' + hitPeople + ' 人 · ' + shownGroups + ' 组')
+        : (shownGroups + ' 组 · ' + shownPeople + ' 人');
+    }
+
+    searchIn.addEventListener('input', renderGrid);
+    head.addEventListener('click', function () {
+      var open = sec.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    renderGrid();
     sec.appendChild(head);
     sec.appendChild(body);
     return sec;
@@ -3404,7 +3626,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         topRow.appendChild(el('span', { class: 't-name', text: baseName }));
         if (teamCode) {
           var tLow = teamCode.toLowerCase();
-          var teamCls = tLow === 'pd' ? ' team-pd' : (tLow === 'rn' ? ' team-rn' : (tLow === 'bo' ? ' team-bo' : ''));
+          var teamCls = tLow === 'pd' ? ' team-pd' : (tLow === 'rn' ? ' team-rn' : (tLow === 'bo' ? ' team-bo' : (tLow === 'mi' ? ' team-mi' : '')));
           topRow.appendChild(el('span', { class: 't-team' + teamCls, text: teamCode }));
         }
         tab.appendChild(topRow);
@@ -3729,6 +3951,8 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
     schEl = buildSchedule(selectSession);
     if (schEl) page.appendChild(schEl);
+    var grpEl = buildGroups();
+    if (grpEl) page.appendChild(grpEl);
     page.appendChild(sessionsWrap);
     page.appendChild(workspace);
     page.appendChild(dock);

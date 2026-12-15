@@ -1,10 +1,8 @@
 {
-  "church": "基督教帕多瓦华人教会 · PD 敬拜服侍",
   "title": "2027 一月营会",
   "subtitle": "认识世界，拥抱天国",
   "date": "2027年1月4日 – 6日",
   "dateIso": "2027-01-04",
-  "statusBadge": "歌单暂定",
   "scheduleDayLabel": "营会三日流程顺序",
   "scheduleDays": [
     {
@@ -12,20 +10,21 @@
       "label": "1月4号",
       "sub": "PD · RN",
       "items": [
-        { "time": "10:10 – 12:30", "event": "报道 + 开幕式" },
-        { "time": "12:30 – 14:00", "event": "午餐" },
-        { "time": "14:00 – 14:30", "event": "敬拜1 PD", "badge": "PD", "ref": { "type": "worship", "id": "w1" } },
-        { "time": "14:30 – 15:15", "event": "证道1 · 我知我所信", "badge": "太1-4章" },
-        { "time": "15:15 – 15:25", "event": "回应祷告" },
-        { "time": "15:25 – 15:55", "event": "敬拜2 PD", "badge": "PD", "ref": { "type": "worship", "id": "w2" } },
-        { "time": "15:55 – 16:40", "event": "证道2 · 王的宴席", "badge": "太14:1-33" },
-        { "time": "16:40 – 16:50", "event": "回应祷告" },
-        { "time": "16:50 – 17:00", "event": "拍照留念", "highlight": true },
-        { "time": "17:00 – 19:00", "event": "小组分享 + 休息" },
-        { "time": "19:00 – 20:00", "event": "晚餐" },
-        { "time": "20:00 – 20:30", "event": "敬拜3 RN", "kind": "other-worship", "badge": "RN", "ref": { "type": "worship", "id": "w3" } },
-        { "time": "20:30 – 21:30", "event": "证道3 · 讨价还价的秘密", "badge": "出8-10章" },
-        { "time": "21:30 – 22:00", "event": "小组分享" }
+        { "time": "10:10 – 12:30", "event": "报到 + 开幕破冰", "it": "Check-in · Apertura Campus" },
+        { "time": "12:30 – 14:00", "event": "午餐", "it": "Pranzo" },
+        { "time": "14:00 – 14:30", "event": "敬拜1 PD", "it": "Adorazione (1)", "badge": "PD", "ref": { "type": "worship", "id": "w1" } },
+        { "time": "14:30 – 15:15", "event": "第一堂信息 · 我知我所信", "it": "Messaggio (1)", "badge": "太1-4章" },
+        { "time": "15:15 – 15:25", "event": "回应祷告", "it": "Preghiera di Risposta" },
+        { "time": "15:25 – 15:55", "event": "敬拜2 PD", "it": "Adorazione (2)", "badge": "PD", "ref": { "type": "worship", "id": "w2" } },
+        { "time": "15:55 – 16:40", "event": "第二堂信息 · 王的宴席", "it": "Messaggio (2)", "badge": "太14:1-33" },
+        { "time": "16:40 – 16:50", "event": "回应祷告", "it": "Preghiera di Risposta" },
+        { "time": "16:50 – 17:00", "event": "拍照留念", "it": "Foto", "highlight": true },
+        { "time": "17:00 – 19:00", "event": "小组分享 + 休息", "it": "Condivisione di gruppo + Pausa" },
+        { "time": "19:00 – 20:00", "event": "晚餐", "it": "Cena" },
+        { "time": "20:00 – 20:30", "event": "敬拜3 RN", "it": "Adorazione (3)", "kind": "other-worship", "badge": "RN", "ref": { "type": "worship", "id": "w3" } },
+        { "time": "20:30 – 21:30", "event": "第三堂信息 · 讨价还价的秘密", "it": "Messaggio (3)", "badge": "出8-10章" },
+        { "time": "21:30 – 22:00", "event": "小组分享", "it": "Condivisione di gruppo" },
+        { "time": "22:00", "event": "晚安", "it": "Buona Notte" }
       ]
     },
     {
@@ -33,27 +32,28 @@
       "label": "1月5号",
       "sub": "BO · FE · RN",
       "items": [
-        { "time": "07:30 – 08:30", "event": "早餐" },
-        { "time": "08:30 – 09:30", "event": "小组灵修" },
-        { "time": "09:30 – 09:40", "event": "休息" },
-        { "time": "09:40 – 10:10", "event": "敬拜4 BO", "kind": "other-worship", "badge": "BO", "ref": { "type": "worship", "id": "w4" } },
-        { "time": "10:10 – 10:55", "event": "证道4 · 柔和谦卑的人", "badge": "太11章" },
-        { "time": "10:55 – 11:05", "event": "回应祷告" },
-        { "time": "11:05 – 11:35", "event": "敬拜5 BO", "kind": "other-worship", "badge": "BO", "ref": { "type": "worship", "id": "w5" } },
-        { "time": "11:35 – 12:20", "event": "证道5 · 让在后的可以在前", "badge": "太19:16-20:16" },
-        { "time": "12:20 – 12:30", "event": "回应祷告" },
-        { "time": "12:30 – 14:00", "event": "午餐" },
-        { "time": "14:00 – 14:30", "event": "敬拜6 FE", "kind": "other-worship", "badge": "FE" },
-        { "time": "14:30 – 15:15", "event": "证道6 · 神的物当归给神", "badge": "太22:15-22" },
-        { "time": "15:15 – 15:25", "event": "回应祷告" },
-        { "time": "15:25 – 15:55", "event": "敬拜7 FE", "kind": "other-worship", "badge": "FE" },
-        { "time": "15:55 – 16:40", "event": "证道7 · 主要向那右边的说", "badge": "太25:31-46" },
-        { "time": "16:40 – 16:50", "event": "回应祷告" },
-        { "time": "16:50 – 19:00", "event": "小组分享 + 休息" },
-        { "time": "19:00 – 20:00", "event": "晚餐" },
-        { "time": "20:00 – 20:30", "event": "敬拜8 RN", "kind": "other-worship", "badge": "RN", "ref": { "type": "worship", "id": "w8" } },
-        { "time": "20:30 – 21:30", "event": "证道8 · 彼此相爱的真意", "badge": "约13" },
-        { "time": "21:30 – 22:00", "event": "小组分享" }
+        { "time": "07:30 – 08:30", "event": "早餐", "it": "Colazione" },
+        { "time": "08:30 – 09:30", "event": "小组灵修", "it": "Meditazione di gruppo" },
+        { "time": "09:30 – 09:40", "event": "休息", "it": "Pausa" },
+        { "time": "09:40 – 10:10", "event": "敬拜4 BO", "it": "Adorazione (4)", "kind": "other-worship", "badge": "BO", "ref": { "type": "worship", "id": "w4" } },
+        { "time": "10:10 – 10:55", "event": "第四堂信息 · 柔和谦卑的人", "it": "Messaggio (4)", "badge": "太11章" },
+        { "time": "10:55 – 11:05", "event": "回应祷告", "it": "Preghiera di Risposta" },
+        { "time": "11:05 – 11:35", "event": "敬拜5 BO", "it": "Adorazione (5)", "kind": "other-worship", "badge": "BO", "ref": { "type": "worship", "id": "w5" } },
+        { "time": "11:35 – 12:20", "event": "第五堂信息 · 让在后的可以在前", "it": "Messaggio (5)", "badge": "太19:16-20:16" },
+        { "time": "12:20 – 12:30", "event": "回应祷告", "it": "Preghiera di Risposta" },
+        { "time": "12:30 – 14:00", "event": "午餐", "it": "Pranzo" },
+        { "time": "14:00 – 14:30", "event": "敬拜6 FE", "it": "Adorazione (6)", "kind": "other-worship", "badge": "FE" },
+        { "time": "14:30 – 15:15", "event": "第六堂信息 · 神的物当归给神", "it": "Messaggio (6)", "badge": "太22:15-22" },
+        { "time": "15:15 – 15:25", "event": "回应祷告", "it": "Preghiera di Risposta" },
+        { "time": "15:25 – 15:55", "event": "敬拜7 FE", "it": "Adorazione (7)", "kind": "other-worship", "badge": "FE" },
+        { "time": "15:55 – 16:40", "event": "第七堂信息 · 主要向那右边的说", "it": "Messaggio (7)", "badge": "太25:31-46" },
+        { "time": "16:40 – 16:50", "event": "回应祷告", "it": "Preghiera di Risposta" },
+        { "time": "16:50 – 19:00", "event": "小组分享 + 休息", "it": "Condivisione di gruppo + Pausa" },
+        { "time": "19:00 – 20:00", "event": "晚餐", "it": "Cena" },
+        { "time": "20:00 – 20:30", "event": "敬拜8 RN", "it": "Adorazione (8)", "kind": "other-worship", "badge": "RN", "ref": { "type": "worship", "id": "w8" } },
+        { "time": "20:30 – 21:30", "event": "第八堂信息 · 彼此相爱的真意", "it": "Messaggio (8)", "badge": "约13" },
+        { "time": "21:30 – 22:00", "event": "小组分享", "it": "Condivisione di gruppo" },
+        { "time": "22:00", "event": "晚安", "it": "Buona Notte" }
       ]
     },
     {
@@ -61,18 +61,340 @@
       "label": "1月6号",
       "sub": "MI",
       "items": [
-        { "time": "07:30 – 08:30", "event": "早餐" },
-        { "time": "08:30 – 09:30", "event": "小组灵修" },
-        { "time": "09:30 – 09:40", "event": "休息" },
-        { "time": "09:40 – 10:10", "event": "敬拜9 MI", "kind": "other-worship", "badge": "MI" },
-        { "time": "10:10 – 10:55", "event": "证道9 · 大卫的勇士", "badge": "代上11:10-47" },
-        { "time": "10:55 – 11:05", "event": "休息" },
-        { "time": "11:05 – 11:50", "event": "证道10 · 苦难中的荣耀", "badge": "约1" },
-        { "time": "11:50 – 12:30", "event": "小组分享" },
-        { "time": "12:30 – 14:00", "event": "午餐" },
-        { "time": "14:00 – 14:30", "event": "敬拜10 MI", "kind": "other-worship", "badge": "MI" },
-        { "time": "14:30 – 15:15", "event": "见证会", "highlight": true },
-        { "time": "15:15", "event": "祝福散会", "highlight": true }
+        { "time": "07:30 – 08:30", "event": "早餐", "it": "Colazione" },
+        { "time": "08:30 – 09:30", "event": "小组灵修", "it": "Meditazione di gruppo" },
+        { "time": "09:30 – 09:40", "event": "休息", "it": "Pausa" },
+        { "time": "09:40 – 10:10", "event": "敬拜9 MI", "it": "Adorazione (9)", "kind": "other-worship", "badge": "MI", "ref": { "type": "worship", "id": "w9" } },
+        { "time": "10:10 – 10:55", "event": "第九堂信息 · 大卫的勇士", "it": "Messaggio (9)", "badge": "代上11:10-47" },
+        { "time": "10:55 – 11:05", "event": "休息", "it": "Pausa" },
+        { "time": "11:05 – 11:50", "event": "第十堂信息 · 苦难中的荣耀", "it": "Messaggio (10)", "badge": "约1" },
+        { "time": "11:50 – 12:30", "event": "小组分享", "it": "Condivisione di gruppo" },
+        { "time": "12:30 – 14:00", "event": "午餐", "it": "Pranzo" },
+        { "time": "14:00 – 14:30", "event": "敬拜10 MI", "it": "Adorazione (10)", "kind": "other-worship", "badge": "MI", "ref": { "type": "worship", "id": "w10" } },
+        { "time": "14:30 – 15:15", "event": "见证会", "it": "Testimonianze", "highlight": true },
+        { "time": "15:15", "event": "祝福散会 / 回程", "it": "Benedizione / Ritorno a Casa", "highlight": true }
+      ]
+    }
+  ],
+  "groupsTitle": "营会分组名单",
+  "groups": [
+    {
+      "id": "g1",
+      "name": "第一组",
+      "members": [
+        { "name": "张静涵", "church": "BO", "leader": true },
+        { "name": "李智广", "church": "BO" },
+        { "name": "徐妙妙", "church": "BO" },
+        { "name": "董国州", "church": "BS" },
+        { "name": "金旭东", "church": "MN" },
+        { "name": "周雅妮", "church": "MI" },
+        { "name": "陈馨怡", "church": "MI" },
+        { "name": "庄彬豪", "church": "MI" },
+        { "name": "谢安", "church": "PD" },
+        { "name": "辛乐仪", "church": "RE" },
+        { "name": "季涵然", "church": "RN" },
+        { "name": "吴政鸿", "church": "TS" }
+      ]
+    },
+    {
+      "id": "g2",
+      "name": "第二组",
+      "members": [
+        { "name": "王晓磊", "church": "BS", "leader": true },
+        { "name": "邱继鸿", "church": "BO" },
+        { "name": "邱维维", "church": "BO" },
+        { "name": "陈安娜", "church": "BS" },
+        { "name": "伍 Cristina", "church": "MN" },
+        { "name": "张千金", "church": "MI" },
+        { "name": "张一鸣", "church": "MI" },
+        { "name": "陈灵雅", "church": "MI" },
+        { "name": "陈欣如", "church": "PD" },
+        { "name": "厉大伟", "church": "RE" },
+        { "name": "厉云飞", "church": "RN" },
+        { "name": "黄嘉琦", "church": "TS" }
+      ]
+    },
+    {
+      "id": "g3",
+      "name": "第三组",
+      "members": [
+        { "name": "贾浩翔", "church": "BS", "leader": true },
+        { "name": "钱慕义", "church": "BO" },
+        { "name": "林喜乐", "church": "BO" },
+        { "name": "季小龙", "church": "BS" },
+        { "name": "张伟德", "church": "MI" },
+        { "name": "张守诺", "church": "MI" },
+        { "name": "陈逸轩", "church": "MI" },
+        { "name": "裘嘉茹", "church": "MO" },
+        { "name": "唐靖睿", "church": "PD" },
+        { "name": "陈提多", "church": "RE" },
+        { "name": "陈哲", "church": "RN" },
+        { "name": "郑雅乐", "church": "TS" }
+      ]
+    },
+    {
+      "id": "g4",
+      "name": "第四组",
+      "members": [
+        { "name": "李泽鹤", "church": "MI", "leader": true },
+        { "name": "金荣芳", "church": "BO" },
+        { "name": "林承德", "church": "BO" },
+        { "name": "陈烜", "church": "BS" },
+        { "name": "高谦", "church": "MI" },
+        { "name": "杜慈心", "church": "MI" },
+        { "name": "陈馨悦", "church": "MI" },
+        { "name": "裘跃茹", "church": "MO" },
+        { "name": "徐雅婷", "church": "MO" },
+        { "name": "陈怡鑫", "church": "RE" },
+        { "name": "朱庆威", "church": "RN" },
+        { "name": "邵佳欣", "church": "TO" }
+      ]
+    },
+    {
+      "id": "g5",
+      "name": "第五组",
+      "members": [
+        { "name": "王雅雪", "church": "MI", "leader": true },
+        { "name": "陶鸿轩", "church": "BO" },
+        { "name": "徐佳慧", "church": "BO" },
+        { "name": "王晓轩", "church": "BS" },
+        { "name": "李诗含", "church": "MI" },
+        { "name": "陈逸欢", "church": "MI" },
+        { "name": "季晨洁", "church": "MI" },
+        { "name": "厉佳怡", "church": "RN" },
+        { "name": "李恩满", "church": "PD" },
+        { "name": "周恩凯", "church": "MI" },
+        { "name": "王雅博", "church": "RN" },
+        { "name": "徐大卫", "church": "VE" }
+      ]
+    },
+    {
+      "id": "g6",
+      "name": "第六组",
+      "members": [
+        { "name": "罗玉婵", "church": "MI", "leader": true },
+        { "name": "季恩俊", "church": "BO" },
+        { "name": "钱清心", "church": "BO" },
+        { "name": "苏耀辉", "church": "BS" },
+        { "name": "金安琪", "church": "MI" },
+        { "name": "金姿余", "church": "MI" },
+        { "name": "朱依坤", "church": "MI" },
+        { "name": "留颖皓", "church": "MO" },
+        { "name": "陈俊豪", "church": "VI" },
+        { "name": "邱 Filippo", "church": "RE" },
+        { "name": "陈奔哥", "church": "RN" },
+        { "name": "陈子瑜", "church": "VE" }
+      ]
+    },
+    {
+      "id": "g7",
+      "name": "第七组",
+      "members": [
+        { "name": "林慧心", "church": "MI", "leader": true },
+        { "name": "詹皓", "church": "BO" },
+        { "name": "金君瑶", "church": "BO" },
+        { "name": "陈迦得", "church": "CR" },
+        { "name": "裘恩欣", "church": "MI" },
+        { "name": "梁拉结", "church": "MI" },
+        { "name": "刘媛", "church": "MI" },
+        { "name": "徐怡婷", "church": "MO" },
+        { "name": "Wu Massimo", "church": "PR" },
+        { "name": "卢伟捷", "church": "RN" },
+        { "name": "Chen Federico", "church": "RN" },
+        { "name": "黄锦正", "church": "UD" }
+      ]
+    },
+    {
+      "id": "g8",
+      "name": "第八组",
+      "members": [
+        { "name": "吴棒棒", "church": "MI", "leader": true },
+        { "name": "裘皓博", "church": "BO" },
+        { "name": "杨希雅", "church": "BS" },
+        { "name": "项明乐", "church": "FE" },
+        { "name": "郑欣怡", "church": "MI" },
+        { "name": "杜佳乐", "church": "MI" },
+        { "name": "陈逸姝", "church": "MI" },
+        { "name": "金乐意", "church": "PD" },
+        { "name": "Lin Massimo", "church": "PR" },
+        { "name": "陈然", "church": "RN" },
+        { "name": "Xiang JianAn", "church": "RN" },
+        { "name": "黄锦怡", "church": "UD" }
+      ]
+    },
+    {
+      "id": "g9",
+      "name": "第九组",
+      "members": [
+        { "name": "傅佳佳", "church": "RE", "leader": true },
+        { "name": "胡可欣", "church": "BO" },
+        { "name": "季圣洁", "church": "BS" },
+        { "name": "Zhu Anna", "church": "FE" },
+        { "name": "杨繁", "church": "MI" },
+        { "name": "何丽恩", "church": "MI" },
+        { "name": "叶子瑶", "church": "MI" },
+        { "name": "金皓然", "church": "PD" },
+        { "name": "刘意勋", "church": "PR" },
+        { "name": "林磊", "church": "RN" },
+        { "name": "张马太", "church": "ROMA" },
+        { "name": "朱雅萱", "church": "TS" }
+      ]
+    },
+    {
+      "id": "g10",
+      "name": "第十组",
+      "members": [
+        { "name": "张宇轩", "church": "RN", "leader": true },
+        { "name": "金馨", "church": "BO" },
+        { "name": "陈孟佳", "church": "BS" },
+        { "name": "董晔", "church": "FE" },
+        { "name": "徐成", "church": "MI" },
+        { "name": "刘以琳", "church": "MI" },
+        { "name": "王欣慧", "church": "MI" },
+        { "name": "金娥蔓", "church": "PD" },
+        { "name": "张诚", "church": "PR" },
+        { "name": "陈奥", "church": "RN" },
+        { "name": "陈敏慧", "church": "TS" },
+        { "name": "柯铭", "church": "FC" }
+      ]
+    },
+    {
+      "id": "g11",
+      "name": "第十一组",
+      "members": [
+        { "name": "吴玉婷", "church": "RN", "leader": true },
+        { "name": "朱荣真", "church": "BO" },
+        { "name": "苏耀杰", "church": "BS" },
+        { "name": "倪福俊", "church": "FE" },
+        { "name": "林梓扬", "church": "MI" },
+        { "name": "庄彬茹", "church": "MI" },
+        { "name": "阮一智", "church": "MI" },
+        { "name": "姜雅笑", "church": "PD" },
+        { "name": "胡大卫", "church": "PC" },
+        { "name": "吴佳娜", "church": "RN" },
+        { "name": "朱琳琳", "church": "TS" },
+        { "name": "陈佳怡", "church": "FC" }
+      ]
+    },
+    {
+      "id": "g12",
+      "name": "第十二组",
+      "members": [
+        { "name": "林意", "church": "RN", "leader": true },
+        { "name": "周天宇", "church": "BO" },
+        { "name": "郭朗", "church": "BS" },
+        { "name": "张恩乐", "church": "FE" },
+        { "name": "林宣恩", "church": "MI" },
+        { "name": "蒋蓓蓓", "church": "MI" },
+        { "name": "林慧惠", "church": "MI" },
+        { "name": "张婷倩", "church": "PD" },
+        { "name": "张俊翔", "church": "PC" },
+        { "name": "陈阳", "church": "RN" },
+        { "name": "金沛然", "church": "TO" },
+        { "name": "蔡多熙", "church": "TS" }
+      ]
+    },
+    {
+      "id": "g13",
+      "name": "第十三组",
+      "members": [
+        { "name": "杜学燕", "church": "MI", "leader": true },
+        { "name": "徐留慧", "church": "BO" },
+        { "name": "黄丽颖", "church": "BS" },
+        { "name": "陈雨馨", "church": "FC" },
+        { "name": "陈民豪", "church": "MI" },
+        { "name": "胡韩雪", "church": "MI" },
+        { "name": "李诗煜", "church": "MI" },
+        { "name": "翁沁愉", "church": "PD" },
+        { "name": "吴强强", "church": "RE" },
+        { "name": "林欣", "church": "RN" },
+        { "name": "朱雅莉", "church": "TS" }
+      ]
+    },
+    {
+      "id": "g14",
+      "name": "第十四组",
+      "members": [
+        { "name": "朱睿恩", "church": "TS", "leader": true },
+        { "name": "朱恩豪", "church": "BO" },
+        { "name": "杨以勒", "church": "BS" },
+        { "name": "吴文杰", "church": "MN" },
+        { "name": "蒋雅茹", "church": "RE" },
+        { "name": "叶敬恒", "church": "MI" },
+        { "name": "彭雅丽", "church": "MI" },
+        { "name": "陈福妙", "church": "PD" },
+        { "name": "叶琪炜", "church": "RE" },
+        { "name": "陈迦勒", "church": "BL" },
+        { "name": "陈恩俊", "church": "UD" }
+      ]
+    },
+    {
+      "id": "g15",
+      "name": "第十五组",
+      "members": [
+        { "name": "陈小珍", "church": "TS", "leader": true },
+        { "name": "徐佳怡", "church": "BO" },
+        { "name": "叶欣娜", "church": "BS" },
+        { "name": "吴婷婷", "church": "MN" },
+        { "name": "马瑞鸿", "church": "TS" },
+        { "name": "李园圆", "church": "MI" },
+        { "name": "周蜜靓", "church": "MI" },
+        { "name": "翁沁悦", "church": "PD" },
+        { "name": "夏方舟", "church": "RE" },
+        { "name": "林浩", "church": "RN" },
+        { "name": "吴政浩", "church": "TS" }
+      ]
+    },
+    {
+      "id": "g16",
+      "name": "第十六组",
+      "members": [
+        { "name": "陈桂和", "church": "TO", "leader": true },
+        { "name": "张蓓", "church": "TO" },
+        { "name": "胡佳佳", "church": "TO" },
+        { "name": "郭凤嘉", "church": "TO" },
+        { "name": "计瑜婷", "church": "TO" },
+        { "name": "木宝珺", "church": "TO" },
+        { "name": "蒋以琳", "church": "TO" },
+        { "name": "张亮", "church": "TO" },
+        { "name": "胡依晨", "church": "TO" },
+        { "name": "刘嘉蓉", "church": "TO" },
+        { "name": "周熙雅俊", "church": "TO" },
+        { "name": "马佳琪", "church": "TO" }
+      ]
+    },
+    {
+      "id": "staff",
+      "name": "同工组",
+      "kind": "staff",
+      "members": [
+        { "name": "林良恩", "church": "FC", "leader": true },
+        { "name": "唐晓东", "church": "FC" },
+        { "name": "应月珍", "church": "FC" },
+        { "name": "夏利胜", "church": "RE" },
+        { "name": "陈莉莉", "church": "RE" },
+        { "name": "吴恬恬", "church": "PD" },
+        { "name": "吴超凡", "church": "PD" },
+        { "name": "吴微微", "church": "RI" },
+        { "name": "林恩敏", "church": "RN" },
+        { "name": "皞阳", "church": "PD" },
+        { "name": "裘慧峰", "church": "RN" },
+        { "name": "陈妙盛", "church": "RN" },
+        { "name": "郑展", "church": "TO" },
+        { "name": "刘少琴", "church": "FE" },
+        { "name": "Lin Sandro", "church": "FE" }
+      ]
+    },
+    {
+      "id": "av",
+      "name": "音控组",
+      "kind": "staff",
+      "members": [
+        { "name": "何正", "church": "PD" },
+        { "name": "陈煜恩", "church": "PD" },
+        { "name": "黄振宇", "church": "PD" },
+        { "name": "胡恩典", "church": "PD" },
+        { "name": "戴新恩", "church": "PD" }
       ]
     }
   ],
@@ -389,20 +711,20 @@
             {
               "tag": "副歌",
               "x": 0.922,
-              "y": 0.415,
+              "y": 0.409,
               "line": 4,
               "hls": [
-                { "x": 0.874, "y": 0.405, "w": 0.036, "h": 0.022 },
-                { "x": 0.078, "y": 0.548, "w": 0.450, "h": 0.022 }
+                { "x": 0.875, "y": 0.399, "w": 0.030, "h": 0.019 },
+                { "x": 0.103, "y": 0.561, "w": 0.445, "h": 0.021 }
               ]
             },
             {
               "tag": "桥段",
               "x": 0.014,
-              "y": 0.806,
+              "y": 0.820,
               "line": 6,
               "hls": [
-                { "x": 0.078, "y": 0.796, "w": 0.500, "h": 0.022 }
+                { "x": 0.095, "y": 0.810, "w": 0.514, "h": 0.020 }
               ]
             }
           ]
@@ -422,20 +744,20 @@
             {
               "tag": "副歌",
               "x": 0.014,
-              "y": 0.460,
+              "y": 0.447,
               "line": 3,
               "hls": [
-                { "x": 0.116, "y": 0.450, "w": 0.630, "h": 0.021 }
+                { "x": 0.139, "y": 0.436, "w": 0.594, "h": 0.021 }
               ]
             },
             {
               "tag": "桥段",
               "x": 0.922,
-              "y": 0.663,
+              "y": 0.675,
               "line": 6,
               "hls": [
-                { "x": 0.778, "y": 0.653, "w": 0.130, "h": 0.021 },
-                { "x": 0.078, "y": 0.758, "w": 0.295, "h": 0.021 }
+                { "x": 0.789, "y": 0.665, "w": 0.128, "h": 0.021 },
+                { "x": 0.103, "y": 0.756, "w": 0.265, "h": 0.022 }
               ]
             }
           ]
@@ -455,20 +777,20 @@
             {
               "tag": "副歌",
               "x": 0.014,
-              "y": 0.478,
+              "y": 0.486,
               "line": 3,
               "hls": [
-                { "x": 0.085, "y": 0.468, "w": 0.435, "h": 0.021 }
+                { "x": 0.091, "y": 0.476, "w": 0.474, "h": 0.020 }
               ]
             },
             {
               "tag": "桥段",
               "x": 0.922,
-              "y": 0.598,
+              "y": 0.611,
               "line": 5,
               "hls": [
-                { "x": 0.778, "y": 0.588, "w": 0.132, "h": 0.021 },
-                { "x": 0.085, "y": 0.688, "w": 0.425, "h": 0.021 }
+                { "x": 0.799, "y": 0.601, "w": 0.115, "h": 0.020 },
+                { "x": 0.124, "y": 0.703, "w": 0.392, "h": 0.020 }
               ]
             }
           ]
@@ -497,20 +819,20 @@
             {
               "tag": "副歌",
               "x": 0.372,
-              "y": 0.506,
+              "y": 0.504,
               "anchor": "above",
               "line": 3,
               "hls": [
-                { "x": 0.436, "y": 0.496, "w": 0.485, "h": 0.022 }
+                { "x": 0.440, "y": 0.494, "w": 0.479, "h": 0.021 }
               ]
             },
             {
               "tag": "桥段",
               "x": 0.014,
-              "y": 0.798,
+              "y": 0.812,
               "line": 6,
               "hls": [
-                { "x": 0.165, "y": 0.788, "w": 0.640, "h": 0.022 }
+                { "x": 0.165, "y": 0.801, "w": 0.680, "h": 0.021 }
               ]
             }
           ],
@@ -558,11 +880,11 @@
             {
               "tag": "副歌",
               "x": 0.922,
-              "y": 0.648,
+              "y": 0.653,
               "line": 5,
               "hls": [
-                { "x": 0.640, "y": 0.638, "w": 0.270, "h": 0.022 },
-                { "x": 0.072, "y": 0.728, "w": 0.455, "h": 0.022 }
+                { "x": 0.641, "y": 0.642, "w": 0.250, "h": 0.021 },
+                { "x": 0.072, "y": 0.733, "w": 0.472, "h": 0.021 }
               ]
             }
           ]
@@ -580,12 +902,12 @@
           "markers": [
             {
               "tag": "副歌",
-              "x": 0.165,
-              "y": 0.428,
+              "x": 0.155,
+              "y": 0.431,
               "anchor": "above",
               "line": 3,
               "hls": [
-                { "x": 0.222, "y": 0.418, "w": 0.515, "h": 0.022 }
+                { "x": 0.209, "y": 0.421, "w": 0.487, "h": 0.021 }
               ]
             }
           ]
@@ -619,17 +941,17 @@
               "anchor": "above",
               "line": 4,
               "hls": [
-                { "x": 0.329, "y": 0.551, "w": 0.253, "h": 0.018 }
+                { "x": 0.328, "y": 0.551, "w": 0.254, "h": 0.019 }
               ]
             },
             {
               "tag": "副歌",
               "x": 0.014,
-              "y": 0.652,
+              "y": 0.660,
               "line": 5,
               "hls": [
-                { "x": 0.818, "y": 0.528, "w": 0.082, "h": 0.020 },
-                { "x": 0.080, "y": 0.642, "w": 0.375, "h": 0.021 }
+                { "x": 0.819, "y": 0.528, "w": 0.088, "h": 0.019 },
+                { "x": 0.115, "y": 0.651, "w": 0.390, "h": 0.019 }
               ]
             }
           ],
@@ -657,7 +979,7 @@
               "y": 0.688,
               "line": 5,
               "hls": [
-                { "x": 0.102, "y": 0.678, "w": 0.313, "h": 0.019 }
+                { "x": 0.102, "y": 0.678, "w": 0.315, "h": 0.019 }
               ]
             }
           ],
@@ -679,11 +1001,11 @@
             {
               "tag": "副歌",
               "x": 0.240,
-              "y": 0.635,
+              "y": 0.638,
               "anchor": "above",
               "line": 4,
               "hls": [
-                { "x": 0.318, "y": 0.625, "w": 0.455, "h": 0.022 }
+                { "x": 0.324, "y": 0.628, "w": 0.410, "h": 0.021 }
               ]
             }
           ]
@@ -705,8 +1027,8 @@
               "y": 0.440,
               "line": 3,
               "hls": [
-                { "x": 0.790, "y": 0.430, "w": 0.115, "h": 0.021 },
-                { "x": 0.095, "y": 0.578, "w": 0.430, "h": 0.021 }
+                { "x": 0.810, "y": 0.430, "w": 0.097, "h": 0.020 },
+                { "x": 0.102, "y": 0.584, "w": 0.415, "h": 0.021 }
               ]
             }
           ]
@@ -736,7 +1058,7 @@
               "y": 0.658,
               "line": 5,
               "hls": [
-                { "x": 0.145, "y": 0.648, "w": 0.545, "h": 0.022 }
+                { "x": 0.143, "y": 0.648, "w": 0.592, "h": 0.020 }
               ]
             }
           ]
@@ -755,10 +1077,10 @@
             {
               "tag": "副歌",
               "x": 0.015,
-              "y": 0.606,
+              "y": 0.605,
               "line": 5,
               "hls": [
-                { "x": 0.140, "y": 0.596, "w": 0.400, "h": 0.022 }
+                { "x": 0.131, "y": 0.595, "w": 0.336, "h": 0.020 }
               ]
             }
           ]
@@ -777,11 +1099,206 @@
             {
               "tag": "副歌",
               "x": 0.922,
-              "y": 0.600,
+              "y": 0.602,
               "line": 5,
               "hls": [
-                { "x": 0.680, "y": 0.590, "w": 0.225, "h": 0.021 },
-                { "x": 0.105, "y": 0.696, "w": 0.475, "h": 0.021 }
+                { "x": 0.688, "y": 0.592, "w": 0.228, "h": 0.020 },
+                { "x": 0.155, "y": 0.705, "w": 0.407, "h": 0.020 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w9",
+      "label": "敬拜9 MI",
+      "time": "09:40 – 10:10",
+      "note": "第三天上午敬拜 · MI 敬拜团（3 首）",
+      "songs": [
+        {
+          "id": "hedengrongmeideming",
+          "title": "何等荣美的名",
+          "artist": "约书亚乐团",
+          "key": "D",
+          "bpm": 68,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "这是何等荣美的名" },
+            { "tag": "桥段", "text": "你，幔子已挪去" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.014,
+              "y": 0.447,
+              "line": 3,
+              "hls": [
+                { "x": 0.139, "y": 0.436, "w": 0.594, "h": 0.021 }
+              ]
+            },
+            {
+              "tag": "桥段",
+              "x": 0.922,
+              "y": 0.675,
+              "line": 6,
+              "hls": [
+                { "x": 0.789, "y": 0.665, "w": 0.128, "h": 0.021 },
+                { "x": 0.103, "y": 0.756, "w": 0.265, "h": 0.022 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dangwotaitouyangwang",
+          "title": "当我抬头仰望",
+          "artist": "火把音乐",
+          "key": "G",
+          "bpm": 72,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "抬头仰望你手造的天" },
+            { "tag": "桥段", "text": "不再悲伤，不再彷徨" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.922,
+              "y": 0.436,
+              "line": 4,
+              "hls": [
+                { "x": 0.843, "y": 0.427, "w": 0.064, "h": 0.020 },
+                { "x": 0.101, "y": 0.516, "w": 0.285, "h": 0.020 }
+              ]
+            },
+            {
+              "tag": "桥段",
+              "x": 0.528,
+              "y": 0.762,
+              "anchor": "above",
+              "line": 6,
+              "hls": [
+                { "x": 0.593, "y": 0.752, "w": 0.330, "h": 0.020 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "gengxiangni",
+          "title": "更像你",
+          "artist": "赞美之泉",
+          "key": "E",
+          "bpm": 68,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "让你爱如大水浇灌我" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.368,
+              "y": 0.606,
+              "anchor": "above",
+              "line": 5,
+              "hls": [
+                { "x": 0.449, "y": 0.596, "w": 0.439, "h": 0.021 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w10",
+      "label": "敬拜10 MI",
+      "time": "14:00 – 14:30",
+      "note": "第三天下午敬拜 · MI 敬拜团（3 首）",
+      "songs": [
+        {
+          "id": "dakaitianchuang",
+          "title": "打开天窗",
+          "artist": "赞美之泉",
+          "key": "D",
+          "bpm": 66,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "打开天窗，打开天窗" },
+            { "tag": "桥段", "text": "愿我的祷告如香" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.015,
+              "y": 0.505,
+              "line": 4,
+              "hls": [
+                { "x": 0.172, "y": 0.495, "w": 0.346, "h": 0.020 }
+              ]
+            },
+            {
+              "tag": "桥段",
+              "x": 0.015,
+              "y": 0.813,
+              "line": 7,
+              "hls": [
+                { "x": 0.124, "y": 0.803, "w": 0.262, "h": 0.020 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shenglingqingnilaichongmanwoxin",
+          "title": "圣灵请你来充满我心",
+          "artist": "约书亚乐团",
+          "key": "G",
+          "bpm": 67,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "我要追" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.922,
+              "y": 0.440,
+              "line": 3,
+              "hls": [
+                { "x": 0.810, "y": 0.430, "w": 0.097, "h": 0.020 },
+                { "x": 0.102, "y": 0.584, "w": 0.415, "h": 0.021 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "wozaizheli",
+          "title": "我在这里",
+          "artist": "赞美之泉",
+          "key": "D",
+          "bpm": 65,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "主耶稣，我的耶" },
+            { "tag": "桥段", "text": "我在这里，我在这里" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.922,
+              "y": 0.531,
+              "line": 4,
+              "hls": [
+                { "x": 0.648, "y": 0.520, "w": 0.268, "h": 0.021 },
+                { "x": 0.113, "y": 0.653, "w": 0.344, "h": 0.022 }
+              ]
+            },
+            {
+              "tag": "桥段",
+              "x": 0.495,
+              "y": 0.790,
+              "anchor": "above",
+              "line": 6,
+              "hls": [
+                { "x": 0.563, "y": 0.780, "w": 0.353, "h": 0.021 }
               ]
             }
           ]
