@@ -1,105 +1,2981 @@
 {
   "title": "2027北部青年营会",
+  "titleIt": "Campus Invernale Giovani Nord Italia 2027",
   "subtitle": "认识世界，拥抱天国",
+  "subtitleIt": "Conoscere il mondo, abbracciare il Regno dei Cieli",
   "date": "2027年1月4日 – 6日",
-  "dateIso": "2027-01-04",
+  "dateIt": "4 – 6 Gen 2027",
   "scheduleDayLabel": "营会三日流程顺序",
+  "scheduleDayLabelIt": "Programma",
   "scheduleDays": [
     {
       "id": "d1",
       "label": "1月4号",
       "sub": "PD · RN",
       "items": [
-        { "time": "10:10 – 12:30", "event": "报到 + 开幕破冰", "it": "Check-in · Apertura Campus" },
-        { "time": "12:30 – 14:00", "event": "午餐", "it": "Pranzo" },
-        { "time": "14:00 – 14:30", "event": "敬拜1 PD", "it": "Adorazione (1)", "badge": "PD", "ref": { "type": "worship", "id": "w1" } },
-        { "time": "14:30 – 15:15", "event": "第一堂信息 · 我知我所信", "it": "Messaggio (1)", "kind": "sermon", "badge": "太1-4章", "ref": { "type": "sermon", "id": "m1" } },
-        { "time": "15:15 – 15:25", "event": "回应祷告", "it": "Preghiera di Risposta" },
-        { "time": "15:25 – 15:55", "event": "敬拜2 PD", "it": "Adorazione (2)", "badge": "PD", "ref": { "type": "worship", "id": "w2" } },
-        { "time": "15:55 – 16:40", "event": "第二堂信息 · 王的宴席", "it": "Messaggio (2)", "kind": "sermon", "badge": "太14:1-33", "ref": { "type": "sermon", "id": "m2" } },
-        { "time": "16:40 – 16:50", "event": "回应祷告", "it": "Preghiera di Risposta" },
-        { "time": "16:50 – 17:00", "event": "拍照留念", "it": "Foto", "highlight": true },
-        { "time": "17:00 – 19:00", "event": "小组分享 + 休息", "it": "Condivisione di gruppo + Pausa", "ref": { "type": "group-guide", "id": "sg1" } },
-        { "time": "19:00 – 20:00", "event": "晚餐", "it": "Cena" },
-        { "time": "20:00 – 20:30", "event": "敬拜3 RN", "it": "Adorazione (3)", "kind": "other-worship", "badge": "RN", "ref": { "type": "worship", "id": "w3" } },
-        { "time": "20:30 – 21:30", "event": "第三堂信息 · 讨价还价的秘密", "it": "Messaggio (3)", "kind": "sermon", "badge": "出8-10章", "ref": { "type": "sermon", "id": "m3" } },
-        { "time": "21:30 – 22:00", "event": "小组分享", "it": "Condivisione di gruppo", "ref": { "type": "group-guide", "id": "sg2" } },
-        { "time": "22:00", "event": "晚安", "it": "Buona Notte" }
-      ]
+        {
+          "time": "10:10 – 12:30",
+          "event": "报到 + 开幕破冰",
+          "it": "Check-in · Apertura Campus"
+        },
+        {
+          "time": "12:30 – 14:00",
+          "event": "午餐",
+          "it": "Pranzo"
+        },
+        {
+          "time": "14:00 – 14:30",
+          "event": "敬拜1 PD",
+          "it": "Adorazione (1)",
+          "badge": "PD",
+          "ref": {
+            "type": "worship",
+            "id": "w1"
+          }
+        },
+        {
+          "time": "14:30 – 15:15",
+          "event": "第一堂信息 · 我知我所信",
+          "it": "Messaggio (1) · So in chi ho creduto",
+          "kind": "sermon",
+          "badge": "太1-4章",
+          "ref": {
+            "type": "sermon",
+            "id": "m1"
+          }
+        },
+        {
+          "time": "15:15 – 15:25",
+          "event": "回应祷告",
+          "it": "Preghiera di Risposta"
+        },
+        {
+          "time": "15:25 – 15:55",
+          "event": "敬拜2 PD",
+          "it": "Adorazione (2)",
+          "badge": "PD",
+          "ref": {
+            "type": "worship",
+            "id": "w2"
+          }
+        },
+        {
+          "time": "15:55 – 16:40",
+          "event": "第二堂信息 · 王的宴席",
+          "it": "Messaggio (2) · Il banchetto del Re",
+          "kind": "sermon",
+          "badge": "太14:1-33",
+          "ref": {
+            "type": "sermon",
+            "id": "m2"
+          }
+        },
+        {
+          "time": "16:40 – 16:50",
+          "event": "回应祷告",
+          "it": "Preghiera di Risposta"
+        },
+        {
+          "time": "16:50 – 17:00",
+          "event": "拍照留念",
+          "it": "Foto",
+          "highlight": true
+        },
+        {
+          "time": "17:00 – 19:00",
+          "event": "小组分享 + 休息",
+          "it": "Condivisione di gruppo + Pausa",
+          "ref": {
+            "type": "group-guide",
+            "id": "sg1"
+          }
+        },
+        {
+          "time": "19:00 – 20:00",
+          "event": "晚餐",
+          "it": "Cena"
+        },
+        {
+          "time": "20:00 – 20:30",
+          "event": "敬拜3 RN",
+          "it": "Adorazione (3)",
+          "kind": "other-worship",
+          "badge": "RN",
+          "ref": {
+            "type": "worship",
+            "id": "w3"
+          }
+        },
+        {
+          "time": "20:30 – 21:30",
+          "event": "第三堂信息 · 讨价还价的秘密",
+          "it": "Messaggio (3) · Il segreto del compromesso",
+          "kind": "sermon",
+          "badge": "出8-10章",
+          "ref": {
+            "type": "sermon",
+            "id": "m3"
+          }
+        },
+        {
+          "time": "21:30 – 22:00",
+          "event": "小组分享",
+          "it": "Condivisione di gruppo",
+          "ref": {
+            "type": "group-guide",
+            "id": "sg2"
+          }
+        },
+        {
+          "time": "22:00",
+          "event": "晚安",
+          "it": "Buona Notte"
+        }
+      ],
+      "labelIt": "04/01"
     },
     {
       "id": "d2",
       "label": "1月5号",
       "sub": "BO · FE · RN",
       "items": [
-        { "time": "07:30 – 08:30", "event": "早餐", "it": "Colazione" },
-        { "time": "08:30 – 09:30", "event": "小组灵修", "it": "Meditazione di gruppo", "ref": { "type": "group-guide", "id": "sg3" } },
-        { "time": "09:30 – 09:40", "event": "休息", "it": "Pausa" },
-        { "time": "09:40 – 10:10", "event": "敬拜4 BO", "it": "Adorazione (4)", "kind": "other-worship", "badge": "BO", "ref": { "type": "worship", "id": "w4" } },
-        { "time": "10:10 – 10:55", "event": "第四堂信息 · 柔和谦卑的人", "it": "Messaggio (4)", "kind": "sermon", "badge": "太11章", "ref": { "type": "sermon", "id": "m4" } },
-        { "time": "10:55 – 11:05", "event": "回应祷告", "it": "Preghiera di Risposta" },
-        { "time": "11:05 – 11:35", "event": "敬拜5 BO", "it": "Adorazione (5)", "kind": "other-worship", "badge": "BO", "ref": { "type": "worship", "id": "w5" } },
-        { "time": "11:35 – 12:20", "event": "第五堂信息 · 让在后的可以在前", "it": "Messaggio (5)", "kind": "sermon", "badge": "太19:16-20:16", "ref": { "type": "sermon", "id": "m5" } },
-        { "time": "12:20 – 12:30", "event": "回应祷告", "it": "Preghiera di Risposta" },
-        { "time": "12:30 – 14:00", "event": "午餐", "it": "Pranzo" },
-        { "time": "14:00 – 14:30", "event": "敬拜6 FE", "it": "Adorazione (6)", "kind": "other-worship", "badge": "FE" },
-        { "time": "14:30 – 15:15", "event": "第六堂信息 · 神的物当归给神", "it": "Messaggio (6)", "kind": "sermon", "badge": "太22:15-22", "ref": { "type": "sermon", "id": "m6" } },
-        { "time": "15:15 – 15:25", "event": "回应祷告", "it": "Preghiera di Risposta" },
-        { "time": "15:25 – 15:55", "event": "敬拜7 FE", "it": "Adorazione (7)", "kind": "other-worship", "badge": "FE" },
-        { "time": "15:55 – 16:40", "event": "第七堂信息 · 主要向那右边的说", "it": "Messaggio (7)", "kind": "sermon", "badge": "太25:31-46", "ref": { "type": "sermon", "id": "m7" } },
-        { "time": "16:40 – 16:50", "event": "回应祷告", "it": "Preghiera di Risposta" },
-        { "time": "16:50 – 19:00", "event": "小组分享 + 休息", "it": "Condivisione di gruppo + Pausa", "ref": { "type": "group-guide", "id": "sg4" } },
-        { "time": "19:00 – 20:00", "event": "晚餐", "it": "Cena" },
-        { "time": "20:00 – 20:30", "event": "敬拜8 RN", "it": "Adorazione (8)", "kind": "other-worship", "badge": "RN", "ref": { "type": "worship", "id": "w8" } },
-        { "time": "20:30 – 21:30", "event": "第八堂信息 · 彼此相爱的真意", "it": "Messaggio (8)", "kind": "sermon", "badge": "约13", "ref": { "type": "sermon", "id": "m8" } },
-        { "time": "21:30 – 22:00", "event": "小组分享", "it": "Condivisione di gruppo", "ref": { "type": "group-guide", "id": "sg5" } },
-        { "time": "22:00", "event": "晚安", "it": "Buona Notte" }
-      ]
+        {
+          "time": "07:30 – 08:30",
+          "event": "早餐",
+          "it": "Colazione"
+        },
+        {
+          "time": "08:30 – 09:30",
+          "event": "小组灵修",
+          "it": "Meditazione di gruppo",
+          "ref": {
+            "type": "group-guide",
+            "id": "sg3"
+          }
+        },
+        {
+          "time": "09:30 – 09:40",
+          "event": "休息",
+          "it": "Pausa"
+        },
+        {
+          "time": "09:40 – 10:10",
+          "event": "敬拜4 BO",
+          "it": "Adorazione (4)",
+          "kind": "other-worship",
+          "badge": "BO",
+          "ref": {
+            "type": "worship",
+            "id": "w4"
+          }
+        },
+        {
+          "time": "10:10 – 10:55",
+          "event": "第四堂信息 · 柔和谦卑的人",
+          "it": "Messaggio (4) · Mite e umile di cuore",
+          "kind": "sermon",
+          "badge": "太11章",
+          "ref": {
+            "type": "sermon",
+            "id": "m4"
+          }
+        },
+        {
+          "time": "10:55 – 11:05",
+          "event": "回应祷告",
+          "it": "Preghiera di Risposta"
+        },
+        {
+          "time": "11:05 – 11:35",
+          "event": "敬拜5 BO",
+          "it": "Adorazione (5)",
+          "kind": "other-worship",
+          "badge": "BO",
+          "ref": {
+            "type": "worship",
+            "id": "w5"
+          }
+        },
+        {
+          "time": "11:35 – 12:20",
+          "event": "第五堂信息 · 让在后的可以在前",
+          "it": "Messaggio (5) · Gli ultimi saranno i primi",
+          "kind": "sermon",
+          "badge": "太19:16-20:16",
+          "ref": {
+            "type": "sermon",
+            "id": "m5"
+          }
+        },
+        {
+          "time": "12:20 – 12:30",
+          "event": "回应祷告",
+          "it": "Preghiera di Risposta"
+        },
+        {
+          "time": "12:30 – 14:00",
+          "event": "午餐",
+          "it": "Pranzo"
+        },
+        {
+          "time": "14:00 – 14:30",
+          "event": "敬拜6 FE",
+          "it": "Adorazione (6)",
+          "kind": "other-worship",
+          "badge": "FE"
+        },
+        {
+          "time": "14:30 – 15:15",
+          "event": "第六堂信息 · 神的物当归给神",
+          "it": "Messaggio (6) · Rendete a Dio quel che è di Dio",
+          "kind": "sermon",
+          "badge": "太22:15-22",
+          "ref": {
+            "type": "sermon",
+            "id": "m6"
+          }
+        },
+        {
+          "time": "15:15 – 15:25",
+          "event": "回应祷告",
+          "it": "Preghiera di Risposta"
+        },
+        {
+          "time": "15:25 – 15:55",
+          "event": "敬拜7 FE",
+          "it": "Adorazione (7)",
+          "kind": "other-worship",
+          "badge": "FE"
+        },
+        {
+          "time": "15:55 – 16:40",
+          "event": "第七堂信息 · 主要向那右边的说",
+          "it": "Messaggio (7) · Il Re dirà a quelli alla sua destra",
+          "kind": "sermon",
+          "badge": "太25:31-46",
+          "ref": {
+            "type": "sermon",
+            "id": "m7"
+          }
+        },
+        {
+          "time": "16:40 – 16:50",
+          "event": "回应祷告",
+          "it": "Preghiera di Risposta"
+        },
+        {
+          "time": "16:50 – 19:00",
+          "event": "小组分享 + 休息",
+          "it": "Condivisione di gruppo + Pausa",
+          "ref": {
+            "type": "group-guide",
+            "id": "sg4"
+          }
+        },
+        {
+          "time": "19:00 – 20:00",
+          "event": "晚餐",
+          "it": "Cena"
+        },
+        {
+          "time": "20:00 – 20:30",
+          "event": "敬拜8 RN",
+          "it": "Adorazione (8)",
+          "kind": "other-worship",
+          "badge": "RN",
+          "ref": {
+            "type": "worship",
+            "id": "w8"
+          }
+        },
+        {
+          "time": "20:30 – 21:30",
+          "event": "第八堂信息 · 彼此相爱的真意",
+          "it": "Messaggio (8) · Il vero senso dell'amarci gli uni gli altri",
+          "kind": "sermon",
+          "badge": "约13",
+          "ref": {
+            "type": "sermon",
+            "id": "m8"
+          }
+        },
+        {
+          "time": "21:30 – 22:00",
+          "event": "小组分享",
+          "it": "Condivisione di gruppo",
+          "ref": {
+            "type": "group-guide",
+            "id": "sg5"
+          }
+        },
+        {
+          "time": "22:00",
+          "event": "晚安",
+          "it": "Buona Notte"
+        }
+      ],
+      "labelIt": "05/01"
     },
     {
       "id": "d3",
       "label": "1月6号",
       "sub": "MI",
       "items": [
-        { "time": "07:30 – 08:30", "event": "早餐", "it": "Colazione" },
-        { "time": "08:30 – 09:30", "event": "小组灵修", "it": "Meditazione di gruppo", "ref": { "type": "group-guide", "id": "sg6" } },
-        { "time": "09:30 – 09:40", "event": "休息", "it": "Pausa" },
-        { "time": "09:40 – 10:10", "event": "敬拜9 MI", "it": "Adorazione (9)", "kind": "other-worship", "badge": "MI", "ref": { "type": "worship", "id": "w9" } },
-        { "time": "10:10 – 10:55", "event": "第九堂信息 · 大卫的勇士", "it": "Messaggio (9)", "kind": "sermon", "badge": "代上11:10-47", "ref": { "type": "sermon", "id": "m9" } },
-        { "time": "10:55 – 11:05", "event": "休息", "it": "Pausa" },
-        { "time": "11:05 – 11:50", "event": "第十堂信息 · 苦难中的荣耀", "it": "Messaggio (10)", "kind": "sermon", "badge": "约1", "ref": { "type": "sermon", "id": "m10" } },
-        { "time": "11:50 – 12:30", "event": "小组分享", "it": "Condivisione di gruppo", "ref": { "type": "group-guide", "id": "sg7" } },
-        { "time": "12:30 – 14:00", "event": "午餐", "it": "Pranzo" },
-        { "time": "14:00 – 14:30", "event": "敬拜10 MI", "it": "Adorazione (10)", "kind": "other-worship", "badge": "MI", "ref": { "type": "worship", "id": "w10" } },
-        { "time": "14:30 – 15:15", "event": "见证会", "it": "Testimonianze", "highlight": true },
-        { "time": "15:15", "event": "祝福散会 / 回程", "it": "Benedizione / Ritorno a Casa", "highlight": true }
-      ]
+        {
+          "time": "07:30 – 08:30",
+          "event": "早餐",
+          "it": "Colazione"
+        },
+        {
+          "time": "08:30 – 09:30",
+          "event": "小组灵修",
+          "it": "Meditazione di gruppo",
+          "ref": {
+            "type": "group-guide",
+            "id": "sg6"
+          }
+        },
+        {
+          "time": "09:30 – 09:40",
+          "event": "休息",
+          "it": "Pausa"
+        },
+        {
+          "time": "09:40 – 10:10",
+          "event": "敬拜9 MI",
+          "it": "Adorazione (9)",
+          "kind": "other-worship",
+          "badge": "MI",
+          "ref": {
+            "type": "worship",
+            "id": "w9"
+          }
+        },
+        {
+          "time": "10:10 – 10:55",
+          "event": "第九堂信息 · 大卫的勇士",
+          "it": "Messaggio (9) · I prodi di Davide",
+          "kind": "sermon",
+          "badge": "代上11:10-47",
+          "ref": {
+            "type": "sermon",
+            "id": "m9"
+          }
+        },
+        {
+          "time": "10:55 – 11:05",
+          "event": "休息",
+          "it": "Pausa"
+        },
+        {
+          "time": "11:05 – 11:50",
+          "event": "第十堂信息 · 苦难中的荣耀",
+          "it": "Messaggio (10) · La gloria nella sofferenza",
+          "kind": "sermon",
+          "badge": "约1",
+          "ref": {
+            "type": "sermon",
+            "id": "m10"
+          }
+        },
+        {
+          "time": "11:50 – 12:30",
+          "event": "小组分享",
+          "it": "Condivisione di gruppo",
+          "ref": {
+            "type": "group-guide",
+            "id": "sg7"
+          }
+        },
+        {
+          "time": "12:30 – 14:00",
+          "event": "午餐",
+          "it": "Pranzo"
+        },
+        {
+          "time": "14:00 – 14:30",
+          "event": "敬拜10 MI",
+          "it": "Adorazione (10)",
+          "kind": "other-worship",
+          "badge": "MI",
+          "ref": {
+            "type": "worship",
+            "id": "w10"
+          }
+        },
+        {
+          "time": "14:30 – 15:15",
+          "event": "见证会",
+          "it": "Testimonianze",
+          "highlight": true
+        },
+        {
+          "time": "15:15",
+          "event": "祝福散会 / 回程",
+          "it": "Benedizione / Ritorno a Casa",
+          "highlight": true
+        }
+      ],
+      "labelIt": "06/01"
     }
   ],
-  "sermonsTitle": "信息证道与大纲",
+  "sermonsTitle": "信息证道与经文",
+  "sermonsTitleIt": "Messaggi & Bibbia",
   "sermons": [
-    { "id": "m1", "day": "1月4号", "time": "14:30 – 15:15", "title": "第一堂信息 · 我知我所信", "scripture": "太1-4章", "speaker": "", "summary": "", "outline": [], "questions": [], "audioUrl": "", "slidesUrl": "", "links": [] },
-    { "id": "m2", "day": "1月4号", "time": "15:55 – 16:40", "title": "第二堂信息 · 王的宴席", "scripture": "太14:1-33", "speaker": "", "summary": "", "outline": [], "questions": [], "audioUrl": "", "slidesUrl": "", "links": [] },
-    { "id": "m3", "day": "1月4号", "time": "20:30 – 21:30", "title": "第三堂信息 · 讨价还价的秘密", "scripture": "出8-10章", "speaker": "", "summary": "", "outline": [], "questions": [], "audioUrl": "", "slidesUrl": "", "links": [] },
-    { "id": "m4", "day": "1月5号", "time": "10:10 – 10:55", "title": "第四堂信息 · 柔和谦卑的人", "scripture": "太11章", "speaker": "", "summary": "", "outline": [], "questions": [], "audioUrl": "", "slidesUrl": "", "links": [] },
-    { "id": "m5", "day": "1月5号", "time": "11:35 – 12:20", "title": "第五堂信息 · 让在后的可以在前", "scripture": "太19:16-20:16", "speaker": "", "summary": "", "outline": [], "questions": [], "audioUrl": "", "slidesUrl": "", "links": [] },
-    { "id": "m6", "day": "1月5号", "time": "14:30 – 15:15", "title": "第六堂信息 · 神的物当归给神", "scripture": "太22:15-22", "speaker": "", "summary": "", "outline": [], "questions": [], "audioUrl": "", "slidesUrl": "", "links": [] },
-    { "id": "m7", "day": "1月5号", "time": "15:55 – 16:40", "title": "第七堂信息 · 主要向那右边的说", "scripture": "太25:31-46", "speaker": "", "summary": "", "outline": [], "questions": [], "audioUrl": "", "slidesUrl": "", "links": [] },
-    { "id": "m8", "day": "1月5号", "time": "20:30 – 21:30", "title": "第八堂信息 · 彼此相爱的真意", "scripture": "约13", "speaker": "", "summary": "", "outline": [], "questions": [], "audioUrl": "", "slidesUrl": "", "links": [] },
-    { "id": "m9", "day": "1月6号", "time": "10:10 – 10:55", "title": "第九堂信息 · 大卫的勇士", "scripture": "代上11:10-47", "speaker": "", "summary": "", "outline": [], "questions": [], "audioUrl": "", "slidesUrl": "", "links": [] },
-    { "id": "m10", "day": "1月6号", "time": "11:05 – 11:50", "title": "第十堂信息 · 苦难中的荣耀", "scripture": "约1", "speaker": "", "summary": "", "outline": [], "questions": [], "audioUrl": "", "slidesUrl": "", "links": [] }
+    {
+      "id": "m1",
+      "day": "1月4号",
+      "time": "14:30 – 15:15",
+      "title": "第一堂信息 · 我知我所信",
+      "scripture": "太1-4章",
+      "speaker": "",
+      "summary": "",
+      "outline": [],
+      "questions": [],
+      "audioUrl": "",
+      "slidesUrl": "",
+      "links": [],
+      "passages": [
+        {
+          "ref": "马太福音 第 1 章",
+          "short": "第1章",
+          "refIt": "Matteo 1",
+          "shortIt": "Cap. 1",
+          "verses": [
+            {
+              "v": 1,
+              "t": "亚伯拉罕的后裔，大卫的子孙，耶稣基督的家谱（“后裔”、“子孙”原文都作“儿子”。下同）：",
+              "it": "Genealogia di Gesù Cristo, figlio di Davide, figlio di Abraamo."
+            },
+            {
+              "v": 2,
+              "t": "亚伯拉罕生以撒，以撒生雅各，雅各生犹大和他的弟兄，",
+              "it": "Abraamo generò Isacco; Isacco generò Giacobbe; Giacobbe generò Giuda e i suoi fratelli;"
+            },
+            {
+              "v": 3,
+              "t": "犹大从她玛氏生法勒斯和谢拉，法勒斯生希斯仑，希斯仑生亚兰，",
+              "it": "Giuda generò Perez e Zerac da Tamar; Perez generò Chesron; Chesron generò Ram;"
+            },
+            {
+              "v": 4,
+              "t": "亚兰生亚米拿达，亚米拿达生拿顺，拿顺生撒门，",
+              "it": "Ram generò Amminadab; Amminadab generò Nason; Nason generò Salmon;"
+            },
+            {
+              "v": 5,
+              "t": "撒门从喇合氏生波阿斯，波阿斯从路得氏生俄备得，俄备得生耶西，",
+              "it": "Salmon generò Boaz da Raab; Boaz generò Obed da Rut; Obed generò Isai,"
+            },
+            {
+              "v": 6,
+              "t": "耶西生大卫王。大卫从乌利亚的妻子生所罗门，",
+              "it": "e Isai generò Davide, il re. Davide generò Salomone da quella che era stata moglie di Uria;"
+            },
+            {
+              "v": 7,
+              "t": "所罗门生罗波安，罗波安生亚比雅，亚比雅生亚撒，",
+              "it": "Salomone generò Roboamo; Roboamo generò Abiia; Abiia generò Asa;"
+            },
+            {
+              "v": 8,
+              "t": "亚撒生约沙法，约沙法生约兰，约兰生乌西亚，",
+              "it": "Asa generò Giosafat; Giosafat generò Ieoram; Ieoram generò Uzzia;"
+            },
+            {
+              "v": 9,
+              "t": "乌西亚生约坦，约坦生亚哈斯，亚哈斯生希西家，",
+              "it": "Uzzia generò Iotam; Iotam generò Acaz; Acaz generò Ezechia;"
+            },
+            {
+              "v": 10,
+              "t": "希西家生玛拿西，玛拿西生亚们，亚们生约西亚。",
+              "it": "Ezechia generò Manasse; Manasse generò Amon; Amon generò Giosia;"
+            },
+            {
+              "v": 11,
+              "t": "百姓被迁到巴比伦的时候，约西亚生耶哥尼雅和他的弟兄。",
+              "it": "Giosia generò Ieconia e i suoi fratelli al tempo della deportazione in Babilonia."
+            },
+            {
+              "v": 12,
+              "t": "迁到巴比伦之后，耶哥尼雅生撒拉铁，撒拉铁生所罗巴伯，",
+              "it": "Dopo la deportazione in Babilonia, Ieconia generò Sealtiel; Sealtiel generò Zorobabele;"
+            },
+            {
+              "v": 13,
+              "t": "所罗巴伯生亚比玉，亚比玉生以利亚敬，以利亚敬生亚所，",
+              "it": "Zorobabele generò Abiud; Abiud generò Eliachim; Eliachim generò Azor;"
+            },
+            {
+              "v": 14,
+              "t": "亚所生撒督，撒督生亚金，亚金生以律，",
+              "it": "Azor generò Sadoc; Sadoc generò Achim; Achim generò Eliud;"
+            },
+            {
+              "v": 15,
+              "t": "以律生以利亚撒，以利亚撒生马但，马但生雅各，",
+              "it": "Eliud generò Eleazar; Eleazar generò Mattan; Mattan generò Giacobbe;"
+            },
+            {
+              "v": 16,
+              "t": "雅各生约瑟，就是马利亚的丈夫。那称为基督的耶稣，是从马利亚生的。",
+              "it": "Giacobbe generò Giuseppe, il marito di Maria, dalla quale nacque Gesù, che è chiamato Cristo."
+            },
+            {
+              "v": 17,
+              "t": "这样，从亚伯拉罕到大卫，共有十四代；从大卫到迁至巴比伦的时候，也有十四代；从迁至巴比伦的时候到基督，又有十四代。",
+              "it": "Così, da Abraamo fino a Davide sono in tutto quattordici generazioni; da Davide fino alla deportazione in Babilonia, quattordici generazioni; e dalla deportazione in Babilonia fino a Cristo, quattordici generazioni."
+            },
+            {
+              "v": 18,
+              "t": "耶稣基督降生的事记在下面：他母亲马利亚已经许配了约瑟，还没有迎娶，马利亚就从圣灵怀了孕。",
+              "it": "La nascita di Gesù Cristo avvenne in questo modo. Maria, sua madre, era stata promessa sposa a Giuseppe e, prima che fossero venuti a stare insieme, si trovò incinta per opera dello Spirito Santo."
+            },
+            {
+              "v": 19,
+              "t": "她丈夫约瑟是个义人，不愿意明明地羞辱她，想要暗暗地把她休了。",
+              "it": "Giuseppe, suo marito, che era uomo giusto e non voleva esporla a infamia, si propose di lasciarla segretamente."
+            },
+            {
+              "v": 20,
+              "t": "正思念这事的时候，有主的使者向他梦中显现，说：“大卫的子孙约瑟，不要怕，只管娶过你的妻子马利亚来，因她所怀的孕是从圣灵来的。",
+              "it": "Ma mentre aveva queste cose nell'animo, un angelo del Signore gli apparve in sogno, dicendo: «Giuseppe, figlio di Davide, non temere di prendere con te Maria, tua moglie; perché ciò che in lei è generato, viene dallo Spirito Santo."
+            },
+            {
+              "v": 21,
+              "t": "她将要生一个儿子，你要给他起名叫耶稣，因他要将自己的百姓从罪恶里救出来。”",
+              "it": "Ella partorirà un figlio, e tu gli porrai nome Gesù, perché è lui che salverà il suo popolo dai loro peccati»."
+            },
+            {
+              "v": 22,
+              "t": "这一切的事成就，是要应验主借先知所说的话，",
+              "it": "Tutto ciò avvenne, affinché si adempisse quello che era stato detto dal Signore per mezzo del profeta:"
+            },
+            {
+              "v": 23,
+              "t": "说：“必有童女怀孕生子，人要称他的名为以马内利。”（以马内利翻出来就是“神与我们同在”。）",
+              "it": "«La vergine sarà incinta e partorirà un figlio, al quale sarà posto nome Emmanuele», che tradotto vuol dire: «Dio con noi»."
+            },
+            {
+              "v": 24,
+              "t": "约瑟醒了，起来，就遵着主使者的吩咐，把妻子娶过来，",
+              "it": "Giuseppe, destatosi dal sonno, fece come l'angelo del Signore gli aveva comandato e prese con sé sua moglie;"
+            },
+            {
+              "v": 25,
+              "t": "只是没有和她同房，等她生了儿子（有古卷作“等她生了头胎的儿子”），就给他起名叫耶稣。",
+              "it": "e non ebbe con lei rapporti coniugali finché ella non ebbe partorito un figlio; e gli pose nome Gesù."
+            }
+          ]
+        },
+        {
+          "ref": "马太福音 第 2 章",
+          "short": "第2章",
+          "refIt": "Matteo 2",
+          "shortIt": "Cap. 2",
+          "verses": [
+            {
+              "v": 1,
+              "t": "当希律王的时候，耶稣生在犹太的伯利恒。有几个博士从东方来到耶路撒冷，说：",
+              "it": "Gesù era nato in Betlemme di Giudea, all'epoca del re Erode. Dei magi d'Oriente arrivarono a Gerusalemme, dicendo:"
+            },
+            {
+              "v": 2,
+              "t": "“那生下来作犹太人之王的在哪里？我们在东方看见他的星，特来拜他。”",
+              "it": "«Dov'è il re dei Giudei che è nato? Poiché noi abbiamo visto la sua stella in Oriente e siamo venuti per adorarlo»."
+            },
+            {
+              "v": 3,
+              "t": "希律王听见了，就心里不安；耶路撒冷合城的人也都不安。",
+              "it": "Udito questo, il re Erode fu turbato, e tutta Gerusalemme con lui."
+            },
+            {
+              "v": 4,
+              "t": "他就召齐了祭司长和民间的文士，问他们说：“基督当生在何处？”",
+              "it": "Riuniti tutti i capi dei sacerdoti e gli scribi del popolo, s'informò da loro dove il Cristo doveva nascere."
+            },
+            {
+              "v": 5,
+              "t": "他们回答说：“在犹太的伯利恒。因为有先知记着说：",
+              "it": "Essi gli dissero: «In Betlemme di Giudea; poiché così è stato scritto per mezzo del profeta:"
+            },
+            {
+              "v": 6,
+              "t": "‘犹大地的伯利恒啊，你在犹大诸城中并不是最小的，因为将来有一位君王要从你那里出来，牧养我以色列民。’”",
+              "it": "\"E tu, Betlemme, terra di Giuda, non sei affatto la minima fra le città principali di Giuda; perché da te uscirà un principe, che pascerà il mio popolo Israele\"»."
+            },
+            {
+              "v": 7,
+              "t": "当下希律暗暗地召了博士来，细问那星是什么时候出现的，",
+              "it": "Allora Erode, chiamati di nascosto i magi, s'informò esattamente da loro del tempo in cui la stella era apparsa;"
+            },
+            {
+              "v": 8,
+              "t": "就差他们往伯利恒去，说：“你们去仔细寻访那小孩子，寻到了，就来报信，我也好去拜他。”",
+              "it": "e, mandandoli a Betlemme, disse loro: «Andate e chiedete informazioni precise sul bambino e, quando lo avrete trovato, fatemelo sapere, affinché anch'io vada ad adorarlo»."
+            },
+            {
+              "v": 9,
+              "t": "他们听见王的话就去了。在东方所看见的那星，忽然在他们前头行，直行到小孩子的地方，就在上头停住了。",
+              "it": "Essi dunque, udito il re, partirono; e la stella, che avevano vista in Oriente, andava davanti a loro finché, giunta al luogo dov'era il bambino, vi si fermò sopra."
+            },
+            {
+              "v": 10,
+              "t": "他们看见那星，就大大地欢喜。",
+              "it": "Quando videro la stella, si rallegrarono di grandissima gioia."
+            },
+            {
+              "v": 11,
+              "t": "进了房子，看见小孩子和他母亲马利亚，就俯伏拜那小孩子，揭开宝盒，拿黄金、乳香、没药为礼物献给他。",
+              "it": "Entrati nella casa, videro il bambino con Maria, sua madre; prostratisi, lo adorarono e, aperti i loro tesori, gli offrirono dei doni: oro, incenso e mirra."
+            },
+            {
+              "v": 12,
+              "t": "博士因为在梦中被主指示，不要回去见希律，就从别的路回本地去了。",
+              "it": "Poi, avvertiti in sogno di non ripassare da Erode, tornarono al loro paese per un'altra via."
+            },
+            {
+              "v": 13,
+              "t": "他们去后，有主的使者向约瑟梦中显现，说：“起来！带着小孩子同他母亲逃往埃及，住在那里，等我吩咐你，因为希律必寻找小孩子，要除灭他。”",
+              "it": "Dopo che furono partiti, un angelo del Signore apparve in sogno a Giuseppe e gli disse: «Àlzati, prendi il bambino e sua madre, fuggi in Egitto e restaci finché io non te lo dico; perché Erode sta per cercare il bambino per farlo morire»."
+            },
+            {
+              "v": 14,
+              "t": "约瑟就起来，夜间带着小孩子和他母亲往埃及去，",
+              "it": "Egli dunque si alzò, prese di notte il bambino e sua madre, e si ritirò in Egitto."
+            },
+            {
+              "v": 15,
+              "t": "住在那里，直到希律死了。这是要应验主借先知所说的话，说：“我从埃及召出我的儿子来。”",
+              "it": "Là rimase fino alla morte di Erode, affinché si adempisse quello che fu detto dal Signore per mezzo del profeta: «Fuori d'Egitto chiamai mio figlio»."
+            },
+            {
+              "v": 16,
+              "t": "希律见自己被博士愚弄，就大大发怒，差人将伯利恒城里并四境所有的男孩，照着他向博士仔细查问的时候，凡两岁以里的，都杀尽了。",
+              "it": "Allora Erode, vedendosi beffato dai magi, si adirò moltissimo, e mandò a uccidere tutti i maschi che erano in Betlemme e in tutto il suo territorio dall'età di due anni in giù, secondo il tempo del quale si era esattamente informato dai magi."
+            },
+            {
+              "v": 17,
+              "t": "这就应了先知耶利米的话，说：",
+              "it": "Allora si adempì quello che era stato detto per bocca del profeta Geremia:"
+            },
+            {
+              "v": 18,
+              "t": "“在拉玛听见号啕大哭的声音，是拉结哭她儿女，不肯受安慰，因为他们都不在了。”",
+              "it": "«Un grido si è udito in Rama, un pianto e un lamento grande: Rachele piange i suoi figli e rifiuta di essere consolata, perché non sono più»."
+            },
+            {
+              "v": 19,
+              "t": "希律死了以后，有主的使者在埃及向约瑟梦中显现，说：",
+              "it": "Dopo la morte di Erode, un angelo del Signore apparve in sogno a Giuseppe, in Egitto, e gli disse:"
+            },
+            {
+              "v": 20,
+              "t": "“起来！带着小孩子和他母亲往以色列地去，因为要害小孩子性命的人已经死了。”",
+              "it": "«Àlzati, prendi il bambino e sua madre, e va' nel paese d'Israele; perché sono morti coloro che cercavano di uccidere il bambino»."
+            },
+            {
+              "v": 21,
+              "t": "约瑟就起来，把小孩子和他母亲带到以色列地去，",
+              "it": "Egli, alzatosi, prese il bambino e sua madre, e rientrò nel paese d'Israele."
+            },
+            {
+              "v": 22,
+              "t": "只因听见亚基老接着他父亲希律作了犹太王，就怕往那里去，又在梦中被主指示，便往加利利境内去了。",
+              "it": "Ma, udito che in Giudea regnava Archelao al posto di Erode, suo padre, ebbe paura di andare là; e, avvertito in sogno, si ritirò nella regione della Galilea"
+            },
+            {
+              "v": 23,
+              "t": "到了一座城，名叫拿撒勒，就住在那里。这是要应验先知所说，他将称为拿撒勒人的话了。",
+              "it": "e venne ad abitare in una città detta Nazaret, affinché si adempisse quello che era stato detto dai profeti, che egli sarebbe stato chiamato Nazareno."
+            }
+          ]
+        },
+        {
+          "ref": "马太福音 第 3 章",
+          "short": "第3章",
+          "refIt": "Matteo 3",
+          "shortIt": "Cap. 3",
+          "verses": [
+            {
+              "v": 1,
+              "t": "那时，有施洗的约翰出来，在犹太的旷野传道，说：",
+              "it": "In quei giorni venne Giovanni il battista, che predicava nel deserto della Giudea, e diceva:"
+            },
+            {
+              "v": 2,
+              "t": "“天国近了，你们应当悔改！”",
+              "it": "«Ravvedetevi, perché il regno dei cieli è vicino»."
+            },
+            {
+              "v": 3,
+              "t": "这人就是先知以赛亚所说的，他说：“在旷野有人声喊着说：‘预备主的道，修直他的路！’”",
+              "it": "Di lui parlò infatti il profeta Isaia quando disse: «Voce di uno che grida nel deserto: \"Preparate la via del Signore, raddrizzate i suoi sentieri\"»."
+            },
+            {
+              "v": 4,
+              "t": "这约翰身穿骆驼毛的衣服，腰束皮带，吃的是蝗虫、野蜜。",
+              "it": "Giovanni aveva un vestito di pelo di cammello e una cintura di cuoio intorno ai fianchi; e si cibava di cavallette e di miele selvatico."
+            },
+            {
+              "v": 5,
+              "t": "那时，耶路撒冷和犹太全地，并约旦河一带地方的人，都出去到约翰那里，",
+              "it": "Allora Gerusalemme, tutta la Giudea e tutta la regione intorno al Giordano accorrevano a lui;"
+            },
+            {
+              "v": 6,
+              "t": "承认他们的罪，在约旦河里受他的洗。",
+              "it": "ed erano battezzati da lui nel fiume Giordano, confessando i loro peccati."
+            },
+            {
+              "v": 7,
+              "t": "约翰看见许多法利赛人和撒都该人也来受洗，就对他们说：“毒蛇的种类！谁指示你们逃避将来的忿怒呢？",
+              "it": "Ma vedendo molti farisei e sadducei venire al suo battesimo, disse loro: «Razza di vipere, chi vi ha insegnato a sfuggire l'ira futura?"
+            },
+            {
+              "v": 8,
+              "t": "你们要结出果子来，与悔改的心相称。",
+              "it": "Fate dunque dei frutti degni del ravvedimento."
+            },
+            {
+              "v": 9,
+              "t": "不要自己心里说：‘有亚伯拉罕为我们的祖宗。’我告诉你们：神能从这些石头中给亚伯拉罕兴起子孙来。",
+              "it": "Non pensate di dire dentro di voi: \"Abbiamo per padre Abraamo\"; perché io vi dico che da queste pietre Dio può far sorgere dei figli ad Abraamo."
+            },
+            {
+              "v": 10,
+              "t": "现在斧子已经放在树根上，凡不结好果子的树，就砍下来，丢在火里。",
+              "it": "Ormai la scure è posta alla radice degli alberi; ogni albero dunque che non fa buon frutto, viene tagliato e gettato nel fuoco."
+            },
+            {
+              "v": 11,
+              "t": "我是用水给你们施洗，叫你们悔改；但那在我以后来的，能力比我更大，我就是给他提鞋也不配。他要用圣灵与火给你们施洗。",
+              "it": "Io vi battezzo con acqua, in vista del ravvedimento; ma colui che viene dopo di me è più forte di me e io non sono degno di portargli i calzari; egli vi battezzerà con lo Spirito Santo e con il fuoco."
+            },
+            {
+              "v": 12,
+              "t": "他手里拿着簸箕，要扬净他的场，把麦子收在仓里，把糠用不灭的火烧尽了。”",
+              "it": "Egli ha il suo ventilabro in mano, ripulirà interamente la sua aia e raccoglierà il suo grano nel granaio, ma brucerà la pula con fuoco inestinguibile»."
+            },
+            {
+              "v": 13,
+              "t": "当下，耶稣从加利利来到约旦河，见了约翰，要受他的洗。",
+              "it": "Allora Gesù dalla Galilea si recò al Giordano da Giovanni per essere da lui battezzato."
+            },
+            {
+              "v": 14,
+              "t": "约翰想要拦住他，说：“我当受你的洗，你反倒上我这里来吗？”",
+              "it": "Ma questi vi si opponeva dicendo: «Sono io che ho bisogno di essere battezzato da te, e tu vieni da me?»"
+            },
+            {
+              "v": 15,
+              "t": "耶稣回答说：“你暂且许我，因为我们理当这样尽诸般的义（或作“礼”）。”于是约翰许了他。",
+              "it": "Ma Gesù gli rispose: «Lascia fare per ora, poiché conviene che noi adempiamo in questo modo ogni giustizia». Allora Giovanni lo lasciò fare."
+            },
+            {
+              "v": 16,
+              "t": "耶稣受了洗，随即从水里上来。天忽然为他开了，他就看见神的灵仿佛鸽子降下，落在他身上。",
+              "it": "Gesù, appena fu battezzato, salì fuori dall'acqua; ed ecco, i cieli gli si aprirono ed egli vide lo Spirito di Dio scendere come una colomba e venire su di lui."
+            },
+            {
+              "v": 17,
+              "t": "从天上有声音说：“这是我的爱子，我所喜悦的。”",
+              "it": "Ed ecco una voce dai cieli che disse: «Questo è il mio diletto Figlio, nel quale mi sono compiaciuto»."
+            }
+          ]
+        },
+        {
+          "ref": "马太福音 第 4 章",
+          "short": "第4章",
+          "refIt": "Matteo 4",
+          "shortIt": "Cap. 4",
+          "verses": [
+            {
+              "v": 1,
+              "t": "当时，耶稣被圣灵引到旷野，受魔鬼的试探。",
+              "it": "Allora Gesù fu condotto dallo Spirito nel deserto, per essere tentato dal diavolo."
+            },
+            {
+              "v": 2,
+              "t": "他禁食四十昼夜，后来就饿了。",
+              "it": "E, dopo aver digiunato quaranta giorni e quaranta notti, alla fine ebbe fame."
+            },
+            {
+              "v": 3,
+              "t": "那试探人的进前来，对他说：“你若是神的儿子，可以吩咐这些石头变成食物。”",
+              "it": "E il tentatore, avvicinatosi, gli disse: «Se tu sei Figlio di Dio, ordina che queste pietre diventino pani»."
+            },
+            {
+              "v": 4,
+              "t": "耶稣却回答说：“经上记着说：‘人活着，不是单靠食物，乃是靠神口里所出的一切话。’”",
+              "it": "Ma egli rispose: «Sta scritto: \"Non di pane soltanto vivrà l'uomo, ma di ogni parola che proviene dalla bocca di Dio\"»."
+            },
+            {
+              "v": 5,
+              "t": "魔鬼就带他进了圣城，叫他站在殿顶上（“顶”原文作“翅”），",
+              "it": "Allora il diavolo lo portò con sé nella città santa, lo pose sul pinnacolo del tempio,"
+            },
+            {
+              "v": 6,
+              "t": "对他说：“你若是神的儿子，可以跳下去，因为经上记着说：‘主要为你吩咐他的使者，用手托着你，免得你的脚碰在石头上。’”",
+              "it": "e gli disse: «Se tu sei Figlio di Dio, gettati giù; poiché sta scritto: \"Egli darà ordini ai suoi angeli a tuo riguardo\" e \"Essi ti porteranno sulle loro mani, perché tu non urti col piede contro una pietra\"»."
+            },
+            {
+              "v": 7,
+              "t": "耶稣对他说：“经上又记着说：‘不可试探主你的神。’”",
+              "it": "Gesù gli rispose: «È altresì scritto: \"Non tentare il Signore Dio tuo\"»."
+            },
+            {
+              "v": 8,
+              "t": "魔鬼又带他上了一座最高的山，将世上的万国与万国的荣华，都指给他看，",
+              "it": "Di nuovo il diavolo lo portò con sé sopra un monte altissimo, gli mostrò tutti i regni del mondo e la loro gloria e gli disse:"
+            },
+            {
+              "v": 9,
+              "t": "对他说：“你若俯伏拜我，我就把这一切都赐给你。”",
+              "it": "«Tutte queste cose ti darò, se tu ti prostri e mi adori»."
+            },
+            {
+              "v": 10,
+              "t": "耶稣说：“撒但（“撒但”就是“抵挡”的意思，乃魔鬼的别名）退去吧！因为经上记着说：‘当拜主你的神，单要事奉他。’”",
+              "it": "Allora Gesù gli disse: «Vattene, Satana, poiché sta scritto: \"Adora il Signore Dio tuo e a lui solo rendi il culto\"»."
+            },
+            {
+              "v": 11,
+              "t": "于是魔鬼离了耶稣，有天使来伺候他。",
+              "it": "Allora il diavolo lo lasciò, ed ecco degli angeli si avvicinarono a lui e lo servivano."
+            },
+            {
+              "v": 12,
+              "t": "耶稣听见约翰下了监，就退到加利利去；",
+              "it": "Gesù, udito che Giovanni era stato messo in prigione, si ritirò in Galilea."
+            },
+            {
+              "v": 13,
+              "t": "后又离开拿撒勒，往迦百农去，就住在那里。那地方靠海，在西布伦和拿弗他利的边界上。",
+              "it": "E, lasciata Nazaret, venne ad abitare in Capernaum, città sul mare, ai confini di Zabulon e di Neftali,"
+            },
+            {
+              "v": 14,
+              "t": "这是要应验先知以赛亚的话，",
+              "it": "affinché si adempisse quello che era stato detto dal profeta Isaia:"
+            },
+            {
+              "v": 15,
+              "t": "说：“西布伦地，拿弗他利地，就是沿海的路，约旦河外，外邦人的加利利地。",
+              "it": "«Il paese di Zabulon e il paese di Neftali, sulla via del mare, di là dal Giordano, la Galilea dei pagani,"
+            },
+            {
+              "v": 16,
+              "t": "那坐在黑暗里的百姓，看见了大光；坐在死荫之地的人，有光发现照着他们。”",
+              "it": "il popolo che stava nelle tenebre, ha visto una gran luce; su quelli che erano nella contrada e nell'ombra della morte una luce si è levata»."
+            },
+            {
+              "v": 17,
+              "t": "从那时候，耶稣就传起道来，说：“天国近了，你们应当悔改！”",
+              "it": "Da quel tempo Gesù cominciò a predicare e a dire: «Ravvedetevi, perché il regno dei cieli è vicino»."
+            },
+            {
+              "v": 18,
+              "t": "耶稣在加利利海边行走，看见弟兄二人，就是那称呼彼得的西门和他兄弟安得烈，在海里撒网；他们本是打鱼的。",
+              "it": "Mentre camminava lungo il mare della Galilea, Gesù vide due fratelli, Simone detto Pietro e Andrea, suo fratello, i quali gettavano la rete in mare, perché erano pescatori."
+            },
+            {
+              "v": 19,
+              "t": "耶稣对他们说：“来，跟从我！我要叫你们得人如得鱼一样。”",
+              "it": "E disse loro: «Venite dietro a me e vi farò pescatori di uomini»."
+            },
+            {
+              "v": 20,
+              "t": "他们就立刻舍了网，跟从了他。",
+              "it": "Ed essi, lasciate subito le reti, lo seguirono."
+            },
+            {
+              "v": 21,
+              "t": "从那里往前走，又看见弟兄二人，就是西庇太的儿子雅各和他兄弟约翰，同他们的父亲西庇太在船上补网，耶稣就招呼他们。",
+              "it": "Passato oltre, vide altri due fratelli, Giacomo di Zebedeo e Giovanni, suo fratello, i quali nella barca con Zebedeo, loro padre, rassettavano le loro reti; e li chiamò."
+            },
+            {
+              "v": 22,
+              "t": "他们立刻舍了船，别了父亲，跟从了耶稣。",
+              "it": "Essi, lasciando subito la barca e il padre loro, lo seguirono."
+            },
+            {
+              "v": 23,
+              "t": "耶稣走遍加利利，在各会堂里教训人，传天国的福音，医治百姓各样的病症。",
+              "it": "Gesù andava attorno per tutta la Galilea, insegnando nelle loro sinagoghe e predicando il vangelo del regno, guarendo ogni malattia e ogni infermità tra il popolo."
+            },
+            {
+              "v": 24,
+              "t": "他的名声就传遍了叙利亚。那里的人把一切害病的，就是害各样疾病、各样疼痛的和被鬼附的、癫痫的、瘫痪的，都带了来，耶稣就治好了他们。",
+              "it": "La sua fama si sparse per tutta la Siria; gli recarono tutti i malati colpiti da varie infermità e da vari dolori, indemoniati, epilettici, paralitici; ed egli li guarì."
+            },
+            {
+              "v": 25,
+              "t": "当下，有许多人从加利利、低加坡里、耶路撒冷、犹太、约旦河外来跟着他。",
+              "it": "Grandi folle lo seguirono dalla Galilea, dalla Decapoli, da Gerusalemme, dalla Giudea e da oltre il Giordano."
+            }
+          ]
+        }
+      ],
+      "titleIt": "Messaggio (1) · So in chi ho creduto",
+      "scriptureIt": "Mt 1–4"
+    },
+    {
+      "id": "m2",
+      "day": "1月4号",
+      "time": "15:55 – 16:40",
+      "title": "第二堂信息 · 王的宴席",
+      "scripture": "太14:1-33",
+      "speaker": "",
+      "summary": "",
+      "outline": [],
+      "questions": [],
+      "audioUrl": "",
+      "slidesUrl": "",
+      "links": [],
+      "passages": [
+        {
+          "ref": "马太福音 14:1–33",
+          "short": "14:1–33",
+          "refIt": "Matteo 14:1–33",
+          "shortIt": "14:1–33",
+          "verses": [
+            {
+              "v": 1,
+              "t": "那时，分封的王希律听见耶稣的名声，",
+              "it": "In quel tempo Erode il tetrarca udì la fama di Gesù"
+            },
+            {
+              "v": 2,
+              "t": "就对臣仆说：“这是施洗的约翰从死里复活，所以这些异能从他里面发出来。”",
+              "it": "e disse ai suoi servitori: «Costui è Giovanni il battista! Egli è risuscitato dai morti; perciò agiscono in lui le potenze miracolose»."
+            },
+            {
+              "v": 3,
+              "t": "起先希律为他兄弟腓力的妻子希罗底的缘故，把约翰拿住锁在监里。",
+              "it": "Poiché Erode aveva arrestato Giovanni, lo aveva incatenato e messo in prigione a motivo di Erodiade, moglie di Filippo suo fratello;"
+            },
+            {
+              "v": 4,
+              "t": "因为约翰曾对他说：“你娶这妇人是不合理的。”",
+              "it": "Giovanni infatti gli diceva: «Non ti è lecito averla»."
+            },
+            {
+              "v": 5,
+              "t": "希律就想要杀他，只是怕百姓，因为他们以约翰为先知。",
+              "it": "E benché desiderasse farlo morire, temeva la folla, perché lo considerava un profeta."
+            },
+            {
+              "v": 6,
+              "t": "到了希律的生日，希罗底的女儿在众人面前跳舞，使希律欢喜。",
+              "it": "Giunto il compleanno di Erode, la figlia di Erodiade ballò nel convito e piacque a Erode;"
+            },
+            {
+              "v": 7,
+              "t": "希律就起誓，应许随她所求的给她。",
+              "it": "ed egli promise con giuramento di darle tutto quello che avrebbe richiesto."
+            },
+            {
+              "v": 8,
+              "t": "女儿被母亲所使，就说：“请把施洗约翰的头放在盘子里，拿来给我。”",
+              "it": "Ella, spintavi da sua madre, disse: «Dammi qui, su un piatto, la testa di Giovanni il battista»."
+            },
+            {
+              "v": 9,
+              "t": "王便忧愁，但因他所起的誓，又因同席的人，就吩咐给她。",
+              "it": "Il re, sebbene rattristato, a motivo dei giuramenti e degli invitati comandò che le fosse data,"
+            },
+            {
+              "v": 10,
+              "t": "于是打发人去，在监里斩了约翰，",
+              "it": "e mandò a decapitare Giovanni in prigione."
+            },
+            {
+              "v": 11,
+              "t": "把头放在盘子里，拿来给了女子，女子拿去给她母亲。",
+              "it": "La sua testa fu portata su un piatto e data alla fanciulla, che la portò a sua madre."
+            },
+            {
+              "v": 12,
+              "t": "约翰的门徒来，把尸首领去埋葬了，就去告诉耶稣。",
+              "it": "E i suoi discepoli andarono a prenderne il corpo e lo seppellirono; poi vennero a informare Gesù."
+            },
+            {
+              "v": 13,
+              "t": "耶稣听见了，就上船从那里独自退到野地里去。众人听见，就从各城里步行跟随他。",
+              "it": "Udito ciò, Gesù si ritirò di là in barca verso un luogo deserto, in disparte; le folle, saputolo, lo seguirono a piedi dalle città."
+            },
+            {
+              "v": 14,
+              "t": "耶稣出来，见有许多的人，就怜悯他们，治好了他们的病人。",
+              "it": "Gesù, smontato dalla barca, vide una gran folla; ne ebbe compassione e ne guarì gli ammalati."
+            },
+            {
+              "v": 15,
+              "t": "天将晚的时候，门徒进前来说：“这是野地，时候已经过了，请叫众人散开，他们好往村子里去，自己买吃的。”",
+              "it": "Facendosi sera, i discepoli si avvicinarono a lui e gli dissero: «Il luogo è deserto e l'ora è già passata; congeda la folla, affinché possa andare nei villaggi a comprarsi da mangiare»."
+            },
+            {
+              "v": 16,
+              "t": "耶稣说：“不用他们去，你们给他们吃吧！”",
+              "it": "Ma Gesù disse loro: «Non hanno bisogno di andarsene; date loro voi da mangiare!»"
+            },
+            {
+              "v": 17,
+              "t": "门徒说：“我们这里只有五个饼、两条鱼。”",
+              "it": "Essi gli risposero: «Non abbiamo qui altro che cinque pani e due pesci»."
+            },
+            {
+              "v": 18,
+              "t": "耶稣说：“拿过来给我。”",
+              "it": "Egli disse: «Portatemeli qua»."
+            },
+            {
+              "v": 19,
+              "t": "于是吩咐众人坐在草地上，就拿着这五个饼、两条鱼，望着天祝福，掰开饼，递给门徒，门徒又递给众人。",
+              "it": "Dopo aver ordinato alla folla di accomodarsi sull'erba, prese i cinque pani e i due pesci e, alzati gli occhi verso il cielo, pronunciò la benedizione; poi, spezzati i pani, li diede ai discepoli e i discepoli alla folla."
+            },
+            {
+              "v": 20,
+              "t": "他们都吃，并且吃饱了，把剩下的零碎收拾起来，装满了十二个篮子。",
+              "it": "Tutti mangiarono e furono sazi; e si raccolsero, dei pezzi avanzati, dodici ceste piene."
+            },
+            {
+              "v": 21,
+              "t": "吃的人，除了妇女孩子，约有五千。",
+              "it": "E quelli che avevano mangiato erano circa cinquemila uomini, oltre alle donne e ai bambini."
+            },
+            {
+              "v": 22,
+              "t": "耶稣随即催门徒上船，先渡到那边去，等他叫众人散开。",
+              "it": "Subito dopo, Gesù obbligò i discepoli a salire sulla barca e a precederlo sull'altra riva, mentre egli avrebbe congedato la folla."
+            },
+            {
+              "v": 23,
+              "t": "散了众人以后，他就独自上山去祷告。到了晚上，只有他一人在那里。",
+              "it": "Dopo aver congedato la folla, salì sul monte in disparte a pregare. E, venuta la sera, rimase là da solo."
+            },
+            {
+              "v": 24,
+              "t": "那时，船在海中，因风不顺，被浪摇撼。",
+              "it": "Frattanto la barca, già di molti stadi lontana da terra, era sbattuta dalle onde perché il vento era contrario."
+            },
+            {
+              "v": 25,
+              "t": "夜里四更天，耶稣在海面上走，往门徒那里去。",
+              "it": "Ma alla quarta vigilia della notte Gesù andò verso di loro, camminando sul mare."
+            },
+            {
+              "v": 26,
+              "t": "门徒看见他在海面上走，就惊慌了，说：“是个鬼怪！”便害怕，喊叫起来。",
+              "it": "E i discepoli, vedendolo camminare sul mare, si turbarono e dissero: «È un fantasma!» E dalla paura gridarono."
+            },
+            {
+              "v": 27,
+              "t": "耶稣连忙对他们说：“你们放心，是我，不要怕！”",
+              "it": "Ma subito Gesù parlò loro e disse: «Coraggio, sono io; non abbiate paura!»"
+            },
+            {
+              "v": 28,
+              "t": "彼得说：“主，如果是你，请叫我从水面上走到你那里去。”",
+              "it": "Pietro gli rispose: «Signore, se sei tu, comandami di venire da te sull'acqua»."
+            },
+            {
+              "v": 29,
+              "t": "耶稣说：“你来吧！”彼得就从船上下去，在水面上走，要到耶稣那里去；",
+              "it": "Egli disse: «Vieni!» E Pietro, sceso dalla barca, camminò sull'acqua e andò verso Gesù."
+            },
+            {
+              "v": 30,
+              "t": "只因见风甚大，就害怕，将要沉下去，便喊着说：“主啊，救我！”",
+              "it": "Ma vedendo il vento forte ebbe paura e, cominciando ad affondare, gridò: «Signore, salvami!»"
+            },
+            {
+              "v": 31,
+              "t": "耶稣赶紧伸手拉住他，说：“你这小信的人哪，为什么疑惑呢？”",
+              "it": "Subito Gesù, stesa la mano, lo afferrò e gli disse: «Uomo di poca fede, perché hai dubitato?»"
+            },
+            {
+              "v": 32,
+              "t": "他们上了船，风就住了。",
+              "it": "E, quando furono saliti sulla barca, il vento si calmò."
+            },
+            {
+              "v": 33,
+              "t": "在船上的人都拜他，说：“你真是神的儿子了。”",
+              "it": "Allora quelli che erano nella barca lo adorarono, dicendo: «Veramente tu sei Figlio di Dio!»"
+            }
+          ]
+        }
+      ],
+      "titleIt": "Messaggio (2) · Il banchetto del Re",
+      "scriptureIt": "Mt 14:1–33"
+    },
+    {
+      "id": "m3",
+      "day": "1月4号",
+      "time": "20:30 – 21:30",
+      "title": "第三堂信息 · 讨价还价的秘密",
+      "scripture": "出8-10章",
+      "speaker": "",
+      "summary": "",
+      "outline": [],
+      "questions": [],
+      "audioUrl": "",
+      "slidesUrl": "",
+      "links": [],
+      "passages": [
+        {
+          "ref": "出埃及记 第 8 章",
+          "short": "第8章",
+          "refIt": "Esodo 8",
+          "shortIt": "Cap. 8",
+          "verses": [
+            {
+              "v": 1,
+              "t": "耶和华吩咐摩西说：“你进去见法老，对他说：‘耶和华这样说：容我的百姓去，好事奉我。",
+              "it": "Poi il SIGNORE disse a Mosè: «Va' dal faraone e digli: \"Così dice il SIGNORE: 'Lascia andare il mio popolo perché mi serva."
+            },
+            {
+              "v": 2,
+              "t": "你若不肯容他们去，我必使青蛙糟蹋你的四境。",
+              "it": "Se rifiuti di lasciarlo andare, ecco, io colpirò tutta l'estensione del tuo paese col flagello delle rane."
+            },
+            {
+              "v": 3,
+              "t": "河里要滋生青蛙，这青蛙要上来进你的宫殿和你的卧房，上你的床榻，进你臣仆的房屋，上你百姓的身上，进你的炉灶和你的抟面盆，",
+              "it": "Il Fiume brulicherà di rane, che saliranno ed entreranno nella tua casa, nella camera dove dormi, sul tuo letto, nelle case dei tuoi servitori, in mezzo al tuo popolo, nei tuoi forni e nelle tue madie."
+            },
+            {
+              "v": 4,
+              "t": "又要上你和你百姓并你众臣仆的身上。’”",
+              "it": "Le rane saliranno contro di te, contro il tuo popolo e contro tutti i tuoi servitori'\"»."
+            },
+            {
+              "v": 5,
+              "t": "耶和华晓谕摩西说：“你对亚伦说：‘把你的杖伸在江、河、池以上，使青蛙到埃及地上来。’”",
+              "it": "Il SIGNORE disse a Mosè: «Di' ad Aaronne: \"Stendi la tua mano con il bastone sui fiumi, sui canali, sugli stagni e fa' salire le rane sul paese d'Egitto\"»."
+            },
+            {
+              "v": 6,
+              "t": "亚伦便伸杖在埃及的诸水以上，青蛙就上来，遮满了埃及地，",
+              "it": "Allora Aaronne stese la sua mano sulle acque d'Egitto e le rane salirono e coprirono il paese d'Egitto."
+            },
+            {
+              "v": 7,
+              "t": "行法术的也用他们的邪术照样而行，叫青蛙上了埃及地。",
+              "it": "Ma i maghi fecero lo stesso con le loro arti occulte e fecero salire le rane sul paese d'Egitto."
+            },
+            {
+              "v": 8,
+              "t": "法老召了摩西、亚伦来，说：“请你们求耶和华使这青蛙离开我和我的民，我就容百姓去祭祀耶和华。”",
+              "it": "Allora il faraone chiamò Mosè e Aaronne e disse loro: «Pregate il SIGNORE perché allontani le rane da me e dal mio popolo, e io lascerò andare il popolo, perché offra sacrifici al SIGNORE»."
+            },
+            {
+              "v": 9,
+              "t": "摩西对法老说：“任凭你吧！我要何时为你和你的臣仆并你的百姓祈求，除灭青蛙离开你和你的宫殿，只留在河里呢？”",
+              "it": "Mosè disse al faraone: «Fammi l'onore di dirmi per quando io devo chiedere, nelle mie suppliche per te, per i tuoi servitori e per il tuo popolo, che vengano sterminate le rane intorno a te e nelle tue case, in modo che ne rimangano soltanto nel Fiume»."
+            },
+            {
+              "v": 10,
+              "t": "他说：“明天。”摩西说：“可以照你的话吧！好叫你知道没有像耶和华我们神的。",
+              "it": "Egli rispose: «Per domani». E Mosè disse: «Sarà fatto come tu dici, affinché tu sappia che non c'è nessuno pari al SIGNORE, che è il nostro Dio."
+            },
+            {
+              "v": 11,
+              "t": "青蛙要离开你和你的宫殿，并你的臣仆与你的百姓，只留在河里。”",
+              "it": "Le rane si allontaneranno da te, dalle tue case, dai tuoi servitori e dal tuo popolo; non ne rimarranno che nel Fiume»."
+            },
+            {
+              "v": 12,
+              "t": "于是摩西、亚伦离开法老出去。摩西为扰害法老的青蛙呼求耶和华。",
+              "it": "Mosè e Aaronne si allontanarono dal faraone; Mosè implorò il SIGNORE circa le rane che aveva inviate contro il faraone."
+            },
+            {
+              "v": 13,
+              "t": "耶和华就照摩西的话行，凡在房里、院中、田间的青蛙都死了。",
+              "it": "Il SIGNORE fece quello che Mosè aveva domandato e le rane morirono nelle case, nei cortili e nei campi."
+            },
+            {
+              "v": 14,
+              "t": "众人把青蛙聚拢成堆，遍地就都腥臭。",
+              "it": "Le radunarono a mucchi e il paese ne fu inquinato."
+            },
+            {
+              "v": 15,
+              "t": "但法老见灾祸松缓，就硬着心不肯听他们，正如耶和华所说的。",
+              "it": "Ma quando il faraone vide che c'era un po' di respiro si ostinò in cuor suo e non diede ascolto a Mosè e ad Aaronne, come il SIGNORE aveva detto."
+            },
+            {
+              "v": 16,
+              "t": "耶和华吩咐摩西说：“你对亚伦说：‘伸出你的杖击打地上的尘土，使尘土在埃及遍地变作虱子（或作“虼蚤”。下同）。’”",
+              "it": "Quindi il SIGNORE disse a Mosè: «Di' ad Aaronne: \"Stendi il tuo bastone, percuoti la polvere della terra ed essa diventerà zanzare per tutto il paese d'Egitto\"»."
+            },
+            {
+              "v": 17,
+              "t": "他们就这样行，亚伦伸杖击打地上的尘土，就在人身上和牲畜身上有了虱子；埃及遍地的尘土都变成虱子了。",
+              "it": "Essi fecero così. Aaronne stese il braccio con il suo bastone, percosse la polvere della terra e ne vennero delle zanzare sugli uomini e sugli animali. Tutta la polvere della terra diventò zanzare per tutto il paese d'Egitto."
+            },
+            {
+              "v": 18,
+              "t": "行法术的也用邪术要生出虱子来，却是不能。于是在人身上和牲畜身上都有了虱子。",
+              "it": "I maghi cercarono di fare la stessa cosa con le loro arti occulte per produrre le zanzare, ma non poterono. Le zanzare infierivano sugli uomini e sugli animali."
+            },
+            {
+              "v": 19,
+              "t": "行法术的就对法老说：“这是神的手段。”法老心里刚硬，不肯听摩西、亚伦，正如耶和华所说的。",
+              "it": "Allora i maghi dissero al faraone: «Questo è il dito di Dio». Ma il cuore del faraone si indurì e non diede ascolto a Mosè e ad Aaronne, come il SIGNORE aveva detto."
+            },
+            {
+              "v": 20,
+              "t": "耶和华对摩西说：“你清早起来，法老来到水边，你站在他面前，对他说：‘耶和华这样说：容我的百姓去，好事奉我。",
+              "it": "Poi il SIGNORE disse a Mosè: «Àlzati di buon mattino e presèntati al faraone. Egli uscirà per andare verso l'acqua. Tu gli dirai: \"Così dice il SIGNORE: 'Lascia andare il mio popolo, perché mi serva."
+            },
+            {
+              "v": 21,
+              "t": "你若不容我的百姓去，我要叫成群的苍蝇到你和你臣仆并你百姓的身上，进你的房屋，并且埃及人的房屋和他们所住的地，都要满了成群的苍蝇。",
+              "it": "Perché se non lasci andare il mio popolo, io manderò su di te, sui tuoi servitori, sul tuo popolo e nelle tue case, le mosche velenose. Le case degli Egiziani saranno piene di mosche velenose e il suolo su cui stanno ne sarà coperto."
+            },
+            {
+              "v": 22,
+              "t": "当那日，我必分别我百姓所住的歌珊地，使那里没有成群的苍蝇，好叫你知道我是天下的耶和华。",
+              "it": "Ma in quel giorno io risparmierò la terra di Goscen, dove abita il mio popolo; lì non ci saranno mosche, affinché tu sappia che io, il SIGNORE, sono in mezzo al paese."
+            },
+            {
+              "v": 23,
+              "t": "我要将我的百姓和你的百姓分别出来；明天必有这神迹。’”",
+              "it": "Io farò distinzione tra il mio popolo e il tuo popolo. Domani avverrà questo miracolo'\"»."
+            },
+            {
+              "v": 24,
+              "t": "耶和华就这样行，苍蝇成了大群，进入法老的宫殿和他臣仆的房屋；埃及遍地就因这成群的苍蝇败坏了。",
+              "it": "Il SIGNORE fece così: vennero grandi sciami di mosche velenose in casa del faraone, nelle case dei suoi servitori e in tutto il paese d'Egitto. La terra fu devastata dalle mosche velenose."
+            },
+            {
+              "v": 25,
+              "t": "法老召了摩西、亚伦来，说：“你们去，在这地祭祀你们的神吧！”",
+              "it": "Il faraone chiamò Mosè e Aaronne e disse: «Andate, offrite sacrifici al vostro Dio nel paese»."
+            },
+            {
+              "v": 26,
+              "t": "摩西说：“这样行本不相宜，因为我们要把埃及人所厌恶的祭祀耶和华我们的神；若把埃及人所厌恶的，在他们眼前献为祭，他们岂不拿石头打死我们吗？",
+              "it": "Ma Mosè rispose: «Non si può far così; perché offriremmo al SIGNORE, al nostro Dio, dei sacrifici che sono un abominio per gli Egiziani. Ecco, se offrissimo sotto i loro occhi dei sacrifici che sono un abominio per gli Egiziani, essi ci lapiderebbero!"
+            },
+            {
+              "v": 27,
+              "t": "我们要往旷野去，走三天的路程，照着耶和华我们神所要吩咐我们的祭祀他。”",
+              "it": "Andremo per tre giornate di cammino nel deserto e offriremo sacrifici al SIGNORE nostro Dio, come egli ci ordinerà»."
+            },
+            {
+              "v": 28,
+              "t": "法老说：“我容你们去，在旷野祭祀耶和华你们的神，只是不要走得很远，求你们为我祈祷。”",
+              "it": "Allora il faraone disse: «Io vi lascerò andare, perché offriate sacrifici al SIGNORE vostro Dio, nel deserto; soltanto, non andate troppo lontano; pregate per me»."
+            },
+            {
+              "v": 29,
+              "t": "摩西说：“我要出去求耶和华，使成群的苍蝇明天离开法老和法老的臣仆并法老的百姓，法老却不可再行诡诈，不容百姓去祭祀耶和华。”",
+              "it": "Mosè disse: «Ecco, io esco dalla tua presenza, pregherò il SIGNORE e domani le mosche si allontaneranno dal faraone, dai suoi servitori e dal suo popolo. Però il faraone non si faccia più beffe di noi, impedendo al popolo di andare a offrire sacrifici al SIGNORE»."
+            },
+            {
+              "v": 30,
+              "t": "于是摩西离开法老去求耶和华。",
+              "it": "Mosè uscì dalla presenza del faraone e pregò il SIGNORE."
+            },
+            {
+              "v": 31,
+              "t": "耶和华就照摩西的话行，叫成群的苍蝇离开法老和他的臣仆并他的百姓，一个也没有留下。",
+              "it": "Il SIGNORE fece quello che Mosè domandava e allontanò le mosche velenose dal faraone, dai suoi servitori e dal suo popolo; non ne restò neppure una."
+            },
+            {
+              "v": 32,
+              "t": "这一次法老又硬着心，不容百姓去。",
+              "it": "Ma anche questa volta il faraone si ostinò in cuor suo e non lasciò andare il popolo."
+            }
+          ]
+        },
+        {
+          "ref": "出埃及记 第 9 章",
+          "short": "第9章",
+          "refIt": "Esodo 9",
+          "shortIt": "Cap. 9",
+          "verses": [
+            {
+              "v": 1,
+              "t": "耶和华吩咐摩西说：“你进去见法老，对他说：‘耶和华希伯来人的神这样说：容我的百姓去，好事奉我。",
+              "it": "Allora il SIGNORE disse a Mosè: «Va' dal faraone e digli: \"Così dice il SIGNORE, il Dio degli Ebrei: 'Lascia andare il mio popolo, perché mi serva."
+            },
+            {
+              "v": 2,
+              "t": "你若不肯容他们去，仍旧强留他们，",
+              "it": "Se tu rifiuti di lasciarlo andare e lo trattieni ancora,"
+            },
+            {
+              "v": 3,
+              "t": "耶和华的手加在你田间的牲畜上，就是在马、驴、骆驼、牛群、羊群上，必有重重的瘟疫。",
+              "it": "la mano del SIGNORE sarà sul tuo bestiame che è nei campi, sui cavalli, sugli asini, sui cammelli, sui buoi e sulle pecore; ci sarà una tremenda mortalità."
+            },
+            {
+              "v": 4,
+              "t": "耶和华要分别以色列的牲畜和埃及的牲畜，凡属以色列人的，一样都不死。’”",
+              "it": "Però il SIGNORE farà distinzione tra il bestiame d'Israele e il bestiame d'Egitto; nulla morirà di tutto quello che appartiene ai figli d'Israele'\"»."
+            },
+            {
+              "v": 5,
+              "t": "耶和华就定了时候，说：“明天耶和华必在此地行这事。”",
+              "it": "Il SIGNORE fissò un termine, dicendo: «Domani il SIGNORE farà questo nel paese»."
+            },
+            {
+              "v": 6,
+              "t": "第二天，耶和华就行这事。埃及的牲畜几乎都死了，只是以色列人的牲畜一个都没有死。",
+              "it": "L'indomani il SIGNORE lo fece e tutto il bestiame d'Egitto morì; ma del bestiame dei figli d'Israele non morì neppure un capo."
+            },
+            {
+              "v": 7,
+              "t": "法老打发人去看，谁知，以色列人的牲畜连一个都没有死。法老的心却是固执，不容百姓去。",
+              "it": "Il faraone mandò a vedere, ed ecco che neppure un capo del bestiame degli Israeliti era morto. Ma il cuore del faraone rimase ostinato ed egli non lasciò andare il popolo."
+            },
+            {
+              "v": 8,
+              "t": "耶和华吩咐摩西、亚伦说：“你们取几捧炉灰，摩西要在法老面前向天扬起来。",
+              "it": "Il SIGNORE disse a Mosè e ad Aaronne: «Prendete delle manciate di fuliggine di fornace e Mosè la getti verso il cielo, sotto gli occhi del faraone."
+            },
+            {
+              "v": 9,
+              "t": "这灰要在埃及全地变作尘土，在人身上和牲畜身上，成了起泡的疮。”",
+              "it": "Essa diventerà una polvere che coprirà tutto il paese d'Egitto e produrrà ulceri che si trasformeranno in pustole sulle persone e sugli animali in tutto il paese d'Egitto»."
+            },
+            {
+              "v": 10,
+              "t": "摩西、亚伦取了炉灰，站在法老面前。摩西向天扬起来，就在人身上和牲畜身上，成了起泡的疮。",
+              "it": "Essi presero dunque della fuliggine di fornace e si presentarono al faraone; Mosè la gettò verso il cielo ed essa produsse ulceri che si trasformarono in pustole sulle persone e sugli animali."
+            },
+            {
+              "v": 11,
+              "t": "行法术的在摩西面前站立不住，因为在他们身上和一切埃及人身上都有这疮。",
+              "it": "I maghi non poterono presentarsi davanti a Mosè, a causa delle ulceri, perché le ulceri erano sui maghi come su tutti gli Egiziani."
+            },
+            {
+              "v": 12,
+              "t": "耶和华使法老的心刚硬，不听他们，正如耶和华对摩西所说的。",
+              "it": "Ma il SIGNORE indurì il cuore del faraone e questi non diede ascolto a Mosè e ad Aaronne, come il SIGNORE aveva detto a Mosè."
+            },
+            {
+              "v": 13,
+              "t": "耶和华对摩西说：“你清早起来，站在法老面前，对他说：‘耶和华希伯来人的神这样说：容我的百姓去，好事奉我。",
+              "it": "Poi il SIGNORE disse a Mosè: «Àlzati di buon mattino, presentati al faraone e digli: \"Così dice il SIGNORE, il Dio degli Ebrei: 'Lascia andare il mio popolo, perché mi serva;"
+            },
+            {
+              "v": 14,
+              "t": "因为这一次我要叫一切的灾殃临到你和你臣仆并你百姓的身上，叫你知道在普天下没有像我的。",
+              "it": "poiché questa volta manderò tutte le mie piaghe sul tuo cuore, sui tuoi servitori e sul tuo popolo, affinché tu sappia che nessuno è come me su tutta la terra."
+            },
+            {
+              "v": 15,
+              "t": "我若伸手用瘟疫攻击你和你的百姓，你早就从地上除灭了。",
+              "it": "Perché se io avessi steso la mia mano e avessi percosso di peste te e il tuo popolo, tu saresti stato sterminato dalla terra."
+            },
+            {
+              "v": 16,
+              "t": "其实我叫你存立，是特要向你显我的大能，并要使我的名传遍天下。",
+              "it": "Invece io ti ho lasciato vivere per questo: per mostrarti la mia potenza e perché il mio nome sia proclamato su tutta la terra."
+            },
+            {
+              "v": 17,
+              "t": "你还向我的百姓自高，不容他们去吗？",
+              "it": "Ti opponi ancora al mio popolo per non lasciarlo andare?"
+            },
+            {
+              "v": 18,
+              "t": "到明天约在这时候，我必叫重大的冰雹降下，自从埃及开国以来，没有这样的冰雹。",
+              "it": "Ecco, domani verso quest'ora, io farò cadere una grandine così forte che non ce ne fu mai di simile in Egitto, dal giorno della sua fondazione, fino ad oggi."
+            },
+            {
+              "v": 19,
+              "t": "现在你要打发人把你的牲畜和你田间一切所有的催进来，凡在田间不收回家的，无论是人是牲畜，冰雹必降在他们身上，他们就必死。’”",
+              "it": "Or dunque, fa' mettere al riparo il tuo bestiame e tutto quello che hai nei campi. La grandine cadrà su tutta la gente, su tutti gli animali che si troveranno nei campi e che non saranno stati raccolti in casa, ed essi moriranno'\"»."
+            },
+            {
+              "v": 20,
+              "t": "法老的臣仆中惧怕耶和华这话的，便叫他的奴仆和牲畜跑进家来；",
+              "it": "Tra i servitori del faraone, quelli che temettero la parola del SIGNORE fecero rifugiare nelle case i loro servi e il loro bestiame,"
+            },
+            {
+              "v": 21,
+              "t": "但那不把耶和华这话放在心上的，就将他的奴仆和牲畜留在田里。",
+              "it": "ma quelli che non tennero conto della parola del SIGNORE lasciarono i loro servi e il loro bestiame nei campi."
+            },
+            {
+              "v": 22,
+              "t": "耶和华对摩西说：“你向天伸杖，使埃及遍地的人身上和牲畜身上，并田间各样菜蔬上，都有冰雹。”",
+              "it": "Il SIGNORE disse a Mosè: «Stendi la tua mano verso il cielo e cada grandine su tutto il paese d'Egitto, sulla gente, sugli animali e sopra ogni erba dei campi, nel paese d'Egitto»."
+            },
+            {
+              "v": 23,
+              "t": "摩西向天伸杖，耶和华就打雷、下雹，有火闪到地上，耶和华下雹在埃及地上。",
+              "it": "Mosè stese il suo bastone verso il cielo e il SIGNORE mandò tuoni e grandine, e un fuoco si avventò sulla terra; il SIGNORE fece piovere grandine sul paese d'Egitto."
+            },
+            {
+              "v": 24,
+              "t": "那时，雹与火搀杂，甚是厉害，自从埃及成国以来，遍地没有这样的。",
+              "it": "Così ci fu grandine e il fuoco guizzava continuamente in mezzo alla grandine; la grandine fu così forte, come non ce n'era stata di simile in tutto il paese d'Egitto, da quando era diventato nazione."
+            },
+            {
+              "v": 25,
+              "t": "在埃及遍地，雹击打了田间所有的人和牲畜，并一切的菜蔬，又打坏田间一切的树木。",
+              "it": "La grandine percosse, in tutto il paese d'Egitto, tutto quello che era nei campi: uomini e bestie; la grandine percosse ogni erba dei campi e fracassò ogni albero della campagna."
+            },
+            {
+              "v": 26,
+              "t": "惟独以色列人所住的歌珊地没有冰雹。",
+              "it": "Solamente nella terra di Goscen, dov'erano i figli d'Israele, non cadde grandine."
+            },
+            {
+              "v": 27,
+              "t": "法老打发人召摩西、亚伦来，对他们说：“这一次我犯了罪了，耶和华是公义的，我和我的百姓是邪恶的。",
+              "it": "Allora il faraone mandò a chiamare Mosè e Aaronne e disse loro: «Questa volta io ho peccato; il SIGNORE è giusto, mentre io e il mio popolo siamo colpevoli."
+            },
+            {
+              "v": 28,
+              "t": "这雷轰和冰雹已经够了。请你们求耶和华，我就容你们去，不再留住你们。”",
+              "it": "Pregate il SIGNORE perché cessino questi grandi tuoni e la grandine. Io vi lascerò andare e non sarete più trattenuti»."
+            },
+            {
+              "v": 29,
+              "t": "摩西对他说：“我一出城，就要向耶和华举手祷告，雷必止住，也不再有冰雹，叫你知道全地都是属耶和华的。",
+              "it": "Mosè gli disse: «Quando uscirò dalla città, tenderò le mani verso il SIGNORE; i tuoni cesseranno e non ci sarà più grandine, affinché tu sappia che la terra è del SIGNORE."
+            },
+            {
+              "v": 30,
+              "t": "至于你和你的臣仆，我知道你们还是不惧怕耶和华神。”",
+              "it": "Ma quanto a te e ai tuoi servitori io so che ancora non temerete Dio il SIGNORE»."
+            },
+            {
+              "v": 31,
+              "t": "那时，麻和大麦被雹击打，因为大麦已经吐穗，麻也开了花。",
+              "it": "Ora il lino e l'orzo erano stati colpiti, perché l'orzo era in spiga e il lino in fiore;"
+            },
+            {
+              "v": 32,
+              "t": "只是小麦和粗麦没有被击打，因为还没有长成。",
+              "it": "ma il grano e la spelta non furono colpiti, perché tardivi."
+            },
+            {
+              "v": 33,
+              "t": "摩西离了法老出城，向耶和华举手祷告，雷和雹就止住，雨也不再浇在地上了。",
+              "it": "Mosè dunque, lasciato il faraone, uscì dalla città, tese le mani verso il SIGNORE e i tuoni e la grandine cessarono e non cadde più pioggia sulla terra."
+            },
+            {
+              "v": 34,
+              "t": "法老见雨和雹与雷止住，就越发犯罪，他和他的臣仆都硬着心。",
+              "it": "Quando il faraone vide che la pioggia, la grandine e i tuoni erano cessati, continuò a peccare, si ostinò in cuor suo, lui e i suoi servitori."
+            },
+            {
+              "v": 35,
+              "t": "法老的心刚硬，不容以色列人去，正如耶和华借着摩西所说的。",
+              "it": "Il cuore del faraone si indurì ed egli non lasciò andare i figli d'Israele, come il SIGNORE aveva detto per bocca di Mosè."
+            }
+          ]
+        },
+        {
+          "ref": "出埃及记 第 10 章",
+          "short": "第10章",
+          "refIt": "Esodo 10",
+          "shortIt": "Cap. 10",
+          "verses": [
+            {
+              "v": 1,
+              "t": "耶和华对摩西说：“你进去见法老；我使他和他臣仆的心刚硬，为要在他们中间显我这些神迹，",
+              "it": "Allora il SIGNORE disse a Mosè: «Va' dal faraone; poiché io ho reso ostinato il suo cuore e il cuore dei suoi servitori, per fare in mezzo a loro i segni che vedrai,"
+            },
+            {
+              "v": 2,
+              "t": "并要叫你将我向埃及人所作的事，和在他们中间所行的神迹，传于你儿子和你孙子的耳中，好叫你们知道我是耶和华。”",
+              "it": "e perché tu possa raccontare ai tuoi figli e ai figli dei tuoi figli quello che ho operato in Egitto e i segni che ho fatti in mezzo a loro. Così saprete che io sono il SIGNORE»."
+            },
+            {
+              "v": 3,
+              "t": "摩西、亚伦就进去见法老，对他说：“耶和华希伯来人的神这样说：‘你在我面前不肯自卑要到几时呢？容我的百姓去，好事奉我。",
+              "it": "Mosè e Aaronne andarono dunque dal faraone e gli dissero: «Così dice il SIGNORE, il Dio degli Ebrei: \"Fino a quando rifiuterai di umiliarti davanti a me? Lascia andare il mio popolo perché mi serva."
+            },
+            {
+              "v": 4,
+              "t": "你若不肯容我的百姓去，明天我要使蝗虫进入你的境内，",
+              "it": "Se tu rifiuti di lasciar andare il mio popolo, domani farò venire le cavallette su tutto il tuo paese."
+            },
+            {
+              "v": 5,
+              "t": "遮满地面，甚至看不见地，并且吃那冰雹所剩的和田间所长的一切树木。",
+              "it": "Esse copriranno la superficie del paese e non si potrà vedere il suolo; divoreranno il resto che è scampato, ciò che è stato lasciato dalla grandine e divoreranno ogni albero che cresce nei campi."
+            },
+            {
+              "v": 6,
+              "t": "你的宫殿和你众臣仆的房屋，并一切埃及人的房屋，都要被蝗虫占满了。自从你祖宗和你祖宗的祖宗在世以来，直到今日，没有见过这样的灾。’”摩西就转身离开法老出去。",
+              "it": "Riempiranno le tue case, le case di tutti i tuoi servitori e le case di tutti gli Egiziani, come né i tuoi padri né i padri dei tuoi padri videro mai, dal giorno che furono sulla terra, fino ad oggi\"». Detto questo, voltò le spalle e uscì dalla presenza del faraone."
+            },
+            {
+              "v": 7,
+              "t": "法老的臣仆对法老说：“这人为我们的网罗要到几时呢？容这些人去，事奉耶和华他们的神吧！埃及已经败坏了，你还不知道吗？”",
+              "it": "I servitori del faraone gli dissero: «Fino a quando quest'uomo sarà per noi un'insidia? Lascia andare questa gente, e che serva il SIGNORE, il suo Dio! Non ti accorgi che l'Egitto è rovinato?»"
+            },
+            {
+              "v": 8,
+              "t": "于是摩西、亚伦被召回来见法老，法老对他们说：“你们去事奉耶和华你们的神，但那要去的是谁呢？”",
+              "it": "Allora fecero ritornare Mosè e Aaronne dal faraone. Egli disse loro: «Andate, servite il SIGNORE, il vostro Dio; ma chi sono quelli che andranno?» Mosè disse:"
+            },
+            {
+              "v": 9,
+              "t": "摩西说：“我们要和我们老的少的、儿子女儿同去，且把羊群牛群一同带去，因为我们务要向耶和华守节。”",
+              "it": "«Noi andremo con i nostri bambini e con i nostri vecchi, con i nostri figli e con le nostre figlie; andremo con le nostre greggi e con i nostri armenti, perché dobbiamo celebrare una festa al SIGNORE»."
+            },
+            {
+              "v": 10,
+              "t": "法老对他们说：“我容你们和你们妇人孩子去的时候，耶和华与你们同在吧！你们要谨慎，因为有祸在你们眼前（或作“你们存着恶意”），",
+              "it": "Il faraone disse loro: «Così sia il SIGNORE con voi, come io lascerò andare voi e i vostri bambini! Ma voi avete delle cattive intenzioni!"
+            },
+            {
+              "v": 11,
+              "t": "不可都去，你们这壮年人去事奉耶和华吧！因为这是你们所求的。”于是，把他们从法老面前撵出去。",
+              "it": "Allora no, andate soltanto voi uomini e servite il SIGNORE; poiché questo è quello che volete». E il faraone li cacciò dalla sua presenza."
+            },
+            {
+              "v": 12,
+              "t": "耶和华对摩西说：“你向埃及地伸杖，使蝗虫到埃及地上来，吃地上一切的菜蔬，就是冰雹所剩的。”",
+              "it": "Allora il SIGNORE disse a Mosè: «Stendi la tua mano sul paese d'Egitto per farvi venire le cavallette; ed esse salgano sul paese d'Egitto e divorino tutta l'erba del paese, tutto quello che la grandine ha lasciato»."
+            },
+            {
+              "v": 13,
+              "t": "摩西就向埃及地伸杖，那一昼一夜，耶和华使东风刮在埃及地上。到了早晨，东风把蝗虫刮了来。",
+              "it": "Mosè protese il suo bastone sul paese d'Egitto e il SIGNORE fece levare un vento orientale sul paese, tutto quel giorno e tutta la notte. Quando venne il mattino, il vento orientale aveva portato le cavallette."
+            },
+            {
+              "v": 14,
+              "t": "蝗虫上来，落在埃及的四境，甚是厉害，以前没有这样的，以后也必没有。",
+              "it": "Le cavallette salirono su tutto il paese d'Egitto e si posarono su tutta l'estensione dell'Egitto. Erano numerosissime: prima non ce n'erano mai state tante, né mai più tante ce ne saranno."
+            },
+            {
+              "v": 15,
+              "t": "因为这蝗虫遮满地面，甚至地都黑暗了，又吃地上一切的菜蔬和冰雹所剩树上的果子。埃及遍地，无论是树木，是田间的菜蔬，连一点青的也没有留下。",
+              "it": "Esse coprirono la superficie di tutto il paese, che ne rimase oscurato, e divorarono tutta l'erba del paese e tutti i frutti degli alberi, che la grandine aveva lasciato. Nulla di verde rimase sugli alberi né sulle erbe della campagna, in tutto il paese d'Egitto."
+            },
+            {
+              "v": 16,
+              "t": "于是法老急忙召了摩西、亚伦来，说：“我得罪耶和华你们的神，又得罪了你们。",
+              "it": "Allora il faraone chiamò in fretta Mosè e Aaronne e disse: «Io ho peccato contro il SIGNORE, il vostro Dio, e contro di voi."
+            },
+            {
+              "v": 17,
+              "t": "现在求你，只这一次，饶恕我的罪，求耶和华你们的神，使我脱离这一次的死亡。”",
+              "it": "Ma ora perdonate, vi prego, il mio peccato, questa volta soltanto. Supplicate il SIGNORE, il vostro Dio, perché almeno allontani da me questo flagello mortale»."
+            },
+            {
+              "v": 18,
+              "t": "摩西就离开法老去求耶和华。",
+              "it": "Mosè uscì dalla presenza del faraone e pregò il SIGNORE."
+            },
+            {
+              "v": 19,
+              "t": "耶和华转了极大的西风，把蝗虫刮起，吹入红海，在埃及的四境连一个也没有留下。",
+              "it": "Il SIGNORE fece levare un vento contrario, un fortissimo vento di ponente, che portò via le cavallette e le precipitò nel mar Rosso. Non rimase neppure una cavalletta in tutta l'estensione dell'Egitto."
+            },
+            {
+              "v": 20,
+              "t": "但耶和华使法老的心刚硬，不容以色列人去。",
+              "it": "Ma il SIGNORE indurì il cuore del faraone, e questi non lasciò andare i figli d'Israele."
+            },
+            {
+              "v": 21,
+              "t": "耶和华对摩西说：“你向天伸杖，使埃及地黑暗，这黑暗似乎摸得着。”",
+              "it": "Allora il SIGNORE disse a Mosè: «Stendi la tua mano verso il cielo e vi siano tenebre nel paese d'Egitto, così fitte da potersi toccare»."
+            },
+            {
+              "v": 22,
+              "t": "摩西向天伸杖，埃及遍地就乌黑了三天。",
+              "it": "Mosè stese la sua mano verso il cielo e per tre giorni ci fu una fitta oscurità in tutto il paese d'Egitto."
+            },
+            {
+              "v": 23,
+              "t": "三天之久，人不能相见，谁也不敢起来离开本处，惟有以色列人家中都有亮光。",
+              "it": "Non ci si vedeva più l'un l'altro e per tre giorni nessuno si mosse da dove stava; ma tutti i figli d'Israele avevano luce nelle loro abitazioni."
+            },
+            {
+              "v": 24,
+              "t": "法老就召摩西来说：“你们去事奉耶和华，只是你们的羊群、牛群要留下，你们的妇人、孩子可以和你们同去。”",
+              "it": "Allora il faraone chiamò Mosè e disse: «Andate, servite il SIGNORE; rimangano soltanto le vostre greggi e i vostri armenti; anche i vostri bambini potranno andare con voi»."
+            },
+            {
+              "v": 25,
+              "t": "摩西说：“你总要把祭物和燔祭牲交给我们，使我们可以祭祀耶和华我们的神。",
+              "it": "Mosè disse: «Tu ci devi permettere di avere sacrifici e olocausti da offrire al SIGNORE, il nostro Dio."
+            },
+            {
+              "v": 26,
+              "t": "我们的牲畜也要带去，连一蹄也不留下，因为我们要从其中取出来，事奉耶和华我们的神。我们未到那里，还不知道用什么事奉耶和华。”",
+              "it": "Perciò anche il nostro bestiame verrà con noi, senza che ne rimanga indietro neppure un'unghia; poiché da esso dobbiamo prendere le vittime per servire il SIGNORE, nostro Dio, e noi non sapremo con quali vittime dovremo servire il SIGNORE, finché non saremo giunti là»."
+            },
+            {
+              "v": 27,
+              "t": "但耶和华使法老的心刚硬，不肯容他们去。",
+              "it": "Ma il SIGNORE indurì il cuore del faraone, e questi non volle lasciarli andare."
+            },
+            {
+              "v": 28,
+              "t": "法老对摩西说：“你离开我去吧！你要小心，不要再见我的面，因为你见我面的那日，你就必死！”",
+              "it": "E il faraone disse a Mosè: «Vattene via da me! Guàrdati bene dal comparire ancora alla mia presenza, perché il giorno che comparirai alla mia presenza morirai!»"
+            },
+            {
+              "v": 29,
+              "t": "摩西说：“你说得好，我必不再见你的面了。”",
+              "it": "Mosè rispose: «Hai detto bene; io non comparirò più davanti a te»."
+            }
+          ]
+        }
+      ],
+      "titleIt": "Messaggio (3) · Il segreto del compromesso",
+      "scriptureIt": "Es 8–10"
+    },
+    {
+      "id": "m4",
+      "day": "1月5号",
+      "time": "10:10 – 10:55",
+      "title": "第四堂信息 · 柔和谦卑的人",
+      "scripture": "太11章",
+      "speaker": "",
+      "summary": "",
+      "outline": [],
+      "questions": [],
+      "audioUrl": "",
+      "slidesUrl": "",
+      "links": [],
+      "passages": [
+        {
+          "ref": "马太福音 第 11 章",
+          "short": "第11章",
+          "refIt": "Matteo 11",
+          "shortIt": "Cap. 11",
+          "verses": [
+            {
+              "v": 1,
+              "t": "耶稣吩咐完了十二个门徒，就离开那里，往各城去传道教训人。",
+              "it": "Quando Gesù ebbe finito di dare istruzioni ai suoi dodici discepoli, se ne andò di là per insegnare e predicare nelle loro città."
+            },
+            {
+              "v": 2,
+              "t": "约翰在监里听见基督所做的事，就打发两个门徒去，",
+              "it": "Giovanni, avendo nella prigione udito parlare delle opere del Cristo, mandò a dirgli per mezzo dei suoi discepoli:"
+            },
+            {
+              "v": 3,
+              "t": "问他说：“那将要来的是你吗？还是我们等候别人呢？”",
+              "it": "«Sei tu colui che deve venire, o dobbiamo aspettare un altro?»"
+            },
+            {
+              "v": 4,
+              "t": "耶稣回答说：“你们去，把所听见、所看见的事告诉约翰。",
+              "it": "Gesù rispose loro: «Andate a riferire a Giovanni quello che udite e vedete:"
+            },
+            {
+              "v": 5,
+              "t": "就是瞎子看见，瘸子行走，长大麻疯的洁净，聋子听见，死人复活，穷人有福音传给他们。",
+              "it": "i ciechi recuperano la vista e gli zoppi camminano; i lebbrosi sono purificati e i sordi odono; i morti risuscitano e il vangelo è annunciato ai poveri."
+            },
+            {
+              "v": 6,
+              "t": "凡不因我跌倒的就有福了。”",
+              "it": "Beato colui che non si sarà scandalizzato di me!»"
+            },
+            {
+              "v": 7,
+              "t": "他们走的时候，耶稣就对众人讲论约翰说：“你们从前出到旷野是要看什么呢？要看风吹动的芦苇吗？",
+              "it": "Mentre essi se ne andavano, Gesù cominciò a parlare di Giovanni alla folla: «Che cosa andaste a vedere nel deserto? Una canna agitata dal vento?"
+            },
+            {
+              "v": 8,
+              "t": "你们出去到底是要看什么？要看穿细软衣服的人吗？那穿细软衣服的人是在王宫里。",
+              "it": "Ma che cosa andaste a vedere? Un uomo avvolto in morbide vesti? Ecco, quelli che portano delle vesti morbide stanno nei palazzi dei re."
+            },
+            {
+              "v": 9,
+              "t": "你们出去究竟是为什么？是要看先知吗？我告诉你们：是的，他比先知大多了。",
+              "it": "Ma che cosa andaste a vedere? Un profeta? Sì, vi dico, e più che un profeta."
+            },
+            {
+              "v": 10,
+              "t": "经上记着说：‘我要差遣我的使者，在你前面预备道路。’所说的就是这个人。",
+              "it": "Egli è colui del quale è scritto: \"Ecco, io mando davanti a te il mio messaggero che preparerà la tua via davanti a te\"."
+            },
+            {
+              "v": 11,
+              "t": "我实在告诉你们：凡妇人所生的，没有一个兴起来大过施洗约翰的；然而天国里最小的比他还大。",
+              "it": "In verità io vi dico che fra i nati di donna non è sorto nessuno maggiore di Giovanni il battista; eppure il più piccolo nel regno dei cieli è più grande di lui."
+            },
+            {
+              "v": 12,
+              "t": "从施洗约翰的时候到如今，天国是努力进入的，努力的人就得着了。",
+              "it": "Dai giorni di Giovanni il battista fino ad ora, il regno dei cieli è preso a forza e i violenti se ne impadroniscono."
+            },
+            {
+              "v": 13,
+              "t": "因为众先知和律法说预言，到约翰为止。",
+              "it": "Poiché tutti i profeti e la legge hanno profetizzato fino a Giovanni."
+            },
+            {
+              "v": 14,
+              "t": "你们若肯领受，这人就是那应当来的以利亚。",
+              "it": "Se lo volete accettare, egli è l'Elia che doveva venire."
+            },
+            {
+              "v": 15,
+              "t": "有耳可听的，就应当听！",
+              "it": "Chi ha orecchi oda."
+            },
+            {
+              "v": 16,
+              "t": "我可用什么比这世代呢？好像孩童坐在街市上招呼同伴，说：",
+              "it": "Ma a chi paragonerò questa generazione? È simile ai bambini seduti nelle piazze che gridano ai loro compagni e dicono:"
+            },
+            {
+              "v": 17,
+              "t": "‘我们向你们吹笛，你们不跳舞；我们向你们举哀，你们不捶胸。’",
+              "it": "\"Vi abbiamo suonato il flauto e non avete ballato; abbiamo cantato dei lamenti e non avete pianto\"."
+            },
+            {
+              "v": 18,
+              "t": "约翰来了，也不吃，也不喝，人就说他是被鬼附着的；",
+              "it": "Difatti è venuto Giovanni, che non mangia e non beve, e dicono: \"Ha un demonio!\""
+            },
+            {
+              "v": 19,
+              "t": "人子来了，也吃也喝，人又说他是贪食好酒的人，是税吏和罪人的朋友。但智慧之子，总以智慧为是（有古卷作“但智慧在行为上就显为是”）。”",
+              "it": "È venuto il Figlio dell'uomo, che mangia e beve, e dicono: \"Ecco un mangione e un beone, un amico dei pubblicani e dei peccatori!\" Ma la sapienza è stata giustificata dalle sue opere»."
+            },
+            {
+              "v": 20,
+              "t": "耶稣在诸城中行了许多异能，那些城的人终不悔改，就在那时候责备他们说：",
+              "it": "Allora egli prese a rimproverare le città nelle quali era stata fatta la maggior parte delle sue opere potenti, perché non si erano ravvedute:"
+            },
+            {
+              "v": 21,
+              "t": "“哥拉汛哪，你有祸了！伯赛大啊，你有祸了！因为在你们中间所行的异能，若行在推罗、西顿，他们早已披麻蒙灰悔改了。",
+              "it": "«Guai a te, Corazin! Guai a te, Betsaida! perché se in Tiro e Sidone fossero state fatte le opere potenti compiute tra di voi, già da molto tempo si sarebbero pentite, con sacco e cenere."
+            },
+            {
+              "v": 22,
+              "t": "但我告诉你们，当审判的日子，推罗、西顿所受的比你们还容易受呢！",
+              "it": "Perciò vi dichiaro che nel giorno del giudizio la sorte di Tiro e di Sidone sarà più tollerabile della vostra."
+            },
+            {
+              "v": 23,
+              "t": "迦百农啊，你已经升到天上（或作“你将要升到天上吗”）？将来必坠落阴间，因为在你那里所行的异能，若行在所多玛，它还可以存到今日。",
+              "it": "E tu, o Capernaum, sarai forse innalzata fino al cielo? No, tu scenderai fino all'Ades. Perché se in Sodoma fossero state fatte le opere potenti compiute in te, essa sarebbe durata fino ad oggi."
+            },
+            {
+              "v": 24,
+              "t": "但我告诉你们：当审判的日子，所多玛所受的，比你还容易受呢！”",
+              "it": "Perciò vi dichiaro che nel giorno del giudizio la sorte del paese di Sodoma sarà più tollerabile della tua»."
+            },
+            {
+              "v": 25,
+              "t": "那时，耶稣说：“父啊，天地的主，我感谢你！因为你将这些事向聪明通达人就藏起来，向婴孩就显出来。",
+              "it": "In quel tempo Gesù prese a dire: «Io ti rendo lode, o Padre, Signore del cielo e della terra, perché hai nascosto queste cose ai sapienti e agli intelligenti, e le hai rivelate ai piccoli."
+            },
+            {
+              "v": 26,
+              "t": "父啊，是的，因为你的美意本是如此。",
+              "it": "Sì, Padre, perché così ti è piaciuto."
+            },
+            {
+              "v": 27,
+              "t": "一切所有的，都是我父交付我的。除了父，没有人知道子；除了子和子所愿意指示的，没有人知道父。",
+              "it": "Ogni cosa mi è stata data in mano dal Padre mio; e nessuno conosce il Figlio, se non il Padre; e nessuno conosce il Padre, se non il Figlio, e colui al quale il Figlio voglia rivelarlo."
+            },
+            {
+              "v": 28,
+              "t": "凡劳苦担重担的人，可以到我这里来，我就使你们得安息。",
+              "it": "Venite a me, voi tutti che siete affaticati e oppressi, e io vi darò riposo."
+            },
+            {
+              "v": 29,
+              "t": "我心里柔和谦卑，你们当负我的轭，学我的样式，这样，你们心里就必得享安息。",
+              "it": "Prendete su di voi il mio giogo e imparate da me, perché io sono mansueto e umile di cuore; e voi troverete riposo per le anime vostre;"
+            },
+            {
+              "v": 30,
+              "t": "因为我的轭是容易的，我的担子是轻省的。”",
+              "it": "poiché il mio giogo è dolce e il mio carico è leggero»."
+            }
+          ]
+        }
+      ],
+      "titleIt": "Messaggio (4) · Mite e umile di cuore",
+      "scriptureIt": "Mt 11"
+    },
+    {
+      "id": "m5",
+      "day": "1月5号",
+      "time": "11:35 – 12:20",
+      "title": "第五堂信息 · 让在后的可以在前",
+      "scripture": "太19:16-20:16",
+      "speaker": "",
+      "summary": "",
+      "outline": [],
+      "questions": [],
+      "audioUrl": "",
+      "slidesUrl": "",
+      "links": [],
+      "passages": [
+        {
+          "ref": "马太福音 19:16–30",
+          "short": "19:16–30",
+          "refIt": "Matteo 19:16–30",
+          "shortIt": "19:16–30",
+          "verses": [
+            {
+              "v": 16,
+              "t": "有一个人来见耶稣说：“夫子（有古卷作“良善的夫子”），我该做什么善事才能得永生？”",
+              "it": "Ed ecco, un tale gli si avvicinò e disse: «Maestro, che devo fare di buono per avere la vita eterna?»"
+            },
+            {
+              "v": 17,
+              "t": "耶稣对他说：“你为什么以善事问我呢？只有一位是善的（有古卷作“你为什么称我是良善的？除了神以外，没有一个良善的”）。你若要进入永生，就当遵守诫命。”",
+              "it": "Gesù gli rispose: «Perché mi interroghi intorno a ciò che è buono? Uno solo è il buono. Ma se vuoi entrare nella vita, osserva i comandamenti»."
+            },
+            {
+              "v": 18,
+              "t": "他说：“什么诫命？”耶稣说：“就是‘不可杀人，不可奸淫，不可偷盗，不可作假见证，",
+              "it": "«Quali?» gli chiese. E Gesù rispose: «Non uccidere, non commettere adulterio, non rubare, non testimoniare il falso."
+            },
+            {
+              "v": 19,
+              "t": "当孝敬父母，又当爱人如己。’”",
+              "it": "Onora tuo padre e tua madre, e ama il tuo prossimo come te stesso»."
+            },
+            {
+              "v": 20,
+              "t": "那少年人说：“这一切我都遵守了，还缺少什么呢？”",
+              "it": "E il giovane a lui: «Tutte queste cose le ho osservate; che mi manca ancora?»"
+            },
+            {
+              "v": 21,
+              "t": "耶稣说：“你若愿意作完全人，可去变卖你所有的，分给穷人，就必有财宝在天上；你还要来跟从我。”",
+              "it": "Gesù gli disse: «Se vuoi essere perfetto, va', vendi ciò che hai e dàllo ai poveri, e avrai un tesoro nei cieli; poi, vieni e seguimi»."
+            },
+            {
+              "v": 22,
+              "t": "那少年人听见这话，就忧忧愁愁地走了，因为他的产业很多。",
+              "it": "Ma il giovane, udita questa parola, se ne andò rattristato, perché aveva molti beni."
+            },
+            {
+              "v": 23,
+              "t": "耶稣对门徒说：“我实在告诉你们：财主进天国是难的。",
+              "it": "E Gesù disse ai suoi discepoli: «Io vi dico in verità che difficilmente un ricco entrerà nel regno dei cieli."
+            },
+            {
+              "v": 24,
+              "t": "我又告诉你们：骆驼穿过针的眼，比财主进神的国还容易呢！”",
+              "it": "E ripeto: è più facile per un cammello passare attraverso la cruna di un ago, che per un ricco entrare nel regno di Dio»."
+            },
+            {
+              "v": 25,
+              "t": "门徒听见这话，就希奇得很，说：“这样谁能得救呢？”",
+              "it": "I discepoli, udito questo, furono sbigottiti e dicevano: «Chi dunque può essere salvato?»"
+            },
+            {
+              "v": 26,
+              "t": "耶稣看着他们说：“在人这是不能的，在神凡事都能！”",
+              "it": "Gesù, fissando lo sguardo su di loro, disse: «Agli uomini questo è impossibile; ma a Dio ogni cosa è possibile»."
+            },
+            {
+              "v": 27,
+              "t": "彼得就对他说：“看哪，我们已经撇下所有的跟从你，将来我们要得什么呢？”",
+              "it": "Allora Pietro, replicando, gli disse: «Ecco, noi abbiamo lasciato ogni cosa e ti abbiamo seguito; che ne avremo dunque?»"
+            },
+            {
+              "v": 28,
+              "t": "耶稣说：“我实在告诉你们：你们这跟从我的人，到复兴的时候，人子坐在他荣耀的宝座上，你们也要坐在十二个宝座上，审判以色列十二个支派。",
+              "it": "E Gesù disse loro: «Io vi dico in verità che nella nuova creazione, quando il Figlio dell'uomo sarà seduto sul trono della sua gloria, anche voi che mi avete seguito sarete seduti su dodici troni a giudicare le dodici tribù d'Israele."
+            },
+            {
+              "v": 29,
+              "t": "凡为我的名撇下房屋或是弟兄、姐妹、父亲、母亲（有古卷添“妻子”）、儿女、田地的，必要得着百倍，并且承受永生。",
+              "it": "E chiunque avrà lasciato case, o fratelli, o sorelle, o padre, o madre, o figli, o campi a causa del mio nome, ne riceverà cento volte tanto ed erediterà la vita eterna."
+            },
+            {
+              "v": 30,
+              "t": "然而，有许多在前的，将要在后；在后的，将要在前。",
+              "it": "Ma molti primi saranno ultimi e gli ultimi, primi."
+            }
+          ]
+        },
+        {
+          "ref": "马太福音 20:1–16",
+          "short": "20:1–16",
+          "refIt": "Matteo 20:1–16",
+          "shortIt": "20:1–16",
+          "verses": [
+            {
+              "v": 1,
+              "t": "因为天国好像家主清早去，雇人进他的葡萄园做工，",
+              "it": "«Il regno dei cieli è simile a un padrone di casa, il quale uscì di mattino presto per assumere dei lavoratori per la sua vigna."
+            },
+            {
+              "v": 2,
+              "t": "和工人讲定一天一钱银子，就打发他们进葡萄园去。",
+              "it": "Accordatosi con i lavoratori per un denaro al giorno, li mandò nella sua vigna."
+            },
+            {
+              "v": 3,
+              "t": "约在巳初出去，看见市上还有闲站的人，",
+              "it": "Uscito di nuovo verso l'ora terza, ne vide altri che se ne stavano sulla piazza disoccupati"
+            },
+            {
+              "v": 4,
+              "t": "就对他们说：‘你们也进葡萄园去，所当给的，我必给你们。’他们也进去了。",
+              "it": "e disse loro: \"Andate anche voi nella vigna e vi darò ciò che è giusto\". Ed essi andarono."
+            },
+            {
+              "v": 5,
+              "t": "约在午正和申初又出去，也是这样行。",
+              "it": "Poi, uscito ancora verso la sesta e la nona ora, fece lo stesso."
+            },
+            {
+              "v": 6,
+              "t": "约在酉初出去，看见还有人站在那里，就问他们说：‘你们为什么整天在这里闲站呢？’",
+              "it": "Uscito verso l'undicesima, ne trovò degli altri che se ne stavano là e disse loro: \"Perché ve ne state qui tutto il giorno inoperosi?\""
+            },
+            {
+              "v": 7,
+              "t": "他们说：‘因为没有人雇我们。’“他说：‘你们也进葡萄园去。’",
+              "it": "Essi gli dissero: \"Perché nessuno ci ha assunti\". Egli disse loro: \"Andate anche voi nella vigna\"."
+            },
+            {
+              "v": 8,
+              "t": "到了晚上，园主对管事的说：‘叫工人都来，给他们工钱，从后来的起，到先来的为止。’",
+              "it": "Fattosi sera, il padrone della vigna disse al suo fattore: \"Chiama i lavoratori e da' loro la paga, cominciando dagli ultimi fino ai primi\"."
+            },
+            {
+              "v": 9,
+              "t": "约在酉初雇的人来了，各人得了一钱银子。",
+              "it": "Allora vennero quelli dell'undicesima ora e ricevettero un denaro ciascuno."
+            },
+            {
+              "v": 10,
+              "t": "及至那先雇的来了，他们以为必要多得，谁知也是各得一钱。",
+              "it": "Venuti i primi, pensavano di ricevere di più; ma ebbero anch'essi un denaro per ciascuno."
+            },
+            {
+              "v": 11,
+              "t": "他们得了，就埋怨家主说：",
+              "it": "Perciò, nel riceverlo, mormoravano contro il padrone di casa dicendo:"
+            },
+            {
+              "v": 12,
+              "t": "‘我们整天劳苦受热，那后来的只做了一小时，你竟叫他们和我们一样吗？’",
+              "it": "\"Questi ultimi hanno fatto un'ora sola e tu li hai trattati come noi che abbiamo sopportato il peso della giornata e sofferto il caldo\"."
+            },
+            {
+              "v": 13,
+              "t": "家主回答其中的一人说：‘朋友，我不亏负你，你与我讲定的不是一钱银子吗？",
+              "it": "Ma egli, rispondendo a uno di loro, disse: \"Amico, non ti faccio alcun torto; non ti sei accordato con me per un denaro?"
+            },
+            {
+              "v": 14,
+              "t": "拿你的走吧！我给那后来的和给你一样，这是我愿意的。",
+              "it": "Prendi il tuo e vattene; ma io voglio dare a quest'ultimo quanto a te."
+            },
+            {
+              "v": 15,
+              "t": "我的东西难道不可随我的意思用吗？因为我作好人，你就红了眼吗？’",
+              "it": "Non mi è lecito fare del mio ciò che voglio? O vedi tu di mal occhio che io sia buono?\""
+            },
+            {
+              "v": 16,
+              "t": "这样，那在后的将要在前；在前的将要在后了（有古卷在此有“因为被召的人多，选上的人少”）。”",
+              "it": "Così gli ultimi saranno primi e i primi, ultimi»."
+            }
+          ]
+        }
+      ],
+      "titleIt": "Messaggio (5) · Gli ultimi saranno i primi",
+      "scriptureIt": "Mt 19:16–20:16"
+    },
+    {
+      "id": "m6",
+      "day": "1月5号",
+      "time": "14:30 – 15:15",
+      "title": "第六堂信息 · 神的物当归给神",
+      "scripture": "太22:15-22",
+      "speaker": "",
+      "summary": "",
+      "outline": [],
+      "questions": [],
+      "audioUrl": "",
+      "slidesUrl": "",
+      "links": [],
+      "passages": [
+        {
+          "ref": "马太福音 22:15–22",
+          "short": "22:15–22",
+          "refIt": "Matteo 22:15–22",
+          "shortIt": "22:15–22",
+          "verses": [
+            {
+              "v": 15,
+              "t": "当时，法利赛人出去，商议怎样就着耶稣的话陷害他，",
+              "it": "Allora i farisei si ritirarono e tennero consiglio per vedere di coglierlo in fallo nelle sue parole."
+            },
+            {
+              "v": 16,
+              "t": "就打发他们的门徒同希律党的人去见耶稣，说：“夫子，我们知道你是诚实人，并且诚诚实实传神的道，什么人你都不徇情面，因为你不看人的外貌。",
+              "it": "E gli mandarono i loro discepoli con gli erodiani a dirgli: «Maestro, noi sappiamo che sei sincero e insegni la via di Dio secondo verità, e non hai riguardi per nessuno perché non badi all'apparenza delle persone."
+            },
+            {
+              "v": 17,
+              "t": "请告诉我们，你的意见如何？纳税给凯撒可以不可以？”",
+              "it": "Dicci dunque: che te ne pare? È lecito, o no, pagare il tributo a Cesare?»"
+            },
+            {
+              "v": 18,
+              "t": "耶稣看出他们的恶意，就说：“假冒为善的人哪，为什么试探我？",
+              "it": "Ma Gesù, conoscendo la loro malizia, disse: «Perché mi tentate, ipocriti?"
+            },
+            {
+              "v": 19,
+              "t": "拿一个上税的钱给我看。”他们就拿一个银钱来给他。",
+              "it": "Mostratemi la moneta del tributo». Ed essi gli porsero un denaro."
+            },
+            {
+              "v": 20,
+              "t": "耶稣说：“这像和这号是谁的？”",
+              "it": "Ed egli domandò loro: «Di chi è questa effigie e questa iscrizione?»"
+            },
+            {
+              "v": 21,
+              "t": "他们说：“是该撒的。”耶稣说：“这样，该撒的物当归给该撒；神的物当归给神。”",
+              "it": "Gli risposero: «Di Cesare». E Gesù disse loro: «Rendete dunque a Cesare quello che è di Cesare, e a Dio quello che è di Dio»."
+            },
+            {
+              "v": 22,
+              "t": "他们听见就希奇，离开他走了。",
+              "it": "Ed essi, udito ciò, si stupirono e, lasciatolo, se ne andarono."
+            }
+          ]
+        }
+      ],
+      "titleIt": "Messaggio (6) · Rendete a Dio quel che è di Dio",
+      "scriptureIt": "Mt 22:15–22"
+    },
+    {
+      "id": "m7",
+      "day": "1月5号",
+      "time": "15:55 – 16:40",
+      "title": "第七堂信息 · 主要向那右边的说",
+      "scripture": "太25:31-46",
+      "speaker": "",
+      "summary": "",
+      "outline": [],
+      "questions": [],
+      "audioUrl": "",
+      "slidesUrl": "",
+      "links": [],
+      "passages": [
+        {
+          "ref": "马太福音 25:31–46",
+          "short": "25:31–46",
+          "refIt": "Matteo 25:31–46",
+          "shortIt": "25:31–46",
+          "verses": [
+            {
+              "v": 31,
+              "t": "当人子在他荣耀里，同着众天使降临的时候，要坐在他荣耀的宝座上。",
+              "it": "«Quando il Figlio dell'uomo verrà nella sua gloria con tutti gli angeli, prenderà posto sul suo trono glorioso."
+            },
+            {
+              "v": 32,
+              "t": "万民都要聚集在他面前。他要把他们分别出来，好像牧羊的分别绵羊山羊一般；",
+              "it": "E tutte le genti saranno riunite davanti a lui ed egli separerà gli uni dagli altri, come il pastore separa le pecore dai capri;"
+            },
+            {
+              "v": 33,
+              "t": "把绵羊安置在右边，山羊在左边。",
+              "it": "e metterà le pecore alla sua destra e i capri alla sinistra."
+            },
+            {
+              "v": 34,
+              "t": "于是，王要向那右边的说：‘你们这蒙我父赐福的，可来承受那创世以来为你们所预备的国。",
+              "it": "Allora il re dirà a quelli della sua destra: \"Venite, voi, i benedetti del Padre mio; ereditate il regno che vi è stato preparato fin dalla fondazione del mondo."
+            },
+            {
+              "v": 35,
+              "t": "因为我饿了，你们给我吃；渴了，你们给我喝；我作客旅，你们留我住；",
+              "it": "Perché ebbi fame e mi deste da mangiare; ebbi sete e mi deste da bere; fui straniero e mi accoglieste;"
+            },
+            {
+              "v": 36,
+              "t": "我赤身露体，你们给我穿；我病了，你们看顾我；我在监里，你们来看我。’",
+              "it": "fui nudo e mi vestiste; fui ammalato e mi visitaste; fui in prigione e veniste a trovarmi\"."
+            },
+            {
+              "v": 37,
+              "t": "义人就回答说：‘主啊，我们什么时候见你饿了，给你吃，渴了，给你喝？",
+              "it": "Allora i giusti gli risponderanno: \"Signore, quando mai ti abbiamo visto affamato e ti abbiamo dato da mangiare? O assetato e ti abbiamo dato da bere?"
+            },
+            {
+              "v": 38,
+              "t": "什么时候见你作客旅，留你住，或是赤身露体，给你穿？",
+              "it": "Quando mai ti abbiamo visto straniero e ti abbiamo accolto? O nudo e ti abbiamo vestito?"
+            },
+            {
+              "v": 39,
+              "t": "又什么时候见你病了，或是在监里，来看你呢？’",
+              "it": "Quando mai ti abbiamo visto ammalato o in prigione e siamo venuti a trovarti?\""
+            },
+            {
+              "v": 40,
+              "t": "王要回答说：‘我实在告诉你们：这些事你们既做在我这弟兄中一个最小的身上，就是做在我身上了。’",
+              "it": "E il re risponderà loro: \"In verità vi dico che in quanto lo avete fatto a uno di questi miei minimi fratelli, lo avete fatto a me\"."
+            },
+            {
+              "v": 41,
+              "t": "王又要向那左边的说：‘你们这被咒诅的人，离开我，进入那为魔鬼和他的使者所预备的永火里去！",
+              "it": "Allora dirà anche a quelli della sua sinistra: \"Andate via da me, maledetti, nel fuoco eterno, preparato per il diavolo e per i suoi angeli!"
+            },
+            {
+              "v": 42,
+              "t": "因为我饿了，你们不给我吃；渴了，你们不给我喝；",
+              "it": "Perché ebbi fame e non mi deste da mangiare; ebbi sete e non mi deste da bere;"
+            },
+            {
+              "v": 43,
+              "t": "我作客旅，你们不留我住；我赤身露体，你们不给我穿；我病了，我在监里，你们不来看顾我。’",
+              "it": "fui straniero e non mi accoglieste; nudo e non mi vestiste; malato e in prigione, e non mi visitaste\"."
+            },
+            {
+              "v": 44,
+              "t": "他们也要回答说：‘主啊，我们什么时候见你饿了，或渴了，或作客旅，或赤身露体，或病了，或在监里，不伺候你呢？’",
+              "it": "Allora anche questi risponderanno, dicendo: \"Signore, quando ti abbiamo visto aver fame, o sete, o essere straniero, o nudo, o ammalato, o in prigione, e non ti abbiamo assistito?\""
+            },
+            {
+              "v": 45,
+              "t": "王要回答说：‘我实在告诉你们：这些事你们既不做在我这弟兄中一个最小的身上，就是不做在我身上了。’",
+              "it": "Allora risponderà loro: \"In verità vi dico che in quanto non l'avete fatto a uno di questi minimi, non l'avete fatto neppure a me\"."
+            },
+            {
+              "v": 46,
+              "t": "这些人，要往永刑里去；那些义人，要往永生里去。”",
+              "it": "Questi se ne andranno a punizione eterna; ma i giusti a vita eterna»."
+            }
+          ]
+        }
+      ],
+      "titleIt": "Messaggio (7) · Il Re dirà a quelli alla sua destra",
+      "scriptureIt": "Mt 25:31–46"
+    },
+    {
+      "id": "m8",
+      "day": "1月5号",
+      "time": "20:30 – 21:30",
+      "title": "第八堂信息 · 彼此相爱的真意",
+      "scripture": "约13",
+      "speaker": "",
+      "summary": "",
+      "outline": [],
+      "questions": [],
+      "audioUrl": "",
+      "slidesUrl": "",
+      "links": [],
+      "passages": [
+        {
+          "ref": "约翰福音 第 13 章",
+          "short": "第13章",
+          "refIt": "Giovanni 13",
+          "shortIt": "Cap. 13",
+          "verses": [
+            {
+              "v": 1,
+              "t": "逾越节以前，耶稣知道自己离世归父的时候到了，他既然爱世间属自己的人，就爱他们到底。",
+              "it": "Ora prima della festa di Pasqua, Gesù, sapendo che era venuta per lui l'ora di passare da questo mondo al Padre, avendo amato i suoi che erano nel mondo, li amò sino alla fine."
+            },
+            {
+              "v": 2,
+              "t": "吃晚饭的时候，魔鬼已将卖耶稣的意思放在西门的儿子加略人犹大心里。",
+              "it": "Durante la cena, quando il diavolo aveva già messo in cuore a Giuda Iscariota, figlio di Simone, di tradirlo,"
+            },
+            {
+              "v": 3,
+              "t": "耶稣知道父已将万有交在他手里，且知道自己是从神出来的，又要归到神那里去，",
+              "it": "Gesù, sapendo che il Padre gli aveva dato tutto nelle mani e che era venuto da Dio e a Dio se ne tornava,"
+            },
+            {
+              "v": 4,
+              "t": "就离席站起来脱了衣服，拿一条手巾束腰，",
+              "it": "si alzò da tavola, depose le sue vesti e, preso un asciugatoio, se lo cinse."
+            },
+            {
+              "v": 5,
+              "t": "随后把水倒在盆里，就洗门徒的脚，并用自己所束的手巾擦干。",
+              "it": "Poi mise dell'acqua in una bacinella, e cominciò a lavare i piedi ai discepoli e ad asciugarli con l'asciugatoio del quale era cinto."
+            },
+            {
+              "v": 6,
+              "t": "挨到西门彼得，彼得对他说：“主啊，你洗我的脚吗？”",
+              "it": "Si avvicinò dunque a Simon Pietro, il quale gli disse: «Tu, Signore, lavare i piedi a me?»"
+            },
+            {
+              "v": 7,
+              "t": "耶稣回答说：“我所做的，你如今不知道，后来必明白。”",
+              "it": "Gesù gli rispose: «Tu non sai ora quello che io faccio, ma lo capirai dopo»."
+            },
+            {
+              "v": 8,
+              "t": "彼得说：“你永不可洗我的脚！”耶稣说：“我若不洗你，你就与我无分了。”",
+              "it": "Pietro gli disse: «Non mi laverai mai i piedi!» Gesù gli rispose: «Se non ti lavo, non hai parte alcuna con me»."
+            },
+            {
+              "v": 9,
+              "t": "西门彼得说：“主啊，不但我的脚，连手和头也要洗！。”",
+              "it": "E Simon Pietro: «Signore, non soltanto i piedi, ma anche le mani e il capo!»"
+            },
+            {
+              "v": 10,
+              "t": "耶稣说：“凡洗过澡的人，只要把脚一洗，全身就干净了；你们是乾净的，然而不都是乾净的。”",
+              "it": "Gesù gli disse: «Chi è lavato tutto non ha bisogno che di aver lavati i piedi, è tutto quanto puro; e voi siete puri, ma non tutti»."
+            },
+            {
+              "v": 11,
+              "t": "耶稣原知道要卖他的是谁，所以说：“你们不都是干净的。”",
+              "it": "Perché sapeva chi era colui che lo tradiva; per questo disse: «Non tutti siete puri»."
+            },
+            {
+              "v": 12,
+              "t": "耶稣洗完了他们的脚，就穿上衣服，又坐下，对他们说：“我向你们所做的，你们明白吗？",
+              "it": "Quando dunque ebbe loro lavato i piedi ed ebbe ripreso le sue vesti, si mise di nuovo a tavola, e disse loro: «Capite quello che vi ho fatto?"
+            },
+            {
+              "v": 13,
+              "t": "你们称呼我夫子，称呼我主，你们说的不错，我本来是。",
+              "it": "Voi mi chiamate Maestro e Signore; e dite bene, perché lo sono."
+            },
+            {
+              "v": 14,
+              "t": "我是你们的主，你们的夫子，尚且洗你们的脚，你们也当彼此洗脚。",
+              "it": "Se dunque io, che sono il Signore e il Maestro, vi ho lavato i piedi, anche voi dovete lavare i piedi gli uni agli altri."
+            },
+            {
+              "v": 15,
+              "t": "我给你们作了榜样，叫你们照着我向你们所做的去做。",
+              "it": "Infatti vi ho dato un esempio, affinché anche voi facciate come vi ho fatto io."
+            },
+            {
+              "v": 16,
+              "t": "我实实在在地告诉你们：仆人不能大于主人，差人也不能大于差他的人。",
+              "it": "In verità, in verità vi dico che il servo non è maggiore del suo signore, né il messaggero è maggiore di colui che lo ha mandato."
+            },
+            {
+              "v": 17,
+              "t": "你们既知道这事，若是去行就有福了。",
+              "it": "Se sapete queste cose, siete beati se le fate."
+            },
+            {
+              "v": 18,
+              "t": "我这话不是指着你们众人说的，我知道我所拣选的是谁。现在要应验经上的话，说：‘同我吃饭的人，用脚踢我。’",
+              "it": "«Non parlo di voi tutti: io conosco quelli che ho scelti; ma così è affinché sia adempiuta la Scrittura: \"Colui che mangia il mio pane, ha levato contro di me il suo calcagno\"."
+            },
+            {
+              "v": 19,
+              "t": "如今事情还没有成就，我要先告诉你们，叫你们到事情成就的时候，可以信我是基督。",
+              "it": "Ve lo dico fin d'ora, prima che accada; affinché quando sarà accaduto, voi crediate che io sono."
+            },
+            {
+              "v": 20,
+              "t": "我实实在在地告诉你们：有人接待我所差遣的，就是接待我；接待我，就是接待那差遣我的。”",
+              "it": "In verità, in verità vi dico: chi riceve colui che io avrò mandato riceve me, e chi riceve me riceve colui che mi ha mandato»."
+            },
+            {
+              "v": 21,
+              "t": "耶稣说了这话，心里忧愁，就明说：“我实实在在地告诉你们：你们中间有一个人要卖我了。”",
+              "it": "Dette queste cose, Gesù fu turbato nello spirito, e apertamente dichiarò così: «In verità, in verità vi dico che uno di voi mi tradirà»."
+            },
+            {
+              "v": 22,
+              "t": "门徒彼此对看，猜不透所说的是谁。",
+              "it": "I discepoli si guardavano l'un l'altro, non sapendo di chi parlasse."
+            },
+            {
+              "v": 23,
+              "t": "有一个门徒，是耶稣所爱的，侧身挨近耶稣的怀里。",
+              "it": "Ora, a tavola, inclinato sul petto di Gesù, stava uno dei discepoli, quello che Gesù amava."
+            },
+            {
+              "v": 24,
+              "t": "西门彼得点头对他说：“你告诉我们，主是指着谁说的。”",
+              "it": "Simon Pietro gli fece cenno di domandare chi fosse colui del quale parlava."
+            },
+            {
+              "v": 25,
+              "t": "那门徒便就势靠着耶稣的胸膛，问他说：“主啊，是谁呢？”",
+              "it": "Egli, chinatosi così sul petto di Gesù, gli domandò: «Signore, chi è?»"
+            },
+            {
+              "v": 26,
+              "t": "耶稣回答说：“我蘸一点饼给谁，就是谁。”耶稣就蘸了一点饼，递给加略人西门的儿子犹大。",
+              "it": "Gesù rispose: «È quello al quale darò il boccone dopo averlo intinto». E, intinto il boccone, lo diede a Giuda, figlio di Simone Iscariota."
+            },
+            {
+              "v": 27,
+              "t": "他吃了以后，撒但就入了他的心。耶稣便对他说：“你所做的，快做吧！”",
+              "it": "Allora, dopo il boccone, Satana entrò in lui. Per cui Gesù gli disse: «Quel che fai, fallo presto»."
+            },
+            {
+              "v": 28,
+              "t": "同席的人，没有一个知道是为什么对他说这话。",
+              "it": "Ma nessuno dei commensali comprese perché gli avesse detto così."
+            },
+            {
+              "v": 29,
+              "t": "有人因犹大带着钱囊，以为耶稣是对他说：“你去买我们过节所应用的东西”，或是叫他拿什么周济穷人。",
+              "it": "Difatti alcuni pensavano che, siccome Giuda teneva la borsa, Gesù gli avesse detto: «Compra quel che ci occorre per la festa»; oppure che desse qualcosa ai poveri."
+            },
+            {
+              "v": 30,
+              "t": "犹大受了那点饼，立刻就出去。那时候是夜间了。",
+              "it": "Egli dunque, preso il boccone, uscì subito; ed era notte."
+            },
+            {
+              "v": 31,
+              "t": "他既出去，耶稣就说：“如今人子得了荣耀，神在人子身上也得了荣耀。",
+              "it": "Quando egli fu uscito, Gesù disse: «Ora il Figlio dell'uomo è glorificato e Dio è glorificato in lui."
+            },
+            {
+              "v": 32,
+              "t": "神要因自己荣耀人子，并且要快快地荣耀他。",
+              "it": "Se Dio è glorificato in lui, Dio lo glorificherà anche in se stesso, e lo glorificherà presto."
+            },
+            {
+              "v": 33,
+              "t": "小子们，我还有不多的时候与你们同在，后来你们要找我，但我所去的地方你们不能到。这话我曾对犹太人说过，如今也照样对你们说。",
+              "it": "Figlioli, è per poco che sono ancora con voi. Voi mi cercherete; e, come ho detto ai Giudei: \"Dove vado io, voi non potete venire\", così lo dico ora a voi."
+            },
+            {
+              "v": 34,
+              "t": "我赐给你们一条新命令，乃是叫你们彼此相爱；我怎样爱你们，你们也要怎样相爱。",
+              "it": "Io vi do un nuovo comandamento: che vi amiate gli uni gli altri. Come io vi ho amati, anche voi amatevi gli uni gli altri."
+            },
+            {
+              "v": 35,
+              "t": "你们若有彼此相爱的心，众人因此就认出你们是我的门徒了。”",
+              "it": "Da questo conosceranno tutti che siete miei discepoli: se avete amore gli uni per gli altri»."
+            },
+            {
+              "v": 36,
+              "t": "西门彼得问耶稣说：“主往哪里去？”耶稣回答说：“我所去的地方，你现在不能跟我去，后来却要跟我去。”",
+              "it": "Simon Pietro gli domandò: «Signore, dove vai?» Gesù gli rispose: «Dove vado io non puoi seguirmi per ora, ma mi seguirai più tardi»."
+            },
+            {
+              "v": 37,
+              "t": "彼得说：“主啊，我为什么现在不能跟你去？我愿意为你舍命。”",
+              "it": "Pietro gli disse: «Signore, perché non posso seguirti ora? Darò la mia vita per te!»"
+            },
+            {
+              "v": 38,
+              "t": "耶稣说：“你愿意为我舍命吗？我实实在在地告诉你：鸡叫以先，你要三次不认我。",
+              "it": "Gesù rispose: «Darai la tua vita per me? In verità, in verità ti dico che il gallo non canterà prima che tu non mi abbia rinnegato tre volte»."
+            }
+          ]
+        }
+      ],
+      "titleIt": "Messaggio (8) · Il vero senso dell'amarci gli uni gli altri",
+      "scriptureIt": "Gv 13"
+    },
+    {
+      "id": "m9",
+      "day": "1月6号",
+      "time": "10:10 – 10:55",
+      "title": "第九堂信息 · 大卫的勇士",
+      "scripture": "代上11:10-47",
+      "speaker": "",
+      "summary": "",
+      "outline": [],
+      "questions": [],
+      "audioUrl": "",
+      "slidesUrl": "",
+      "links": [],
+      "passages": [
+        {
+          "ref": "历代志上 11:10–47",
+          "short": "11:10–47",
+          "refIt": "1 Cronache 11:10–47",
+          "shortIt": "11:10–47",
+          "verses": [
+            {
+              "v": 10,
+              "t": "以下记录跟随大卫勇士的首领，就是奋勇帮助他得国、照着耶和华吩咐以色列人的话、与以色列人一同立他作王的。",
+              "it": "Questi sono i capi dei valorosi guerrieri che furono al servizio di Davide e che lo aiutarono con tutto Israele ad assicurare il suo dominio per stabilirlo re, secondo la parola del SIGNORE riguardo a Israele."
+            },
+            {
+              "v": 11,
+              "t": "大卫勇士的数目记在下面：哈革摩尼的儿子雅朔班，他是军长的统领，一时举枪杀了三百人。",
+              "it": "Questa è la lista dei valorosi guerrieri che furono al servizio di Davide: Iasobeam, figlio di un Acmonita, capo dei principali ufficiali; egli impugnò la lancia contro trecento uomini, che uccise in un solo scontro."
+            },
+            {
+              "v": 12,
+              "t": "其次是亚合人朵多的儿子以利亚撒，他是三个勇士里的一个。",
+              "it": "Dopo di lui veniva Eleazar, figlio di Dodo, l'Aoita, uno dei tre valorosi guerrieri."
+            },
+            {
+              "v": 13,
+              "t": "他从前与大卫在巴斯达闵，非利士人聚集要打仗，那里有一块长满大麦的田，众民就在非利士人面前逃跑。",
+              "it": "Egli era con Davide a Pass-Dammim, dove i Filistei si erano radunati per combattere. C'era in quel luogo un campo pieno d'orzo; e il popolo fuggiva davanti ai Filistei."
+            },
+            {
+              "v": 14,
+              "t": "这勇士便站在那田间，击杀非利士人，救护了那田。耶和华使以色列人大获全胜。",
+              "it": "Ma quelli si piantarono in mezzo al campo, lo difesero e sconfissero i Filistei; e il SIGNORE diede una grande vittoria."
+            },
+            {
+              "v": 15,
+              "t": "三十个勇士中的三个人下到磐石那里，进了亚杜兰洞见大卫，非利士的军队在利乏音谷安营。",
+              "it": "Tre dei trenta capi scesero sulla roccia, presso Davide, nella spelonca di Adullam, mentre l'esercito dei Filistei era accampato nella valle di Refaim."
+            },
+            {
+              "v": 16,
+              "t": "那时大卫在山寨，非利士人的防营在伯利恒。",
+              "it": "Davide era allora nella fortezza, e c'era una postazione di Filistei a Betlemme."
+            },
+            {
+              "v": 17,
+              "t": "大卫渴想说：“甚愿有人将伯利恒城门旁井里的水打来给我喝！”",
+              "it": "Davide ebbe un desiderio e disse: «Oh, se qualcuno mi desse da bere dell'acqua del pozzo che è vicino alla porta di Betlemme!»"
+            },
+            {
+              "v": 18,
+              "t": "这三个勇士就闯过非利士人的营盘，从伯利恒城门旁的井里打水，拿来奉给大卫。他却不肯喝，将水奠在耶和华面前，",
+              "it": "Quei tre si aprirono un varco attraverso il campo filisteo, attinsero dell'acqua dal pozzo di Betlemme, vicino alla porta, e, presala con sé, la offrirono a Davide; il quale però non volle berne, ma la sparse davanti al SIGNORE,"
+            },
+            {
+              "v": 19,
+              "t": "说：“我的神啊，这三个人冒死去打水，这水好像他们的血一般，我断不敢喝！”如此，大卫不肯喝。这是三个勇士所做的事。",
+              "it": "dicendo: «Mi guardi Dio dal fare una tal cosa! Dovrei bere il sangue di questi uomini, che sono andati là a rischio della loro vita? Perché l'hanno portata a rischio della loro vita». E non la volle bere. Questo fecero quei tre prodi."
+            },
+            {
+              "v": 20,
+              "t": "约押的兄弟亚比筛，是这三个勇士的首领。他举枪杀了三百人，就在三个勇士里得了名。",
+              "it": "Abisai, fratello di Ioab, fu il capo di altri tre. Egli impugnò la lancia contro trecento uomini e li uccise; e fu famoso fra i tre."
+            },
+            {
+              "v": 21,
+              "t": "他在这三个勇士里是最尊贵的，所以作他们的首领，只是不及前三个勇士。",
+              "it": "Fu il più illustre dei tre della seconda serie, e fu fatto loro capo; tuttavia non giunse a eguagliare i primi tre."
+            },
+            {
+              "v": 22,
+              "t": "有甲薛勇士耶何耶大的儿子比拿雅行过大能的事：他杀了摩押人亚利伊勒的两个儿子，又在下雪的时候，下坑里去杀了一个狮子，",
+              "it": "Poi veniva Benaia, figlio di Ieoiada, figlio di un uomo di Cabseel, valoroso e celebre per le sue prodezze. Egli uccise i due grandi eroi di Moab. Discese anche in mezzo a una cisterna, dove uccise un leone, un giorno di neve."
+            },
+            {
+              "v": 23,
+              "t": "又杀了一个埃及人；埃及人身高五肘，手里拿着枪，枪杆粗如织布的机轴；比拿雅只拿着棍子下去，从埃及人手里夺过枪来，用那枪将他刺死。",
+              "it": "Uccise pure un Egiziano di statura enorme, alto cinque cubiti, che teneva in mano una lancia grossa come un subbio da tessitore; ma Benaia gli scese contro con un bastone, strappò di mano all'Egiziano la lancia e se ne servì per ucciderlo."
+            },
+            {
+              "v": 24,
+              "t": "这是耶何耶大的儿子比拿雅所行的事，就在三个勇士里得了名。",
+              "it": "Questo fece Benaia, figlio di Ieoiada; e fu famoso fra i tre prodi."
+            },
+            {
+              "v": 25,
+              "t": "他比那三十个勇士都尊贵，只是不及前三个勇士。大卫立他作护卫长。",
+              "it": "Fu il più illustre dei trenta; tuttavia non giunse a eguagliare i primi tre. E Davide lo ammise nel suo consiglio."
+            },
+            {
+              "v": 26,
+              "t": "军中的勇士有约押的兄弟亚撒黑，伯利恒人朵多的儿子伊勒哈难，",
+              "it": "Poi c'erano questi uomini, forti e valorosi: Asael, fratello di Ioab; Elcanan, figlio di Dodo, da Betlemme;"
+            },
+            {
+              "v": 27,
+              "t": "哈律人沙玛，比伦人希利斯，",
+              "it": "Sammot da Aror; Cheles da Palon;"
+            },
+            {
+              "v": 28,
+              "t": "提哥亚人益吉的儿子以拉，亚拿突人亚比以谢，",
+              "it": "Ira, figlio di Icches, da Tecòa; Abiezer da Anatot;"
+            },
+            {
+              "v": 29,
+              "t": "户沙人西比该，亚合人以来，",
+              "it": "Sibbecai da Cusa; Ilai da Aoa;"
+            },
+            {
+              "v": 30,
+              "t": "尼陀法人玛哈莱，尼陀法人巴拿的儿子希立，",
+              "it": "Maarai da Netofa; Cheled, figlio di Baana, da Netofa;"
+            },
+            {
+              "v": 31,
+              "t": "便雅悯族基比亚人利拜的儿子以太，比拉顿人比拿雅，",
+              "it": "Itai, figlio di Ribai, da Ghibea dei figli di Beniamino; Benaia da Piraton;"
+            },
+            {
+              "v": 32,
+              "t": "迦实溪人户莱，亚拉巴人亚比，",
+              "it": "Curai da Nacale-Gaas; Abiel da Arbat;"
+            },
+            {
+              "v": 33,
+              "t": "巴路米人押斯玛弗，沙本人以利雅哈巴，",
+              "it": "Azmavet da Baarum; Eliaba da Saalbon;"
+            },
+            {
+              "v": 34,
+              "t": "基孙人哈深的众子，哈拉人沙基的儿子约拿单，",
+              "it": "Bene-Asem da Ghizon; Ionatan, figlio di Saghè, da Arar;"
+            },
+            {
+              "v": 35,
+              "t": "哈拉人沙甲的儿子亚希暗，吾珥的儿子以利法勒，",
+              "it": "Achiam, figlio di Sacar, da Arar; Elifal, figlio di Ur;"
+            },
+            {
+              "v": 36,
+              "t": "米基拉人希弗，比伦人亚希雅，",
+              "it": "Chefer da Mechera; Achia da Palon;"
+            },
+            {
+              "v": 37,
+              "t": "迦密人希斯罗，伊斯拜的儿子拿莱，",
+              "it": "Esro da Carmel; Naarai, figlio di Ezbai;"
+            },
+            {
+              "v": 38,
+              "t": "拿单的兄弟约珥，哈基利的儿子弥伯哈，",
+              "it": "Ioel, fratello di Natan; Mibar, figlio di Agri;"
+            },
+            {
+              "v": 39,
+              "t": "亚扪人洗勒，比录人拿哈莱（拿哈莱是给洗鲁雅的儿子约押拿兵器的），",
+              "it": "Selec, l'Ammonita; Naarai da Berot, scudiero di Ioab figlio di Seruia;"
+            },
+            {
+              "v": 40,
+              "t": "以帖人以拉，以帖人迦立，",
+              "it": "Ira da Ieter; Gareb da Ieter;"
+            },
+            {
+              "v": 41,
+              "t": "赫人乌利亚，亚莱的儿子撒拔，",
+              "it": "Uria l'Ittita; Zabad figlio di Alai;"
+            },
+            {
+              "v": 42,
+              "t": "流便人示撒的儿子亚第拿（他是流便支派中的一个族长，率领三十人），",
+              "it": "Adina, figlio di Siza, il Rubenita, capo dei Rubeniti, e altri trenta con lui;"
+            },
+            {
+              "v": 43,
+              "t": "玛迦的儿子哈难，弥特尼人约沙法，",
+              "it": "Canan, figlio di Maaca; Iosafat da Mitni;"
+            },
+            {
+              "v": 44,
+              "t": "亚施他拉人乌西亚，亚罗珥人何坦的儿子沙玛，耶利，",
+              "it": "Uzzia da Astarot; Sama e Ieiel, figli di Otam, da Aroer;"
+            },
+            {
+              "v": 45,
+              "t": "提洗人申利的儿子耶叠和他的兄弟约哈，",
+              "it": "Iediael, figlio di Simri; Ioa, suo fratello, il Tisita;"
+            },
+            {
+              "v": 46,
+              "t": "玛哈未人以利业，伊利拿安的儿子耶利拜、约沙未雅，摩押人伊特玛、",
+              "it": "Eliel da Maavim, Ieribai e Iosavia, figli di Elnaam; Itma, il Moabita;"
+            },
+            {
+              "v": 47,
+              "t": "以利业、俄备得并米琐八人雅西业。",
+              "it": "Eliel, Obed e Iaasiel, il Mesobaita."
+            }
+          ]
+        }
+      ],
+      "titleIt": "Messaggio (9) · I prodi di Davide",
+      "scriptureIt": "1Cr 11:10–47"
+    },
+    {
+      "id": "m10",
+      "day": "1月6号",
+      "time": "11:05 – 11:50",
+      "title": "第十堂信息 · 苦难中的荣耀",
+      "scripture": "约1",
+      "speaker": "",
+      "summary": "",
+      "outline": [],
+      "questions": [],
+      "audioUrl": "",
+      "slidesUrl": "",
+      "links": [],
+      "passages": [
+        {
+          "ref": "约翰福音 第 1 章",
+          "short": "第1章",
+          "refIt": "Giovanni 1",
+          "shortIt": "Cap. 1",
+          "verses": [
+            {
+              "v": 1,
+              "t": "太初有道，道与神同在，道就是神。",
+              "it": "Nel principio era la Parola, la Parola era con Dio, e la Parola era Dio."
+            },
+            {
+              "v": 2,
+              "t": "这道太初与神同在。",
+              "it": "Essa era nel principio con Dio."
+            },
+            {
+              "v": 3,
+              "t": "万物是藉着他造的；凡被造的，没有一样不是藉着他造的。",
+              "it": "Ogni cosa è stata fatta per mezzo di lei, e senza di lei neppure una delle cose fatte è stata fatta."
+            },
+            {
+              "v": 4,
+              "t": "生命在他里头，这生命就是人的光。",
+              "it": "In lei era la vita, e la vita era la luce degli uomini."
+            },
+            {
+              "v": 5,
+              "t": "光照在黑暗里，黑暗却不接受光。",
+              "it": "La luce splende nelle tenebre, e le tenebre non l'hanno sopraffatta."
+            },
+            {
+              "v": 6,
+              "t": "有一个人，是从神那里差来的，名叫约翰。",
+              "it": "Vi fu un uomo mandato da Dio, il cui nome era Giovanni;"
+            },
+            {
+              "v": 7,
+              "t": "这人来，为要作见证，就是为光作见证，叫众人因他可以信。",
+              "it": "egli venne come testimone per rendere testimonianza alla luce, affinché tutti credessero per mezzo di lui."
+            },
+            {
+              "v": 8,
+              "t": "他不是那光，乃是要为光作见证。",
+              "it": "Egli stesso non era la luce, ma venne per rendere testimonianza alla luce."
+            },
+            {
+              "v": 9,
+              "t": "那光是真光，照亮一切生在世上的人。",
+              "it": "La vera luce che illumina ogni uomo stava venendo nel mondo."
+            },
+            {
+              "v": 10,
+              "t": "他在世界，世界也是藉着他造的，世界却不认识他。",
+              "it": "Egli era nel mondo, e il mondo fu fatto per mezzo di lui, ma il mondo non l'ha conosciuto."
+            },
+            {
+              "v": 11,
+              "t": "他到自己的地方来，自己的人倒不接待他。",
+              "it": "È venuto in casa sua, e i suoi non l'hanno ricevuto;"
+            },
+            {
+              "v": 12,
+              "t": "凡接待他的，就是信他名的人，他就赐他们权柄，作神的儿女。",
+              "it": "ma a tutti quelli che l'hanno ricevuto egli ha dato il diritto di diventare figli di Dio, a quelli cioè che credono nel suo nome,"
+            },
+            {
+              "v": 13,
+              "t": "这等人不是从血气生的，不是从情欲生的，也不是从人意生的，乃是从神生的。",
+              "it": "i quali non sono nati da sangue, né da volontà di carne, né da volontà d'uomo, ma sono nati da Dio."
+            },
+            {
+              "v": 14,
+              "t": "道成了肉身，住在我们中间，充充满满地有恩典，有真理。我们也见过他的荣光，正是父独生子的荣光。",
+              "it": "E la Parola è diventata carne e ha abitato per un tempo fra di noi, piena di grazia e di verità; e noi abbiamo contemplato la sua gloria, gloria come di unigenito dal Padre."
+            },
+            {
+              "v": 15,
+              "t": "约翰为他作见证，喊着说：“这就是我曾说：‘那在我以后来的，反成了在我以前的，因他本来在我以前。’”",
+              "it": "Giovanni gli ha reso testimonianza, esclamando: «Era di lui che io dicevo: \"Colui che viene dopo di me mi ha preceduto, perché era prima di me."
+            },
+            {
+              "v": 16,
+              "t": "从他丰满的恩典里，我们都领受了，而且恩上加恩。",
+              "it": "Infatti dalla sua pienezza noi tutti abbiamo ricevuto grazia su grazia\"»."
+            },
+            {
+              "v": 17,
+              "t": "律法本是藉着摩西传的，恩典和真理都是由耶稣基督来的。",
+              "it": "Poiché la legge è stata data per mezzo di Mosè; la grazia e la verità sono venute per mezzo di Gesù Cristo."
+            },
+            {
+              "v": 18,
+              "t": "从来没有人看见神，只有在父怀里的独生子将他表明出来。",
+              "it": "Nessuno ha mai visto Dio; l'unigenito Dio, che è nel seno del Padre, è quello che l'ha fatto conoscere."
+            },
+            {
+              "v": 19,
+              "t": "约翰所作的见证记在下面：犹太人从耶路撒冷差祭司和利未人到约翰那里，问他说：“你是谁？”",
+              "it": "Questa è la testimonianza di Giovanni, quando i Giudei mandarono da Gerusalemme dei sacerdoti e dei Leviti per domandargli: «Tu chi sei?»"
+            },
+            {
+              "v": 20,
+              "t": "他就明说，并不隐瞒；明说：“我不是基督。”",
+              "it": "Egli confessò e non negò; confessò dicendo: «Io non sono il Cristo»."
+            },
+            {
+              "v": 21,
+              "t": "他们又问他说：“这样，你是谁呢？是以利亚吗？”他说：“我不是。”“是那先知吗？”他回答说：“不是。”",
+              "it": "Essi gli domandarono: «Chi sei dunque? Sei Elia?» Egli rispose: «Non lo sono». «Sei tu il profeta?» Egli rispose: «No»."
+            },
+            {
+              "v": 22,
+              "t": "于是他们说：“你到底是谁？叫我们好回覆差我们来的人。你自己说，你是谁？”",
+              "it": "Essi dunque gli dissero: «Chi sei? affinché diamo una risposta a quelli che ci hanno mandati. Che dici di te stesso?»"
+            },
+            {
+              "v": 23,
+              "t": "他说：“我就是那在旷野有人声喊着说：‘修直主的道路’，正如先知以赛亚所说的。”",
+              "it": "Egli disse: «Io sono la voce di uno che grida nel deserto: \"Raddrizzate la via del Signore\", come ha detto il profeta Isaia»."
+            },
+            {
+              "v": 24,
+              "t": "那些人是法利赛人差来的（或作“那差来的是法利赛人”）。",
+              "it": "Essi erano stati mandati da parte dei farisei."
+            },
+            {
+              "v": 25,
+              "t": "他们就问他说：“你既不是基督，不是以利亚，也不是那先知，为什么施洗呢？”",
+              "it": "Lo interrogarono e gli dissero: «Perché dunque battezzi, se tu non sei il Cristo, né Elia, né il profeta?»"
+            },
+            {
+              "v": 26,
+              "t": "约翰回答说：“我是用水施洗，但有一位站在你们中间，是你们不认识的，",
+              "it": "Giovanni rispose loro, dicendo: «Io battezzo in acqua; in mezzo a voi è presente uno che voi non conoscete,"
+            },
+            {
+              "v": 27,
+              "t": "就是那在我以后来的，我给他解鞋带也不配。”",
+              "it": "colui che viene dopo di me, al quale io non sono degno di sciogliere il legaccio dei calzari!»"
+            },
+            {
+              "v": 28,
+              "t": "这是在约旦河外伯大尼（有古卷作“伯大巴喇”），约翰施洗的地方作的见证。",
+              "it": "Queste cose avvennero in Betania di là dal Giordano, dove Giovanni stava battezzando."
+            },
+            {
+              "v": 29,
+              "t": "次日，约翰看见耶稣来到他那里，就说：“看哪，神的羔羊，除去（或作“背负”）世人罪孽的。",
+              "it": "Il giorno seguente Giovanni vide Gesù che veniva verso di lui e disse: «Ecco l'Agnello di Dio, che toglie il peccato del mondo!"
+            },
+            {
+              "v": 30,
+              "t": "这就是我曾说‘有一位在我以后来，反成了在我以前的，因他本来在我以前。’",
+              "it": "Questi è colui del quale dicevo: \"Dopo di me viene un uomo che mi ha preceduto, perché egli era prima di me\"."
+            },
+            {
+              "v": 31,
+              "t": "我先前不认识他，如今我来用水施洗，为要叫他显明给以色列人。”",
+              "it": "Io non lo conoscevo; ma appunto perché egli sia manifestato a Israele, io sono venuto a battezzare in acqua»."
+            },
+            {
+              "v": 32,
+              "t": "约翰又作见证说：“我曾看见圣灵仿佛鸽子从天降下，住在他的身上。",
+              "it": "Giovanni rese testimonianza, dicendo: «Ho visto lo Spirito scendere dal cielo come una colomba e fermarsi su di lui."
+            },
+            {
+              "v": 33,
+              "t": "我先前不认识他，只是那差我来用水施洗的，对我说：‘你看见圣灵降下来，住在谁的身上，谁就是用圣灵施洗的。’",
+              "it": "Io non lo conoscevo, ma colui che mi ha mandato a battezzare in acqua mi ha detto: \"Colui sul quale vedrai lo Spirito scendere e fermarsi, è quello che battezza con lo Spirito Santo\"."
+            },
+            {
+              "v": 34,
+              "t": "我看见了，就证明这是神的儿子。”",
+              "it": "E io ho veduto e ho attestato che questi è il Figlio di Dio»."
+            },
+            {
+              "v": 35,
+              "t": "再次日，约翰同两个门徒站在那里。",
+              "it": "Il giorno seguente Giovanni era di nuovo là con due dei suoi discepoli;"
+            },
+            {
+              "v": 36,
+              "t": "他见耶稣行走，就说：“看哪，这是神的羔羊!”",
+              "it": "e fissando lo sguardo su Gesù, che passava, disse: «Ecco l'Agnello di Dio!»"
+            },
+            {
+              "v": 37,
+              "t": "两个门徒听见他的话，就跟从了耶稣。",
+              "it": "I suoi due discepoli, avendolo udito parlare, seguirono Gesù."
+            },
+            {
+              "v": 38,
+              "t": "耶稣转过身来，看见他们跟着，就问他们说：“你们要什么？”他们说：“拉比（“拉比”翻出来就是“夫子”），在哪里住？”",
+              "it": "Gesù, voltatosi, e osservando che lo seguivano, domandò loro: «Che cercate?» Ed essi gli dissero: «Rabbì (che tradotto vuol dire \"Maestro\"), dove abiti?»"
+            },
+            {
+              "v": 39,
+              "t": "耶稣说：“你们来看。”他们就去看他在哪里住，这一天便与他同住。那时约有申正了。",
+              "it": "Egli rispose loro: «Venite e vedrete». Essi dunque andarono, videro dove abitava e stettero con lui quel giorno. Era circa la decima ora."
+            },
+            {
+              "v": 40,
+              "t": "听见约翰的话，跟从耶稣的那两个人，一个是西门彼得的兄弟安得烈。",
+              "it": "I primi discepoli Andrea, fratello di Simon Pietro, era uno dei due che avevano udito Giovanni e avevano seguito Gesù."
+            },
+            {
+              "v": 41,
+              "t": "他先找着自己的哥哥西门，对他说：“我们遇见弥赛亚了（“弥赛亚”翻出来就是“基督”）！”",
+              "it": "Egli per primo trovò suo fratello Simone e gli disse: «Abbiamo trovato il Messia» (che tradotto vuol dire «Cristo»);"
+            },
+            {
+              "v": 42,
+              "t": "于是领他去见耶稣。耶稣看着他说：“你是约翰的儿子西门（“约翰”马太16章17节称“约拿”），你要称为矶法（“矶法”翻出来就是“彼得”）。”",
+              "it": "e lo condusse da Gesù. Gesù lo guardò e disse: «Tu sei Simone, il figlio di Giovanni; tu sarai chiamato Cefa» (che si traduce «Pietro»)."
+            },
+            {
+              "v": 43,
+              "t": "又次日，耶稣想要往加利利去，遇见腓力，就对他说：“来，跟从我吧!”",
+              "it": "Il giorno seguente, Gesù volle partire per la Galilea; trovò Filippo e gli disse: «Seguimi»."
+            },
+            {
+              "v": 44,
+              "t": "这腓力是伯赛大人，和安得烈、彼得同城。",
+              "it": "Filippo era di Betsàida, della città di Andrea e di Pietro."
+            },
+            {
+              "v": 45,
+              "t": "腓力找着拿但业，对他说：“摩西在律法上所写的和众先知所记的那一位，我们遇见了，就是约瑟的儿子拿撒勒人耶稣。”",
+              "it": "Filippo trovò Natanaele e gli disse: «Abbiamo trovato colui del quale hanno scritto Mosè nella legge e i profeti: Gesù da Nazaret, figlio di Giuseppe»."
+            },
+            {
+              "v": 46,
+              "t": "拿但业对他说：“拿撒勒还能出什么好的吗？”腓力说：“你来看！”",
+              "it": "Natanaele gli disse: «Può forse venire qualcosa di buono da Nazaret?» Filippo gli rispose: «Vieni a vedere»."
+            },
+            {
+              "v": 47,
+              "t": "耶稣看见拿但业来，就指着他说：“看哪，这是个真以色列人，他心里是没有诡诈的。”",
+              "it": "Gesù vide Natanaele che gli veniva incontro e disse di lui: «Ecco un vero Israelita in cui non c'è falsità»."
+            },
+            {
+              "v": 48,
+              "t": "拿但业对耶稣说：“你从哪里知道我呢？”耶稣回答说：“腓力还没有招呼你，你在无花果树底下，我就看见你了。”",
+              "it": "Natanaele gli chiese: «Da che cosa mi conosci?» Gesù gli rispose: «Prima che Filippo ti chiamasse, quando eri sotto il fico, io ti ho visto»."
+            },
+            {
+              "v": 49,
+              "t": "拿但业说：“拉比，你是神的儿子，你是以色列的王！”",
+              "it": "Natanaele gli rispose: «Rabbì, tu sei il Figlio di Dio, tu sei il re d'Israele»."
+            },
+            {
+              "v": 50,
+              "t": "耶稣对他说：“因为我说在无花果树底下看见你，你就信吗？你将要看见比这更大的事。”",
+              "it": "Gesù rispose e gli disse: «Perché ti ho detto che ti avevo visto sotto il fico, tu credi? Tu vedrai cose maggiori di queste»."
+            },
+            {
+              "v": 51,
+              "t": "又说：“我实实在在的告诉你们，你们将要看见天开了，神的使者上去下来在人子身上。”",
+              "it": "Poi gli disse: «In verità, in verità vi dico che vedrete il cielo aperto e gli angeli di Dio salire e scendere sul Figlio dell'uomo»."
+            }
+          ]
+        }
+      ],
+      "titleIt": "Messaggio (10) · La gloria nella sofferenza",
+      "scriptureIt": "Gv 1"
+    }
   ],
   "groupGuidesTitle": "小组灵修与分享指引",
+  "groupGuidesTitleIt": "Gruppi",
   "groupGuides": [
-    { "id": "sg1", "day": "1月4号", "time": "17:00 – 19:00", "title": "第一天下午 · 小组分享", "scripture": "", "intro": "", "questions": [], "prayer": "", "links": [] },
-    { "id": "sg2", "day": "1月4号", "time": "21:30 – 22:00", "title": "第一天晚间 · 小组分享", "scripture": "", "intro": "", "questions": [], "prayer": "", "links": [] },
-    { "id": "sg3", "day": "1月5号", "time": "08:30 – 09:30", "title": "第二天清晨 · 小组灵修", "scripture": "", "intro": "", "questions": [], "prayer": "", "links": [] },
-    { "id": "sg4", "day": "1月5号", "time": "16:50 – 19:00", "title": "第二天下午 · 小组分享", "scripture": "", "intro": "", "questions": [], "prayer": "", "links": [] },
-    { "id": "sg5", "day": "1月5号", "time": "21:30 – 22:00", "title": "第二天晚间 · 小组分享", "scripture": "", "intro": "", "questions": [], "prayer": "", "links": [] },
-    { "id": "sg6", "day": "1月6号", "time": "08:30 – 09:30", "title": "第三天清晨 · 小组灵修", "scripture": "", "intro": "", "questions": [], "prayer": "", "links": [] },
-    { "id": "sg7", "day": "1月6号", "time": "11:50 – 12:30", "title": "第三天上午 · 小组分享", "scripture": "", "intro": "", "questions": [], "prayer": "", "links": [] }
+    {
+      "id": "sg1",
+      "day": "1月4号",
+      "time": "17:00 – 19:00",
+      "title": "第一天下午 · 小组分享",
+      "scripture": "",
+      "intro": "",
+      "questions": [],
+      "prayer": "",
+      "links": [],
+      "titleIt": "Giorno 1 Pomeriggio · Condivisione di gruppo"
+    },
+    {
+      "id": "sg2",
+      "day": "1月4号",
+      "time": "21:30 – 22:00",
+      "title": "第一天晚间 · 小组分享",
+      "scripture": "",
+      "intro": "",
+      "questions": [],
+      "prayer": "",
+      "links": [],
+      "titleIt": "Giorno 1 Sera · Condivisione di gruppo"
+    },
+    {
+      "id": "sg3",
+      "day": "1月5号",
+      "time": "08:30 – 09:30",
+      "title": "第二天清晨 · 小组灵修",
+      "scripture": "",
+      "intro": "",
+      "questions": [],
+      "prayer": "",
+      "links": [],
+      "titleIt": "Giorno 2 Mattina · Meditazione di gruppo"
+    },
+    {
+      "id": "sg4",
+      "day": "1月5号",
+      "time": "16:50 – 19:00",
+      "title": "第二天下午 · 小组分享",
+      "scripture": "",
+      "intro": "",
+      "questions": [],
+      "prayer": "",
+      "links": [],
+      "titleIt": "Giorno 2 Pomeriggio · Condivisione di gruppo"
+    },
+    {
+      "id": "sg5",
+      "day": "1月5号",
+      "time": "21:30 – 22:00",
+      "title": "第二天晚间 · 小组分享",
+      "scripture": "",
+      "intro": "",
+      "questions": [],
+      "prayer": "",
+      "links": [],
+      "titleIt": "Giorno 2 Sera · Condivisione di gruppo"
+    },
+    {
+      "id": "sg6",
+      "day": "1月6号",
+      "time": "08:30 – 09:30",
+      "title": "第三天清晨 · 小组灵修",
+      "scripture": "",
+      "intro": "",
+      "questions": [],
+      "prayer": "",
+      "links": [],
+      "titleIt": "Giorno 3 Mattina · Meditazione di gruppo"
+    },
+    {
+      "id": "sg7",
+      "day": "1月6号",
+      "time": "11:50 – 12:30",
+      "title": "第三天上午 · 小组分享",
+      "scripture": "",
+      "intro": "",
+      "questions": [],
+      "prayer": "",
+      "links": [],
+      "titleIt": "Giorno 3 Mattina · Condivisione di gruppo"
+    }
   ],
   "groupsTitle": "营会分组名单",
+  "groupsTitleIt": "Divisione Gruppi",
   "groups": [
     {
       "id": "g1",

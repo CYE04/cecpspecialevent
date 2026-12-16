@@ -1057,6 +1057,7 @@ ${toneCss}
 }
 .we-page h1.we-mast-title{font-family:var(--we-serif);font-weight:600;font-size:clamp(26px,4.8vw,36px);line-height:1.18;letter-spacing:.02em;color:var(--we-ink);margin:0 0 6px}
 .we-page p.we-mast-sub{font-family:var(--we-serif);font-size:clamp(16px,3.2vw,20px);color:var(--we-accent-text);margin:0 0 14px;line-height:1.45;font-weight:500}
+.we-page p.we-mast-it{font-size:12.5px;color:var(--we-ink3);margin:-8px 0 12px;line-height:1.45}
 .we-mast-meta{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-family:var(--we-mono);font-size:12px;color:var(--we-ink2);letter-spacing:.01em}
 .we-mast-pill{
   display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;
@@ -1094,7 +1095,9 @@ html.dark .we-sch{
 .we-sch-head:focus-visible{outline:2px solid var(--we-accent);outline-offset:-2px;border-radius:10px}
 .we-sch-dot{width:8px;height:8px;border-radius:50%;flex:0 0 auto;background:var(--we-accent)}
 .we-groups .we-sch-dot{background:var(--t-bo)}
-.we-sch-title{font-family:var(--we-serif);font-size:17px;color:var(--we-ink);flex:1;min-width:0}
+.we-sch-title-wrap{display:flex;flex-direction:column;gap:1px;flex:1;min-width:0}
+.we-sch-title{font-family:var(--we-serif);font-size:17px;color:var(--we-ink);line-height:1.3}
+.we-sch-sub-it{font-size:11px;color:var(--we-ink3);line-height:1.25;font-weight:400}
 .we-sch-times{font-family:var(--we-mono);font-size:12px;color:var(--we-ink2);white-space:nowrap}
 .we-sch-arrow{
   width:24px;height:24px;border-radius:999px;display:inline-grid;place-items:center;
@@ -1355,6 +1358,7 @@ html.dark .we-mem-lead-tag{background:rgba(244,63,94,.24);color:#FECDD3}
 .we-study-card.is-group-guide .we-study-kind{background:var(--t-other-soft);color:var(--t-other-ink)}
 .we-study-meta{font-family:var(--we-mono);font-size:11px;color:var(--we-ink3)}
 .we-study-card-title{font-family:var(--we-serif);font-size:15.5px;font-weight:700;line-height:1.38;color:var(--we-ink)}
+.we-study-card-it{font-size:11.5px;color:var(--we-ink3);line-height:1.35;margin-top:-2px}
 .we-study-excerpt{
   font-size:12.5px;color:var(--we-ink2);line-height:1.5;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
@@ -1395,6 +1399,7 @@ html.dark .we-mem-lead-tag{background:rgba(244,63,94,.24);color:#FECDD3}
   border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:14px;display:grid;place-items:center;
 }
 .we-modal-title{font-family:var(--we-serif);font-size:21px;font-weight:700;line-height:1.3;margin:0;color:var(--we-ink)}
+.we-modal-title-it{font-size:13px;color:var(--we-ink2);line-height:1.4;margin:-2px 0 0}
 .we-modal-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
 .we-modal-pill{
   font-family:var(--we-mono);font-size:11.5px;padding:2px 9px;border-radius:999px;
@@ -1426,6 +1431,64 @@ html.dark .we-mem-lead-tag{background:rgba(244,63,94,.24);color:#FECDD3}
   text-decoration:none;font-size:13px;font-weight:600;
 }
 .we-study-link:hover{border-color:var(--we-accent);color:var(--we-accent-text)}
+.we-bible-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.we-bible-ctrls{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.we-bible-lang-grp{
+  display:inline-flex;align-items:center;padding:2px;border-radius:999px;
+  border:1px solid var(--we-line-strong);background:var(--we-elev);
+}
+.we-bible-lang-btn{
+  padding:2px 8px;border-radius:999px;border:0;background:transparent;color:var(--we-ink2);
+  font-family:var(--we-mono);font-size:11px;font-weight:600;cursor:pointer;
+  transition:background .15s,color .15s;
+}
+.we-bible-lang-btn.active{background:var(--we-ctrl-bg);color:var(--we-ctrl-fg)}
+.we-bible-size-btn{
+  padding:2px 9px;border-radius:999px;border:1px solid var(--we-line-strong);
+  background:var(--we-elev2);color:var(--we-ink2);font:inherit;font-size:11.5px;font-weight:600;
+  cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+}
+.we-bible-size-btn:hover{border-color:var(--we-accent);color:var(--we-ink)}
+.we-bible-size-btn[aria-pressed="true"]{background:var(--we-ctrl-bg);color:var(--we-ctrl-fg);border-color:transparent}
+.we-bible-chs{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:2px 0 4px}
+.we-bible-ch-btn{
+  padding:3px 10px;border-radius:999px;border:1px solid var(--we-line);
+  background:var(--we-elev2);color:var(--we-ink2);font-family:var(--we-mono);font-size:11.5px;font-weight:600;
+  cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+}
+.we-bible-ch-btn:hover{border-color:var(--t-rn);color:var(--we-ink)}
+.we-bible-ch-btn.active{
+  background:var(--t-rn-soft);color:var(--t-rn-ink);
+  border-color:color-mix(in srgb,var(--t-rn) 45%,transparent);
+}
+.we-bible-reader{
+  background:var(--we-elev2);border:1px solid var(--we-line);border-radius:12px;
+  padding:12px 14px;font-family:var(--we-serif);font-size:15px;line-height:1.85;
+}
+.we-bible-reader.is-large{font-size:18px;line-height:1.92}
+.we-bible-ch-head{
+  font-family:var(--we-mono);font-size:12px;font-weight:700;color:var(--t-rn-ink);
+  margin:14px 0 8px;padding-bottom:4px;border-bottom:1px solid var(--we-line-soft);
+  scroll-margin-top:8px;
+}
+.we-bible-ch-head:first-child{margin-top:0}
+.we-bible-reader[data-lang="zh"] .we-ch-it,
+.we-bible-reader[data-lang="it"] .we-ch-zh{display:none}
+.we-bible-reader[data-lang="bi"] .we-ch-it::before{content:' · ';opacity:.6}
+.we-bible-verse{display:flex;align-items:baseline;gap:8px;margin:0 0 9px;color:var(--we-ink)}
+.we-bible-verse:last-child{margin-bottom:0}
+.we-vnum{
+  flex:0 0 auto;min-width:18px;text-align:right;font-family:var(--we-mono);font-size:11.5px;font-weight:700;
+  color:var(--we-ink3);user-select:none;
+}
+.we-vbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.we-vit{
+  font-family:-apple-system,system-ui,"SF Pro Text",sans-serif;font-size:.9em;line-height:1.62;color:var(--we-ink2);
+}
+.we-bible-reader[data-lang="zh"] .we-vit{display:none}
+.we-bible-reader[data-lang="it"] .we-vtxt{display:none}
+.we-bible-reader[data-lang="it"] .we-vit{color:var(--we-ink);font-size:.98em;line-height:1.75}
+.we-study-hint{font-size:12px;color:var(--we-ink3);text-align:center;padding:4px 0 0;margin:0}
 @media(max-width:640px){
   .we-study-grid{grid-template-columns:1fr}
 }
@@ -2013,10 +2076,14 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     mast.appendChild(el('h1', { class: 'we-mast-title', text: W.title || '营会敬拜' }));
     if (W.subtitle) mast.appendChild(el('p', { class: 'we-mast-sub', text: W.subtitle }));
 
+    var mastIt = [W.titleIt, W.subtitleIt].filter(hasNonEmptyStr).join(' · ');
+    if (mastIt) mast.appendChild(el('p', { class: 'we-mast-it', text: mastIt }));
+
     var sessions = W.sessions || [];
     var totalSongs = sessions.reduce(function (sum, s) { return sum + ((s.songs || []).length); }, 0);
     var metaWrap = div('we-mast-meta');
-    if (W.date) metaWrap.appendChild(el('span', { class: 'we-mast-pill', text: W.date }));
+    var dateTxt = [W.date, W.dateIt].filter(hasNonEmptyStr).join(' · ');
+    if (dateTxt) metaWrap.appendChild(el('span', { class: 'we-mast-pill', text: dateTxt }));
     if (sessions.length) metaWrap.appendChild(el('span', { class: 'we-mast-pill', text: sessions.length + ' 场敬拜 · ' + totalSongs + ' 首诗歌' }));
 
     var teamsSeen = {};
@@ -2064,7 +2131,30 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     });
   }
 
-  function hasSermonContent(s) {
+  function hasPassages(item) {
+    if (!item || !Array.isArray(item.passages)) return false;
+    return item.passages.some(function (p) {
+      return p && Array.isArray(p.verses) && p.verses.length > 0;
+    });
+  }
+
+  function hasItalianVerses(item) {
+    if (!item || !Array.isArray(item.passages)) return false;
+    return item.passages.some(function (p) {
+      return p && Array.isArray(p.verses) && p.verses.some(function (vs) {
+        return vs && hasNonEmptyStr(vs.it);
+      });
+    });
+  }
+
+  function countPassagesVerses(item) {
+    if (!item || !Array.isArray(item.passages)) return 0;
+    return item.passages.reduce(function (sum, p) {
+      return sum + (p && Array.isArray(p.verses) ? p.verses.length : 0);
+    }, 0);
+  }
+
+  function hasSermonNotes(s) {
     if (!s || typeof s !== 'object') return false;
     return hasNonEmptyStr(s.speaker) ||
       hasNonEmptyStr(s.summary) ||
@@ -2075,13 +2165,18 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       hasNonEmptyList(s.links);
   }
 
+  function hasSermonContent(s) {
+    return hasSermonNotes(s) || hasPassages(s);
+  }
+
   function hasGroupGuideContent(g) {
     if (!g || typeof g !== 'object') return false;
     return hasNonEmptyStr(g.scripture) ||
       hasNonEmptyStr(g.intro) ||
       hasNonEmptyStr(g.prayer) ||
       hasNonEmptyList(g.questions) ||
-      hasNonEmptyList(g.links);
+      hasNonEmptyList(g.links) ||
+      hasPassages(g);
   }
 
   function findStudyItem(list, id) {
@@ -2096,13 +2191,15 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     return typeof u === 'string' && /^(https?:\/\/|\/|\.\/)/i.test(u.trim());
   }
 
-  function formatStudyCopyText(kind, item) {
+  function formatStudyCopyText(kind, item, lang) {
+    var mode = lang || (hasItalianVerses(item) ? 'bi' : 'zh');
     var lines = [];
-    var header = '[' + (kind === 'sermon' ? '信息证道' : '小组分享') + '] ' + (item.title || '');
+    var titleLine = [item.title, item.titleIt].filter(hasNonEmptyStr).join(' / ');
+    var header = '[' + (kind === 'sermon' ? '信息证道' : '小组分享') + '] ' + titleLine;
     lines.push(header.trim());
     var meta = [
       [item.day, item.time].filter(hasNonEmptyStr).join(' '),
-      hasNonEmptyStr(item.scripture) ? ('经文：' + item.scripture.trim()) : '',
+      hasNonEmptyStr(item.scripture) ? ('经文：' + [item.scripture, item.scriptureIt].filter(hasNonEmptyStr).join(' · ')) : '',
       hasNonEmptyStr(item.speaker) ? ('讲员：' + item.speaker.trim()) : ''
     ].filter(Boolean);
     if (meta.length) lines.push(meta.join(' · '));
@@ -2135,7 +2232,29 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       lines.push('');
       lines.push('【回应祷告】\n' + item.prayer.trim());
     }
-    return lines.join('\n');
+    if (hasPassages(item)) {
+      lines.push('');
+      lines.push(mode === 'it' ? '【Bibbia · Nuova Riveduta 2006】' : (mode === 'bi' ? '【和合本 / NR06 经文】' : '【和合本经文】'));
+      item.passages.forEach(function (p) {
+        if (!p || !Array.isArray(p.verses) || !p.verses.length) return;
+        var pHead = mode === 'it' ? (p.refIt || p.ref) : (mode === 'bi' ? [p.ref, p.refIt].filter(hasNonEmptyStr).join(' · ') : p.ref);
+        if (pHead) lines.push(pHead);
+        p.verses.forEach(function (vs) {
+          if (!vs) return;
+          if (mode === 'it') {
+            if (hasNonEmptyStr(vs.it)) lines.push(vs.v + ' ' + vs.it.trim());
+            else if (hasNonEmptyStr(vs.t)) lines.push(vs.v + ' ' + vs.t.trim());
+          } else if (mode === 'zh') {
+            if (hasNonEmptyStr(vs.t)) lines.push(vs.v + ' ' + vs.t.trim());
+          } else {
+            if (hasNonEmptyStr(vs.t)) lines.push(vs.v + ' ' + vs.t.trim());
+            if (hasNonEmptyStr(vs.it)) lines.push(vs.it.trim());
+          }
+        });
+        lines.push('');
+      });
+    }
+    return lines.join('\n').trim();
   }
 
   function openStudyModal(kind, item) {
@@ -2143,25 +2262,39 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     var existing = document.body.querySelector('.we-modal-bg');
     if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
 
+    var canBi = hasItalianVerses(item);
+    var curLang = 'zh';
+    if (canBi) {
+      curLang = 'bi';
+      try {
+        var savedLang = localStorage.getItem('we-bible-lang');
+        if (savedLang === 'zh' || savedLang === 'bi' || savedLang === 'it') curLang = savedLang;
+      } catch (_) {}
+    }
+
     var bg = el('div', { class: 'we-modal-bg', role: 'dialog', 'aria-modal': 'true' });
     var card = el('div', { class: 'we-modal ' + (kind === 'sermon' ? 'is-sermon' : 'is-group-guide') });
 
     var head = div('we-modal-head');
     var headRow = div('we-modal-head-row');
-    headRow.appendChild(el('span', { class: 'we-modal-kind', text: kind === 'sermon' ? '信息证道' : '小组灵修 / 分享' }));
+    headRow.appendChild(el('span', { class: 'we-modal-kind', text: kind === 'sermon' ? '信息证道 · Messaggio' : '小组分享 · Gruppo' }));
     var acts = div('we-modal-acts');
-    var copyBtn = el('button', { class: 'we-modal-copy', type: 'button', text: '复制内容' });
+    var copyBtn = el('button', { class: 'we-modal-copy', type: 'button', text: '复制 · Copia' });
     var closeBtn = el('button', { class: 'we-modal-close', type: 'button', 'aria-label': '关闭', text: '✕' });
     acts.appendChild(copyBtn);
     acts.appendChild(closeBtn);
     headRow.appendChild(acts);
     head.appendChild(headRow);
     head.appendChild(el('h2', { class: 'we-modal-title', text: item.title || '' }));
+    if (hasNonEmptyStr(item.titleIt)) {
+      head.appendChild(el('p', { class: 'we-modal-title-it', text: item.titleIt.trim() }));
+    }
 
     var metaWrap = div('we-modal-meta');
     var whenTxt = [item.day, item.time].filter(hasNonEmptyStr).join(' · ');
     if (whenTxt) metaWrap.appendChild(el('span', { class: 'we-modal-pill', text: whenTxt }));
-    if (hasNonEmptyStr(item.scripture)) metaWrap.appendChild(el('span', { class: 'we-modal-pill', text: item.scripture.trim() }));
+    var scPill = [item.scripture, item.scriptureIt].filter(hasNonEmptyStr).join(' · ');
+    if (scPill) metaWrap.appendChild(el('span', { class: 'we-modal-pill', text: scPill }));
     if (hasNonEmptyStr(item.speaker)) metaWrap.appendChild(el('span', { class: 'we-modal-pill', text: '讲员：' + item.speaker.trim() }));
     if (metaWrap.childNodes.length) head.appendChild(metaWrap);
 
@@ -2254,6 +2387,114 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       body.appendChild(lSec);
     }
 
+    if (hasPassages(item)) {
+      var totalV = countPassagesVerses(item);
+      var bSec = div('we-study-sec');
+      var bHead = div('we-bible-head');
+      var bLblText = canBi
+        ? ('经文全文 · Bibbia（' + totalV + ' 节）')
+        : ('经文全文（和合本 · 共 ' + totalV + ' 节）');
+      bHead.appendChild(el('div', { class: 'we-study-lbl', text: bLblText }));
+
+      var ctrls = div('we-bible-ctrls');
+      var langBtns = [];
+      var chBtnRefs = [];
+      var reader = div('we-bible-reader');
+      reader.setAttribute('data-lang', curLang);
+
+      function applyLangUI() {
+        reader.setAttribute('data-lang', curLang);
+        langBtns.forEach(function (entry) {
+          entry.btn.classList.toggle('active', entry.id === curLang);
+        });
+        chBtnRefs.forEach(function (refObj) {
+          refObj.btn.textContent = curLang === 'it' ? refObj.it : refObj.zh;
+        });
+      }
+
+      if (canBi) {
+        var langGrp = div('we-bible-lang-grp');
+        [
+          { id: 'zh', label: '中' },
+          { id: 'bi', label: '双语' },
+          { id: 'it', label: 'IT' }
+        ].forEach(function (opt) {
+          var lb = el('button', {
+            class: 'we-bible-lang-btn' + (opt.id === curLang ? ' active' : ''),
+            type: 'button',
+            text: opt.label
+          });
+          lb.addEventListener('click', function () {
+            curLang = opt.id;
+            try { localStorage.setItem('we-bible-lang', curLang); } catch (_) {}
+            applyLangUI();
+          });
+          langBtns.push({ id: opt.id, btn: lb });
+          langGrp.appendChild(lb);
+        });
+        ctrls.appendChild(langGrp);
+      }
+
+      var sizeBtn = el('button', { class: 'we-bible-size-btn', type: 'button', 'aria-pressed': 'false', text: '大字' });
+      ctrls.appendChild(sizeBtn);
+      bHead.appendChild(ctrls);
+      bSec.appendChild(bHead);
+
+      var chBar = item.passages.length > 1 ? div('we-bible-chs') : null;
+
+      sizeBtn.addEventListener('click', function () {
+        var on = reader.classList.toggle('is-large');
+        sizeBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+
+      item.passages.forEach(function (p, pi) {
+        if (!p || !Array.isArray(p.verses) || !p.verses.length) return;
+        var hEl = div('we-bible-ch-head');
+        hEl.appendChild(el('span', { class: 'we-ch-zh', text: p.ref || p.short || ('段落 ' + (pi + 1)) }));
+        if (hasNonEmptyStr(p.refIt) || hasNonEmptyStr(p.shortIt)) {
+          hEl.appendChild(el('span', { class: 'we-ch-it', text: (p.refIt || p.shortIt).trim() }));
+        }
+        reader.appendChild(hEl);
+
+        if (chBar) {
+          var zhCh = p.short || p.ref || ('第' + (pi + 1) + '段');
+          var itCh = p.shortIt || p.refIt || zhCh;
+          var cBtn = el('button', {
+            class: 'we-bible-ch-btn' + (pi === 0 ? ' active' : ''),
+            type: 'button',
+            text: curLang === 'it' ? itCh : zhCh
+          });
+          cBtn.addEventListener('click', function () {
+            chBtnRefs.forEach(function (r, bi) { r.btn.classList.toggle('active', bi === pi); });
+            hEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+          chBtnRefs.push({ btn: cBtn, zh: zhCh, it: itCh });
+          chBar.appendChild(cBtn);
+        }
+
+        p.verses.forEach(function (vs) {
+          if (!vs || !hasNonEmptyStr(vs.t)) return;
+          var vRow = el('p', { class: 'we-bible-verse' });
+          vRow.appendChild(el('span', { class: 'we-vnum', text: String(vs.v) }));
+          var vBody = el('span', { class: 'we-vbody' });
+          vBody.appendChild(el('span', { class: 'we-vtxt', text: vs.t.trim() }));
+          if (hasNonEmptyStr(vs.it)) {
+            vBody.appendChild(el('span', { class: 'we-vit', text: vs.it.trim() }));
+          }
+          vRow.appendChild(vBody);
+          reader.appendChild(vRow);
+        });
+      });
+
+      if (chBar) bSec.appendChild(chBar);
+      bSec.appendChild(reader);
+      body.appendChild(bSec);
+    }
+
+    if (kind === 'sermon' && !hasSermonNotes(item)) {
+      body.appendChild(el('p', { class: 'we-study-hint', text: '讲员大纲与思考题将在后续补充 · Note e domande in arrivo' }));
+    }
+
     card.appendChild(head);
     card.appendChild(body);
     bg.appendChild(card);
@@ -2267,12 +2508,21 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     }
 
     copyBtn.addEventListener('click', function () {
-      copyText(formatStudyCopyText(kind, item), '已复制「' + (item.title || '') + '」内容');
+      copyText(formatStudyCopyText(kind, item, curLang), '已复制「' + (item.title || '') + '」内容');
     });
     closeBtn.addEventListener('click', closeModal);
     bg.addEventListener('click', function (e) { if (e.target === bg) closeModal(); });
     document.addEventListener('keydown', onKey);
     document.body.appendChild(bg);
+  }
+
+  function appendSchHeading(head, zhText, itText) {
+    var wrap = div('we-sch-title-wrap');
+    wrap.appendChild(el('span', { class: 'we-sch-title', text: zhText || '' }));
+    if (hasNonEmptyStr(itText)) {
+      wrap.appendChild(el('span', { class: 'we-sch-sub-it', text: itText.trim() }));
+    }
+    head.appendChild(wrap);
   }
 
   /* ══════════════ 营会流程顺序（默认折叠 · 支持单日或多日分栏切换）══════════════ */
@@ -2288,7 +2538,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     var sec = el('section', { class: 'we-sch' });
     var head = el('button', { class: 'we-sch-head', type: 'button', 'aria-expanded': 'false' });
     head.appendChild(el('span', { class: 'we-sch-dot' }));
-    head.appendChild(el('span', { class: 'we-sch-title', text: W.scheduleDayLabel || '当日流程顺序' }));
+    appendSchHeading(head, W.scheduleDayLabel || '当日流程顺序', W.scheduleDayLabelIt || '');
 
     if (days.length > 1) {
       var daySummary = days.map(function (d) { return d.label || d.id; }).filter(Boolean).join(' · ');
@@ -2309,9 +2559,9 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     function buildScheduleLegend() {
       var leg = div('we-sch-legend');
       [
-        { cls: 'is-worship', label: '敬拜（点击查看歌单）' },
-        { cls: 'is-sermon', label: '信息证道' },
-        { cls: 'is-highlight', label: '特别环节' }
+        { cls: 'is-worship', label: '敬拜 · Adorazione' },
+        { cls: 'is-sermon', label: '信息证道 · Messaggi' },
+        { cls: 'is-highlight', label: '特别环节 · Speciale' }
       ].forEach(function (it) {
         var item = el('span', { class: 'we-sch-leg-item' });
         item.appendChild(el('span', { class: 'we-sch-leg-dot ' + it.cls }));
@@ -2364,7 +2614,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
         tagEl.appendChild(document.createTextNode('查看歌单 →'));
       } else if (studyKind === 'sermon') {
         if (item.badge) tagEl.appendChild(el('span', { class: 'we-ord-subpill', text: item.badge }));
-        tagEl.appendChild(el('span', { class: 'we-ord-go', text: '查看大纲 →' }));
+        tagEl.appendChild(el('span', { class: 'we-ord-go', text: hasSermonNotes(sermonObj) ? '查看大纲 →' : '查看经文 →' }));
       } else if (studyKind === 'group-guide') {
         var gBadge = item.badge || (studyItem && hasNonEmptyStr(studyItem.scripture) ? studyItem.scripture.trim() : '');
         if (gBadge) tagEl.appendChild(el('span', { class: 'we-ord-subpill', text: gBadge }));
@@ -2448,7 +2698,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     var sec = el('section', { class: 'we-sch we-groups' });
     var head = el('button', { class: 'we-sch-head', type: 'button', 'aria-expanded': 'false' });
     head.appendChild(el('span', { class: 'we-sch-dot' }));
-    head.appendChild(el('span', { class: 'we-sch-title', text: W.groupsTitle || '营会分组名单' }));
+    appendSchHeading(head, W.groupsTitle || '营会分组名单', W.groupsTitleIt || '');
     var sumParts = [];
     if (smallCount) sumParts.push(smallCount + ' 组');
     if (staffCount) sumParts.push('同工/音控');
@@ -2461,7 +2711,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     var searchIn = el('input', {
       class: 'we-grp-search',
       type: 'search',
-      placeholder: '搜姓名 / 教会简写(如 PD, MI) / 组别…',
+      placeholder: '搜姓名 / 教会(PD, MI) / 组别 · Cerca nome o chiesa…',
       'aria-label': '搜索营会分组成员'
     });
     var tabsBox = div('we-grp-tabs');
@@ -2471,7 +2721,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     toolbar.appendChild(statEl);
 
     var grid = div('we-grp-grid');
-    var emptyEl = el('p', { class: 'we-grp-empty', text: '没有找到匹配的姓名或教会' });
+    var emptyEl = el('p', { class: 'we-grp-empty', text: '没有找到匹配的姓名或教会 · Nessun risultato' });
     emptyEl.style.display = 'none';
 
     body.appendChild(toolbar);
@@ -2592,26 +2842,53 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     head.appendChild(el('span', { class: 'we-sch-dot' }));
 
     var titleTxt = (sermonEntries.length && guideEntries.length)
-      ? '信息大纲与小组分享'
-      : (sermonEntries.length ? (W.sermonsTitle || '信息证道与大纲') : (W.groupGuidesTitle || '小组灵修与分享指引'));
-    head.appendChild(el('span', { class: 'we-sch-title', text: titleTxt }));
+      ? '信息经文与小组分享'
+      : (sermonEntries.length ? (W.sermonsTitle || '信息证道与经文') : (W.groupGuidesTitle || '小组灵修与分享指引'));
+    var titleItTxt = (sermonEntries.length && guideEntries.length)
+      ? [W.sermonsTitleIt, W.groupGuidesTitleIt].filter(hasNonEmptyStr).join(' · ')
+      : (sermonEntries.length ? (W.sermonsTitleIt || '') : (W.groupGuidesTitleIt || ''));
+    appendSchHeading(head, titleTxt, titleItTxt);
 
+    var hasAnyPassages = sermonEntries.some(hasPassages);
+    var hasAnyItPassages = sermonEntries.some(hasItalianVerses);
     var sumParts = [];
-    if (sermonEntries.length) sumParts.push(sermonEntries.length + ' 堂信息');
+    if (sermonEntries.length) {
+      sumParts.push(sermonEntries.length + ' 堂信息' + (hasAnyPassages && !guideEntries.length ? (hasAnyItPassages ? ' · 中/IT 双语经文' : ' · 和合本经文') : ''));
+    }
     if (guideEntries.length) sumParts.push(guideEntries.length + ' 份小组指引');
     head.appendChild(el('span', { class: 'we-sch-times', text: sumParts.join(' · ') }));
     head.appendChild(el('span', { class: 'we-sch-arrow', text: '›' }));
 
     var body = div('we-sch-body');
+    var allEntries = [];
+    sermonEntries.forEach(function (s) { allEntries.push({ kind: 'sermon', item: s }); });
+    guideEntries.forEach(function (g) { allEntries.push({ kind: 'group-guide', item: g }); });
+
+    var dayOrder = [];
+    var dayCounts = {};
+    allEntries.forEach(function (entry) {
+      var dl = (entry.item && entry.item.day ? String(entry.item.day).trim() : '');
+      if (!dl) return;
+      if (!dayCounts[dl]) {
+        dayCounts[dl] = 0;
+        dayOrder.push(dl);
+      }
+      dayCounts[dl]++;
+    });
+
+    var filterDefs = [{ id: 'all', label: '全部 (' + allEntries.length + ')' }];
+    dayOrder.forEach(function (dl) {
+      filterDefs.push({ id: 'day:' + dl, label: dl + ' (' + dayCounts[dl] + ')' });
+    });
+    if (guideEntries.length) {
+      filterDefs.push({ id: 'group-guide', label: '小组分享 (' + guideEntries.length + ')' });
+    }
+
     var curTab = 'all';
-    if (sermonEntries.length && guideEntries.length) {
+    if (filterDefs.length > 2) {
       var tabBar = div('we-study-tabs');
       var tabBtns = [];
-      [
-        { id: 'all', label: '全部 (' + (sermonEntries.length + guideEntries.length) + ')' },
-        { id: 'sermon', label: '信息证道 (' + sermonEntries.length + ')' },
-        { id: 'group-guide', label: '小组分享 (' + guideEntries.length + ')' }
-      ].forEach(function (td, idx) {
+      filterDefs.forEach(function (td, idx) {
         var tb = el('button', { class: 'we-study-tab' + (idx === 0 ? ' active' : ''), type: 'button', text: td.label });
         tb.addEventListener('click', function () {
           curTab = td.id;
@@ -2629,23 +2906,26 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
 
     function renderStudyCards() {
       grid.innerHTML = '';
-      var items = [];
-      if (curTab === 'all' || curTab === 'sermon') {
-        sermonEntries.forEach(function (s) { items.push({ kind: 'sermon', item: s }); });
-      }
-      if (curTab === 'all' || curTab === 'group-guide') {
-        guideEntries.forEach(function (g) { items.push({ kind: 'group-guide', item: g }); });
-      }
+      var items = allEntries.filter(function (entry) {
+        if (curTab === 'all') return true;
+        if (curTab === 'group-guide') return entry.kind === 'group-guide';
+        if (curTab.indexOf('day:') === 0) {
+          var targetDay = curTab.slice(4);
+          return entry.item && String(entry.item.day || '').trim() === targetDay;
+        }
+        return true;
+      });
       items.forEach(function (entry) {
         var k = entry.kind;
         var it = entry.item;
         var card = el('button', { class: 'we-study-card ' + (k === 'sermon' ? 'is-sermon' : 'is-group-guide'), type: 'button' });
         var topRow = div('we-study-card-top');
         topRow.appendChild(el('span', { class: 'we-study-kind', text: k === 'sermon' ? '信息' : '小组' }));
-        var metaStr = [it.day, it.time, it.scripture].filter(hasNonEmptyStr).join(' · ');
+        var metaStr = [it.day, it.time, [it.scripture, it.scriptureIt].filter(hasNonEmptyStr).join(' · ')].filter(hasNonEmptyStr).join(' · ');
         if (metaStr) topRow.appendChild(el('span', { class: 'we-study-meta', text: metaStr }));
         card.appendChild(topRow);
         card.appendChild(el('div', { class: 'we-study-card-title', text: it.title || '' }));
+        if (hasNonEmptyStr(it.titleIt)) card.appendChild(el('div', { class: 'we-study-card-it', text: it.titleIt.trim() }));
 
         var excerpt = (k === 'sermon' ? it.summary : it.intro) || '';
         if (!hasNonEmptyStr(excerpt) && hasNonEmptyList(it.outline)) {
@@ -2656,11 +2936,22 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
           var firstQ = it.questions[0];
           excerpt = typeof firstQ === 'string' ? firstQ : ((firstQ && firstQ.text) || '');
         }
+        if (!hasNonEmptyStr(excerpt) && hasPassages(it)) {
+          var p0 = it.passages[0];
+          if (p0 && Array.isArray(p0.verses) && p0.verses[0] && hasNonEmptyStr(p0.verses[0].t)) {
+            excerpt = p0.verses[0].t.trim();
+          }
+        }
         if (hasNonEmptyStr(excerpt)) card.appendChild(el('div', { class: 'we-study-excerpt', text: excerpt.trim() }));
 
         var foot = div('we-study-card-foot');
-        foot.appendChild(el('span', { text: hasNonEmptyStr(it.speaker) ? ('讲员：' + it.speaker.trim()) : (k === 'sermon' ? '点击查看信息大纲' : '点击查看分享题目') }));
-        foot.appendChild(el('span', { class: 'we-study-card-go', text: '查看 →' }));
+        var vCnt = countPassagesVerses(it);
+        var footLeft = hasNonEmptyStr(it.speaker)
+          ? ('讲员：' + it.speaker.trim())
+          : (vCnt ? (hasItalianVerses(it) ? ('共 ' + vCnt + ' 节 · 和合本 / NR06') : ('共 ' + vCnt + ' 节经文 · 和合本')) : (k === 'sermon' ? '点击查看信息大纲' : '点击查看分享题目'));
+        foot.appendChild(el('span', { text: footLeft }));
+        var footGo = k === 'sermon' ? (hasSermonNotes(it) ? '查看大纲 →' : '查看经文 →') : '讨论题 →';
+        foot.appendChild(el('span', { class: 'we-study-card-go', text: footGo }));
         card.appendChild(foot);
         card.addEventListener('click', function () {
           if (typeof onOpenStudy === 'function') onOpenStudy(k, it);
