@@ -1171,6 +1171,43 @@ button.we-ord-row.is-worship .we-ord-tag{
   background:var(--sch-sermon-pill);border:1px solid var(--sch-sermon-bd);
   color:var(--sch-sermon-ink);font-weight:600;font-size:11.5px;
 }
+button.we-ord-row.is-sermon.is-clickable,
+button.we-ord-row.is-group-guide.is-clickable{
+  cursor:pointer;outline:none;transition:background .15s,border-color .15s;
+}
+button.we-ord-row.is-sermon.is-clickable:hover{
+  background:color-mix(in srgb,var(--t-rn-soft) 92%,var(--we-elev));
+  border-color:color-mix(in srgb,var(--t-rn) 44%,var(--we-line));
+}
+button.we-ord-row.is-group-guide.is-clickable{
+  background:color-mix(in srgb,var(--t-other-soft) 72%,var(--we-elev));
+  border-color:color-mix(in srgb,var(--t-other) 28%,var(--we-line));
+  border-left:3px solid var(--t-other);
+}
+button.we-ord-row.is-group-guide.is-clickable:hover{
+  background:color-mix(in srgb,var(--t-other-soft) 95%,var(--we-elev));
+  border-color:color-mix(in srgb,var(--t-other) 45%,var(--we-line));
+}
+button.we-ord-row.is-sermon.is-clickable:focus-visible{outline:2px solid var(--t-rn);outline-offset:1px}
+button.we-ord-row.is-group-guide.is-clickable:focus-visible{outline:2px solid var(--t-other);outline-offset:1px}
+button.we-ord-row.is-group-guide.is-clickable .we-ord-time{color:var(--t-other-ink);font-weight:600}
+button.we-ord-row.is-group-guide.is-clickable .we-ord-name{color:var(--we-ink);font-weight:700}
+button.we-ord-row.is-group-guide.is-clickable .we-ord-it{color:var(--we-ink2)}
+button.we-ord-row.is-sermon.is-clickable .we-ord-tag,
+button.we-ord-row.is-group-guide.is-clickable .we-ord-tag{
+  display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;
+  padding:0;background:transparent;border:0;
+}
+.we-ord-subpill{
+  display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;
+}
+.is-sermon .we-ord-subpill{background:var(--sch-sermon-pill);border:1px solid var(--sch-sermon-bd);color:var(--sch-sermon-ink)}
+.is-group-guide .we-ord-subpill{background:var(--t-other-soft);border:1px solid color-mix(in srgb,var(--t-other) 30%,transparent);color:var(--t-other-ink)}
+.we-ord-go{
+  display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11.5px;font-weight:600;
+}
+.is-sermon .we-ord-go{background:var(--t-rn-soft);border:1px solid color-mix(in srgb,var(--t-rn) 34%,transparent);color:var(--t-rn-ink)}
+.is-group-guide .we-ord-go{background:var(--t-other-soft);border:1px solid color-mix(in srgb,var(--t-other) 34%,transparent);color:var(--t-other-ink)}
 div.we-ord-row.is-other{
   background:color-mix(in srgb,var(--we-elev) 65%,transparent);border-color:var(--we-line);
 }
@@ -1283,6 +1320,123 @@ html.dark .we-mem-lead-tag{background:rgba(244,63,94,.24);color:#FECDD3}
 @media(max-width:560px){
   .we-grp-grid{grid-template-columns:1fr}
   .we-grp-stat{width:100%;margin-left:0}
+}
+
+/* ── 信息证道与小组分享按需折叠区 + 阅读弹层 ── */
+.we-study{margin-top:12px}
+.we-study .we-sch-dot{background:var(--t-rn)}
+.we-study-tabs{
+  display:flex;align-items:center;gap:6px;flex-wrap:wrap;
+  padding:10px 0 8px;border-bottom:1px solid var(--we-line-soft);
+}
+.we-study-tab{
+  padding:4px 11px;border-radius:999px;border:1px solid var(--we-line);
+  background:transparent;color:var(--we-ink2);font:inherit;font-size:12.5px;font-weight:600;
+  cursor:pointer;transition:background .15s,color .15s,border-color .15s;
+}
+.we-study-tab:hover{border-color:var(--we-line-strong);color:var(--we-ink)}
+.we-study-tab.active{background:var(--we-ctrl-bg);color:var(--we-ctrl-fg);border-color:transparent}
+.we-study-grid{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:10px 0 4px;
+}
+.we-study-card{
+  display:flex;flex-direction:column;align-items:flex-start;gap:6px;width:100%;
+  padding:12px 14px;border-radius:11px;border:1px solid var(--we-line);border-left:3px solid var(--t-rn);
+  background:var(--we-elev);color:var(--we-ink);font:inherit;text-align:left;cursor:pointer;
+  transition:background .15s,border-color .15s,transform .12s;
+}
+.we-study-card.is-group-guide{border-left-color:var(--t-other)}
+.we-study-card:hover{border-color:color-mix(in srgb,var(--t-rn) 40%,var(--we-line));background:color-mix(in srgb,var(--t-rn-soft) 36%,var(--we-elev))}
+.we-study-card.is-group-guide:hover{border-color:color-mix(in srgb,var(--t-other) 40%,var(--we-line));background:color-mix(in srgb,var(--t-other-soft) 36%,var(--we-elev))}
+.we-study-card:active{transform:scale(.99)}
+.we-study-card-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%}
+.we-study-kind{font-family:var(--we-mono);font-size:10.5px;font-weight:700;padding:1px 7px;border-radius:999px}
+.we-study-card.is-sermon .we-study-kind{background:var(--t-rn-soft);color:var(--t-rn-ink)}
+.we-study-card.is-group-guide .we-study-kind{background:var(--t-other-soft);color:var(--t-other-ink)}
+.we-study-meta{font-family:var(--we-mono);font-size:11px;color:var(--we-ink3)}
+.we-study-card-title{font-family:var(--we-serif);font-size:15.5px;font-weight:700;line-height:1.38;color:var(--we-ink)}
+.we-study-excerpt{
+  font-size:12.5px;color:var(--we-ink2);line-height:1.5;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+}
+.we-study-card-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin-top:auto;padding-top:4px;
+  font-family:var(--we-mono);font-size:11.5px;color:var(--we-ink3);
+}
+.we-study-card.is-sermon .we-study-card-go{color:var(--t-rn-ink);font-weight:600}
+.we-study-card.is-group-guide .we-study-card-go{color:var(--t-other-ink);font-weight:600}
+
+.we-modal-bg{
+  position:fixed;inset:0;z-index:2147483640;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(12,12,15,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+  animation:we-gal-in .16s ease;
+}
+.we-modal{
+  width:100%;max-width:660px;max-height:84vh;display:flex;flex-direction:column;
+  background:var(--we-elev);color:var(--we-ink);border:1px solid var(--we-line-strong);
+  border-radius:16px;box-shadow:0 20px 56px rgba(0,0,0,.36);overflow:hidden;
+}
+.we-modal-head{
+  padding:16px 18px 14px;border-bottom:1px solid var(--we-line);background:var(--we-elev2);
+  display:flex;flex-direction:column;gap:8px;flex-shrink:0;
+}
+.we-modal-head-row{display:flex;align-items:center;gap:8px}
+.we-modal-kind{font-family:var(--we-mono);font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px}
+.we-modal.is-sermon .we-modal-kind{background:var(--t-rn-soft);color:var(--t-rn-ink)}
+.we-modal.is-group-guide .we-modal-kind{background:var(--t-other-soft);color:var(--t-other-ink)}
+.we-modal-acts{display:inline-flex;align-items:center;gap:6px;margin-left:auto}
+.we-modal-copy{
+  border:1px solid var(--we-line-strong);background:var(--we-elev);color:var(--we-ink2);
+  border-radius:999px;padding:4px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer;
+}
+.we-modal-copy:hover{color:var(--we-ink);border-color:var(--we-accent)}
+.we-modal-close{
+  border:1px solid var(--we-line-strong);background:var(--we-sunken);color:var(--we-ink);
+  border-radius:999px;width:30px;height:30px;cursor:pointer;font-size:14px;display:grid;place-items:center;
+}
+.we-modal-title{font-family:var(--we-serif);font-size:21px;font-weight:700;line-height:1.3;margin:0;color:var(--we-ink)}
+.we-modal-meta{display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+.we-modal-pill{
+  font-family:var(--we-mono);font-size:11.5px;padding:2px 9px;border-radius:999px;
+  border:1px solid var(--we-line);background:var(--we-elev);color:var(--we-ink2);
+}
+.we-modal-body{
+  padding:16px 18px 20px;overflow-y:auto;display:flex;flex-direction:column;gap:14px;
+  font-size:14.5px;line-height:1.68;color:var(--we-ink);
+}
+.we-study-sec{display:flex;flex-direction:column;gap:6px}
+.we-study-lbl{font-family:var(--we-mono);font-size:11.5px;font-weight:700;letter-spacing:.06em;color:var(--we-ink3)}
+.we-study-box{
+  padding:11px 13px;border-radius:10px;background:var(--we-elev2);border:1px solid var(--we-line);
+  white-space:pre-line;
+}
+.we-study-list,.we-study-qs{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:6px}
+.we-study-list li strong{display:block;color:var(--we-ink);margin-bottom:2px}
+.we-study-prayer{
+  padding:11px 13px;border-radius:10px;border-left:3px solid var(--we-accent);
+  background:color-mix(in srgb,var(--we-accent-soft) 55%,var(--we-elev2));
+  border-top:1px solid var(--we-line);border-right:1px solid var(--we-line);border-bottom:1px solid var(--we-line);
+  white-space:pre-line;
+}
+.we-study-audio{width:100%;height:40px;border-radius:10px}
+.we-study-links{display:flex;flex-wrap:wrap;gap:8px}
+.we-study-link{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 13px;border-radius:999px;
+  border:1px solid var(--we-line-strong);background:var(--we-elev2);color:var(--we-ink);
+  text-decoration:none;font-size:13px;font-weight:600;
+}
+.we-study-link:hover{border-color:var(--we-accent);color:var(--we-accent-text)}
+@media(max-width:640px){
+  .we-study-grid{grid-template-columns:1fr}
+}
+@media(max-width:560px){
+  .we-modal-bg{padding:0;align-items:flex-end}
+  .we-modal{
+    max-width:none;max-height:88dvh;border-radius:16px 16px 0 0;border-bottom:0;
+  }
+  .we-modal-head{padding:14px 14px 12px}
+  .we-modal-title{font-size:18.5px}
+  .we-modal-body{padding:14px 14px max(18px,env(safe-area-inset-bottom))}
 }
 
 /* ── 场次切换卡片栏（对称网格 · 团队配色 · 两行紧凑排版）── */
@@ -1895,8 +2049,234 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     return mast;
   }
 
+  function hasNonEmptyStr(v) {
+    return typeof v === 'string' && v.trim().length > 0;
+  }
+
+  function hasNonEmptyList(arr) {
+    if (!Array.isArray(arr)) return false;
+    return arr.some(function (x) {
+      if (typeof x === 'string') return x.trim().length > 0;
+      if (x && typeof x === 'object') {
+        return hasNonEmptyStr(x.title) || hasNonEmptyStr(x.heading) || hasNonEmptyStr(x.text) || hasNonEmptyStr(x.label) || hasNonEmptyStr(x.url);
+      }
+      return false;
+    });
+  }
+
+  function hasSermonContent(s) {
+    if (!s || typeof s !== 'object') return false;
+    return hasNonEmptyStr(s.speaker) ||
+      hasNonEmptyStr(s.summary) ||
+      hasNonEmptyStr(s.audioUrl) ||
+      hasNonEmptyStr(s.slidesUrl) ||
+      hasNonEmptyList(s.outline) ||
+      hasNonEmptyList(s.questions) ||
+      hasNonEmptyList(s.links);
+  }
+
+  function hasGroupGuideContent(g) {
+    if (!g || typeof g !== 'object') return false;
+    return hasNonEmptyStr(g.scripture) ||
+      hasNonEmptyStr(g.intro) ||
+      hasNonEmptyStr(g.prayer) ||
+      hasNonEmptyList(g.questions) ||
+      hasNonEmptyList(g.links);
+  }
+
+  function findStudyItem(list, id) {
+    if (!Array.isArray(list) || !id) return null;
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].id === id) return list[i];
+    }
+    return null;
+  }
+
+  function isSafeStudyUrl(u) {
+    return typeof u === 'string' && /^(https?:\/\/|\/|\.\/)/i.test(u.trim());
+  }
+
+  function formatStudyCopyText(kind, item) {
+    var lines = [];
+    var header = '[' + (kind === 'sermon' ? '信息证道' : '小组分享') + '] ' + (item.title || '');
+    lines.push(header.trim());
+    var meta = [
+      [item.day, item.time].filter(hasNonEmptyStr).join(' '),
+      hasNonEmptyStr(item.scripture) ? ('经文：' + item.scripture.trim()) : '',
+      hasNonEmptyStr(item.speaker) ? ('讲员：' + item.speaker.trim()) : ''
+    ].filter(Boolean);
+    if (meta.length) lines.push(meta.join(' · '));
+    var bodyNote = kind === 'sermon' ? item.summary : item.intro;
+    if (hasNonEmptyStr(bodyNote)) {
+      lines.push('');
+      lines.push((kind === 'sermon' ? '【信息概要】' : '【分享引言】') + '\n' + bodyNote.trim());
+    }
+    if (hasNonEmptyList(item.outline)) {
+      lines.push('');
+      lines.push('【信息大纲】');
+      item.outline.forEach(function (pt, idx) {
+        if (typeof pt === 'string' && pt.trim()) lines.push((idx + 1) + '. ' + pt.trim());
+        else if (pt && typeof pt === 'object') {
+          var t = (pt.title || pt.heading || '').trim();
+          var d = (pt.text || '').trim();
+          if (t || d) lines.push((idx + 1) + '. ' + [t, d].filter(Boolean).join(' — '));
+        }
+      });
+    }
+    if (hasNonEmptyList(item.questions)) {
+      lines.push('');
+      lines.push('【思考与讨论】');
+      item.questions.forEach(function (q, idx) {
+        if (typeof q === 'string' && q.trim()) lines.push((idx + 1) + '. ' + q.trim());
+        else if (q && typeof q === 'object' && hasNonEmptyStr(q.text)) lines.push((idx + 1) + '. ' + q.text.trim());
+      });
+    }
+    if (hasNonEmptyStr(item.prayer)) {
+      lines.push('');
+      lines.push('【回应祷告】\n' + item.prayer.trim());
+    }
+    return lines.join('\n');
+  }
+
+  function openStudyModal(kind, item) {
+    if (!item) return;
+    var existing = document.body.querySelector('.we-modal-bg');
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+
+    var bg = el('div', { class: 'we-modal-bg', role: 'dialog', 'aria-modal': 'true' });
+    var card = el('div', { class: 'we-modal ' + (kind === 'sermon' ? 'is-sermon' : 'is-group-guide') });
+
+    var head = div('we-modal-head');
+    var headRow = div('we-modal-head-row');
+    headRow.appendChild(el('span', { class: 'we-modal-kind', text: kind === 'sermon' ? '信息证道' : '小组灵修 / 分享' }));
+    var acts = div('we-modal-acts');
+    var copyBtn = el('button', { class: 'we-modal-copy', type: 'button', text: '复制内容' });
+    var closeBtn = el('button', { class: 'we-modal-close', type: 'button', 'aria-label': '关闭', text: '✕' });
+    acts.appendChild(copyBtn);
+    acts.appendChild(closeBtn);
+    headRow.appendChild(acts);
+    head.appendChild(headRow);
+    head.appendChild(el('h2', { class: 'we-modal-title', text: item.title || '' }));
+
+    var metaWrap = div('we-modal-meta');
+    var whenTxt = [item.day, item.time].filter(hasNonEmptyStr).join(' · ');
+    if (whenTxt) metaWrap.appendChild(el('span', { class: 'we-modal-pill', text: whenTxt }));
+    if (hasNonEmptyStr(item.scripture)) metaWrap.appendChild(el('span', { class: 'we-modal-pill', text: item.scripture.trim() }));
+    if (hasNonEmptyStr(item.speaker)) metaWrap.appendChild(el('span', { class: 'we-modal-pill', text: '讲员：' + item.speaker.trim() }));
+    if (metaWrap.childNodes.length) head.appendChild(metaWrap);
+
+    var body = div('we-modal-body');
+    var bodyNote = kind === 'sermon' ? item.summary : item.intro;
+    if (hasNonEmptyStr(bodyNote)) {
+      var sSec = div('we-study-sec');
+      sSec.appendChild(el('div', { class: 'we-study-lbl', text: kind === 'sermon' ? '信息概要' : '分享引言' }));
+      sSec.appendChild(el('div', { class: 'we-study-box', text: bodyNote.trim() }));
+      body.appendChild(sSec);
+    }
+
+    if (hasNonEmptyList(item.outline)) {
+      var oSec = div('we-study-sec');
+      oSec.appendChild(el('div', { class: 'we-study-lbl', text: '信息大纲' }));
+      var ol = el('ol', { class: 'we-study-list' });
+      item.outline.forEach(function (pt) {
+        if (typeof pt === 'string' && pt.trim()) {
+          ol.appendChild(el('li', { text: pt.trim() }));
+        } else if (pt && typeof pt === 'object') {
+          var t = (pt.title || pt.heading || '').trim();
+          var d = (pt.text || '').trim();
+          if (t || d) {
+            var li = el('li');
+            if (t) li.appendChild(el('strong', { text: t }));
+            if (d) li.appendChild(document.createTextNode(d));
+            ol.appendChild(li);
+          }
+        }
+      });
+      if (ol.childNodes.length) {
+        oSec.appendChild(ol);
+        body.appendChild(oSec);
+      }
+    }
+
+    if (hasNonEmptyList(item.questions)) {
+      var qSec = div('we-study-sec');
+      qSec.appendChild(el('div', { class: 'we-study-lbl', text: kind === 'sermon' ? '思考与回应问题' : '小组讨论题' }));
+      var qOl = el('ol', { class: 'we-study-qs' });
+      item.questions.forEach(function (q) {
+        var qTxt = typeof q === 'string' ? q.trim() : (q && typeof q === 'object' && hasNonEmptyStr(q.text) ? q.text.trim() : '');
+        if (qTxt) qOl.appendChild(el('li', { text: qTxt }));
+      });
+      if (qOl.childNodes.length) {
+        qSec.appendChild(qOl);
+        body.appendChild(qSec);
+      }
+    }
+
+    if (hasNonEmptyStr(item.prayer)) {
+      var pSec = div('we-study-sec');
+      pSec.appendChild(el('div', { class: 'we-study-lbl', text: '回应祷告' }));
+      pSec.appendChild(el('div', { class: 'we-study-prayer', text: item.prayer.trim() }));
+      body.appendChild(pSec);
+    }
+
+    if (isSafeStudyUrl(item.audioUrl)) {
+      var aSec = div('we-study-sec');
+      aSec.appendChild(el('div', { class: 'we-study-lbl', text: '信息录音' }));
+      aSec.appendChild(el('audio', { class: 'we-study-audio', controls: '', preload: 'none', src: item.audioUrl.trim() }));
+      body.appendChild(aSec);
+    }
+
+    var linkItems = [];
+    if (isSafeStudyUrl(item.slidesUrl)) {
+      linkItems.push({ label: '查看讲义 / PPT ↗', url: item.slidesUrl.trim() });
+    }
+    if (Array.isArray(item.links)) {
+      item.links.forEach(function (lk) {
+        if (lk && isSafeStudyUrl(lk.url)) {
+          linkItems.push({ label: (lk.label || lk.title || '相关资料').trim() + ' ↗', url: lk.url.trim() });
+        }
+      });
+    }
+    if (linkItems.length) {
+      var lSec = div('we-study-sec');
+      lSec.appendChild(el('div', { class: 'we-study-lbl', text: '附加资料' }));
+      var lBox = div('we-study-links');
+      linkItems.forEach(function (lk) {
+        lBox.appendChild(el('a', {
+          class: 'we-study-link',
+          href: lk.url,
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          text: lk.label
+        }));
+      });
+      lSec.appendChild(lBox);
+      body.appendChild(lSec);
+    }
+
+    card.appendChild(head);
+    card.appendChild(body);
+    bg.appendChild(card);
+
+    function closeModal() {
+      document.removeEventListener('keydown', onKey);
+      if (bg.parentNode) bg.parentNode.removeChild(bg);
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') closeModal();
+    }
+
+    copyBtn.addEventListener('click', function () {
+      copyText(formatStudyCopyText(kind, item), '已复制「' + (item.title || '') + '」内容');
+    });
+    closeBtn.addEventListener('click', closeModal);
+    bg.addEventListener('click', function (e) { if (e.target === bg) closeModal(); });
+    document.addEventListener('keydown', onKey);
+    document.body.appendChild(bg);
+  }
+
   /* ══════════════ 营会流程顺序（默认折叠 · 支持单日或多日分栏切换）══════════════ */
-  function buildSchedule(onSelectSession) {
+  function buildSchedule(onSelectSession, onOpenStudy) {
     var days = [];
     if (Array.isArray(W.scheduleDays) && W.scheduleDays.length) {
       days = W.scheduleDays.filter(function (d) { return d && Array.isArray(d.items) && d.items.length; });
@@ -1942,17 +2322,35 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     }
 
     function renderScheduleRow(item) {
-      var isWorship = !!(item.ref && item.ref.type === 'worship');
+      var refType = (item.ref && item.ref.type) || '';
+      var refId = (item.ref && item.ref.id) || '';
+      var isWorship = refType === 'worship';
+      var sermonObj = refType === 'sermon' ? findStudyItem(W.sermons, refId) : null;
+      var guideObj = refType === 'group-guide' ? findStudyItem(W.groupGuides, refId) : null;
+      var studyKind = '';
+      var studyItem = null;
+      if (sermonObj && hasSermonContent(sermonObj)) {
+        studyKind = 'sermon';
+        studyItem = sermonObj;
+      } else if (guideObj && hasGroupGuideContent(guideObj)) {
+        studyKind = 'group-guide';
+        studyItem = guideObj;
+      }
+      var isClickable = isWorship || !!studyItem;
+
       var ev = item.event || '';
-      var isSermon = item.kind === 'sermon' || /信息|证道/.test(ev);
-      var isQuiet = !isWorship && !isSermon && !item.highlight && (item.kind === 'quiet' || /^(?:早餐|午餐|晚餐|休息|晚安)/.test(ev));
+      var isSermon = item.kind === 'sermon' || refType === 'sermon' || /信息|证道/.test(ev);
+      var isGroupGuide = studyKind === 'group-guide';
+      var isQuiet = !isWorship && !isSermon && !isGroupGuide && !item.highlight && (item.kind === 'quiet' || /^(?:早餐|午餐|晚餐|休息|晚安)/.test(ev));
       var cls = 'we-ord-row' +
         (isWorship ? ' is-worship' : '') +
         (isSermon ? ' is-sermon' : '') +
+        (isGroupGuide ? ' is-group-guide' : '') +
+        (isClickable ? ' is-clickable' : '') +
         (item.kind === 'other-worship' && !isWorship ? ' is-other' : '') +
         (item.highlight ? ' is-highlight' : '') +
         (isQuiet ? ' is-quiet' : '');
-      var row = el(isWorship ? 'button' : 'div', isWorship ? { class: cls, type: 'button' } : { class: cls });
+      var row = el(isClickable ? 'button' : 'div', isClickable ? { class: cls, type: 'button' } : { class: cls });
       row.appendChild(el('span', { class: 'we-ord-time', text: item.time || '' }));
       var mainCol = div('we-ord-main');
       mainCol.appendChild(el('span', { class: 'we-ord-name', text: ev }));
@@ -1964,15 +2362,26 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
           tagEl.appendChild(el('span', { class: 'we-ord-team' + teamColorClass(item.badge), text: item.badge }));
         }
         tagEl.appendChild(document.createTextNode('查看歌单 →'));
+      } else if (studyKind === 'sermon') {
+        if (item.badge) tagEl.appendChild(el('span', { class: 'we-ord-subpill', text: item.badge }));
+        tagEl.appendChild(el('span', { class: 'we-ord-go', text: '查看大纲 →' }));
+      } else if (studyKind === 'group-guide') {
+        var gBadge = item.badge || (studyItem && hasNonEmptyStr(studyItem.scripture) ? studyItem.scripture.trim() : '');
+        if (gBadge) tagEl.appendChild(el('span', { class: 'we-ord-subpill', text: gBadge }));
+        tagEl.appendChild(el('span', { class: 'we-ord-go', text: '讨论题 →' }));
       } else if (item.badge) {
         tagEl.textContent = item.badge;
       }
       row.appendChild(tagEl);
       if (isWorship) {
         row.addEventListener('click', function () {
-          onSelectSession(item.ref.id);
+          onSelectSession(refId);
           var ws = ROOT.querySelector('#we-workspace');
           if (ws) ws.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      } else if (studyItem && typeof onOpenStudy === 'function') {
+        row.addEventListener('click', function () {
+          onOpenStudy(studyKind, studyItem);
         });
       }
       return row;
@@ -2167,6 +2576,105 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     });
 
     renderGrid();
+    sec.appendChild(head);
+    sec.appendChild(body);
+    return sec;
+  }
+
+  /* ══════════════ 信息大纲与小组分享按需折叠区（全部为空时自动隐藏）══════════════ */
+  function buildStudySection(onOpenStudy) {
+    var sermonEntries = (Array.isArray(W.sermons) ? W.sermons : []).filter(hasSermonContent);
+    var guideEntries = (Array.isArray(W.groupGuides) ? W.groupGuides : []).filter(hasGroupGuideContent);
+    if (!sermonEntries.length && !guideEntries.length) return null;
+
+    var sec = el('section', { class: 'we-sch we-study' });
+    var head = el('button', { class: 'we-sch-head', type: 'button', 'aria-expanded': 'false' });
+    head.appendChild(el('span', { class: 'we-sch-dot' }));
+
+    var titleTxt = (sermonEntries.length && guideEntries.length)
+      ? '信息大纲与小组分享'
+      : (sermonEntries.length ? (W.sermonsTitle || '信息证道与大纲') : (W.groupGuidesTitle || '小组灵修与分享指引'));
+    head.appendChild(el('span', { class: 'we-sch-title', text: titleTxt }));
+
+    var sumParts = [];
+    if (sermonEntries.length) sumParts.push(sermonEntries.length + ' 堂信息');
+    if (guideEntries.length) sumParts.push(guideEntries.length + ' 份小组指引');
+    head.appendChild(el('span', { class: 'we-sch-times', text: sumParts.join(' · ') }));
+    head.appendChild(el('span', { class: 'we-sch-arrow', text: '›' }));
+
+    var body = div('we-sch-body');
+    var curTab = 'all';
+    if (sermonEntries.length && guideEntries.length) {
+      var tabBar = div('we-study-tabs');
+      var tabBtns = [];
+      [
+        { id: 'all', label: '全部 (' + (sermonEntries.length + guideEntries.length) + ')' },
+        { id: 'sermon', label: '信息证道 (' + sermonEntries.length + ')' },
+        { id: 'group-guide', label: '小组分享 (' + guideEntries.length + ')' }
+      ].forEach(function (td, idx) {
+        var tb = el('button', { class: 'we-study-tab' + (idx === 0 ? ' active' : ''), type: 'button', text: td.label });
+        tb.addEventListener('click', function () {
+          curTab = td.id;
+          tabBtns.forEach(function (b, bi) { b.classList.toggle('active', bi === idx); });
+          renderStudyCards();
+        });
+        tabBtns.push(tb);
+        tabBar.appendChild(tb);
+      });
+      body.appendChild(tabBar);
+    }
+
+    var grid = div('we-study-grid');
+    body.appendChild(grid);
+
+    function renderStudyCards() {
+      grid.innerHTML = '';
+      var items = [];
+      if (curTab === 'all' || curTab === 'sermon') {
+        sermonEntries.forEach(function (s) { items.push({ kind: 'sermon', item: s }); });
+      }
+      if (curTab === 'all' || curTab === 'group-guide') {
+        guideEntries.forEach(function (g) { items.push({ kind: 'group-guide', item: g }); });
+      }
+      items.forEach(function (entry) {
+        var k = entry.kind;
+        var it = entry.item;
+        var card = el('button', { class: 'we-study-card ' + (k === 'sermon' ? 'is-sermon' : 'is-group-guide'), type: 'button' });
+        var topRow = div('we-study-card-top');
+        topRow.appendChild(el('span', { class: 'we-study-kind', text: k === 'sermon' ? '信息' : '小组' }));
+        var metaStr = [it.day, it.time, it.scripture].filter(hasNonEmptyStr).join(' · ');
+        if (metaStr) topRow.appendChild(el('span', { class: 'we-study-meta', text: metaStr }));
+        card.appendChild(topRow);
+        card.appendChild(el('div', { class: 'we-study-card-title', text: it.title || '' }));
+
+        var excerpt = (k === 'sermon' ? it.summary : it.intro) || '';
+        if (!hasNonEmptyStr(excerpt) && hasNonEmptyList(it.outline)) {
+          var firstO = it.outline[0];
+          excerpt = typeof firstO === 'string' ? firstO : ((firstO && (firstO.title || firstO.heading || firstO.text)) || '');
+        }
+        if (!hasNonEmptyStr(excerpt) && hasNonEmptyList(it.questions)) {
+          var firstQ = it.questions[0];
+          excerpt = typeof firstQ === 'string' ? firstQ : ((firstQ && firstQ.text) || '');
+        }
+        if (hasNonEmptyStr(excerpt)) card.appendChild(el('div', { class: 'we-study-excerpt', text: excerpt.trim() }));
+
+        var foot = div('we-study-card-foot');
+        foot.appendChild(el('span', { text: hasNonEmptyStr(it.speaker) ? ('讲员：' + it.speaker.trim()) : (k === 'sermon' ? '点击查看信息大纲' : '点击查看分享题目') }));
+        foot.appendChild(el('span', { class: 'we-study-card-go', text: '查看 →' }));
+        card.appendChild(foot);
+        card.addEventListener('click', function () {
+          if (typeof onOpenStudy === 'function') onOpenStudy(k, it);
+        });
+        grid.appendChild(card);
+      });
+    }
+
+    head.addEventListener('click', function () {
+      var open = sec.classList.toggle('open');
+      head.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    renderStudyCards();
     sec.appendChild(head);
     sec.appendChild(body);
     return sec;
@@ -4188,10 +4696,12 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
     var mast = buildMasthead();
     page.appendChild(mast);
 
-    schEl = buildSchedule(selectSession);
+    schEl = buildSchedule(selectSession, openStudyModal);
     if (schEl) page.appendChild(schEl);
     var grpEl = buildGroups();
     if (grpEl) page.appendChild(grpEl);
+    var studyEl = buildStudySection(openStudyModal);
+    if (studyEl) page.appendChild(studyEl);
     page.appendChild(sessionsWrap);
     page.appendChild(workspace);
     page.appendChild(dock);
