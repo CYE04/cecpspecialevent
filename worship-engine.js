@@ -1519,6 +1519,7 @@ html.dark .we-mem-lead-tag{background:rgba(244,63,94,.24);color:#FECDD3}
 .we-sess-tab[data-team="rn"]{--tab-accent:var(--t-rn);--tab-soft:var(--t-rn-soft);--tab-ink:var(--t-rn-ink)}
 .we-sess-tab[data-team="bo"]{--tab-accent:var(--t-bo);--tab-soft:var(--t-bo-soft);--tab-ink:var(--t-bo-ink)}
 .we-sess-tab[data-team="mi"]{--tab-accent:var(--t-mi);--tab-soft:var(--t-mi-soft);--tab-ink:var(--t-mi-ink)}
+.we-sess-tab[data-team="fe"]{--tab-accent:var(--t-fe);--tab-soft:var(--t-fe-soft);--tab-ink:var(--t-fe-ink)}
 .we-sess-tab:hover{
   background:var(--we-elev);color:var(--we-ink);
   border-color:color-mix(in srgb,var(--tab-accent) 42%,var(--we-line));
@@ -1564,7 +1565,7 @@ html.dark .we-mem-lead-tag{background:rgba(244,63,94,.24);color:#FECDD3}
   content:'';position:absolute;left:12px;right:12px;bottom:-1px;height:2px;
   border-radius:2px;background:var(--tab-accent);
 }
-@media(max-width:720px){
+@media(max-width:820px){
   .we-sess-tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 }
 @media(max-width:560px){
@@ -1582,6 +1583,7 @@ html.dark .we-mem-lead-tag{background:rgba(244,63,94,.24);color:#FECDD3}
 .we-workspace[data-team="rn"]{--ws-accent:var(--t-rn);--ws-soft:var(--t-rn-soft);--ws-ink:var(--t-rn-ink)}
 .we-workspace[data-team="bo"]{--ws-accent:var(--t-bo);--ws-soft:var(--t-bo-soft);--ws-ink:var(--t-bo-ink)}
 .we-workspace[data-team="mi"]{--ws-accent:var(--t-mi);--ws-soft:var(--t-mi-soft);--ws-ink:var(--t-mi-ink)}
+.we-workspace[data-team="fe"]{--ws-accent:var(--t-fe);--ws-soft:var(--t-fe-soft);--ws-ink:var(--t-fe-ink)}
 .we-page p.we-sess-note{
   display:flex;align-items:center;gap:8px;margin:0 0 12px;font-size:13.5px;color:var(--we-ink2);
 }
@@ -4639,7 +4641,7 @@ html.dark .we-dyn.dyn-peak{color:#ddd6fe}
       sessionsWrap.innerHTML = '';
       var dayMap = buildSessionDayMap();
       var sessList = W.sessions || [];
-      sessionsWrap.style.setProperty('--sess-cols', String(Math.min(4, Math.max(1, sessList.length))));
+      sessionsWrap.style.setProperty('--sess-cols', String((sessList.length === 10 || sessList.length === 5) ? 5 : Math.min(4, Math.max(1, sessList.length))));
       sessList.forEach(function (sess) {
         var songs = sess.songs || [];
         var isAct = sess.id === activeSessionId;

@@ -222,7 +222,11 @@
           "event": "敬拜6 FE",
           "it": "Adorazione (6)",
           "kind": "other-worship",
-          "badge": "FE"
+          "badge": "FE",
+          "ref": {
+            "type": "worship",
+            "id": "w6"
+          }
         },
         {
           "time": "14:30 – 15:15",
@@ -245,7 +249,11 @@
           "event": "敬拜7 FE",
           "it": "Adorazione (7)",
           "kind": "other-worship",
-          "badge": "FE"
+          "badge": "FE",
+          "ref": {
+            "type": "worship",
+            "id": "w7"
+          }
         },
         {
           "time": "15:55 – 16:40",
@@ -3928,6 +3936,165 @@
               "hls": [
                 { "x": 0.810, "y": 0.430, "w": 0.097, "h": 0.020 },
                 { "x": 0.102, "y": 0.584, "w": 0.415, "h": 0.021 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w6",
+      "label": "敬拜6 FE",
+      "time": "14:00 – 14:30",
+      "note": "第二天下午敬拜 · FE 敬拜团（3 首）",
+      "songs": [
+        {
+          "id": "0578rongyaoguizhumingge",
+          "title": "荣耀归主名歌",
+          "artist": "诗歌本",
+          "key": "Ab",
+          "bpm": 96,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "荣耀归主名" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.345,
+              "y": 0.692,
+              "line": 3,
+              "hls": [
+                { "x": 0.033, "y": 0.680, "w": 0.285, "h": 0.025 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "xiangzhuhuanhu",
+          "title": "向主欢呼",
+          "artist": "Hillsong",
+          "key": "A",
+          "bpm": 76,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "向主欢呼，愿全地扬声唱" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.015,
+              "y": 0.584,
+              "line": 4,
+              "hls": [
+                { "x": 0.096, "y": 0.574, "w": 0.345, "h": 0.019 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "huozheweiyaojingbaini",
+          "title": "活着为要敬拜你",
+          "artist": "赞美之泉",
+          "key": "D",
+          "bpm": 74,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "活着为要敬拜祢" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.015,
+              "y": 0.528,
+              "line": 4,
+              "hls": [
+                { "x": 0.168, "y": 0.519, "w": 0.340, "h": 0.017 }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "w7",
+      "label": "敬拜7 FE",
+      "time": "15:25 – 15:55",
+      "note": "第二天下午敬拜 · FE 敬拜团（3 首）",
+      "songs": [
+        {
+          "id": "zuozaibaozuoshangshengjiegaoyang",
+          "title": "坐在宝座上圣洁羔羊",
+          "artist": "赞美之泉",
+          "key": "C",
+          "bpm": 80,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "万王之王，万主之主" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.070,
+              "y": 0.743,
+              "line": 5,
+              "hls": [
+                { "x": 0.161, "y": 0.734, "w": 0.320, "h": 0.019 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "womenhuanyingjunwangjianglin",
+          "title": "我们欢迎君王降临",
+          "artist": "赞美之泉",
+          "key": "F",
+          "bpm": 70,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "我们欢迎" },
+            { "tag": "桥段", "text": "大大张口" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.922,
+              "y": 0.385,
+              "line": 3,
+              "hls": [
+                { "x": 0.793, "y": 0.375, "w": 0.116, "h": 0.021 },
+                { "x": 0.179, "y": 0.491, "w": 0.323, "h": 0.019 }
+              ]
+            },
+            {
+              "tag": "桥段",
+              "x": 0.014,
+              "y": 0.814,
+              "line": 7,
+              "hls": [
+                { "x": 0.100, "y": 0.803, "w": 0.342, "h": 0.021 }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "tachengrandandang",
+          "title": "他诚然担当",
+          "artist": "沙漠之花",
+          "key": "D",
+          "bpm": 65,
+          "order": [],
+          "legend": [
+            { "tag": "副歌", "text": "我们都如羊走迷" }
+          ],
+          "markers": [
+            {
+              "tag": "副歌",
+              "x": 0.014,
+              "y": 0.596,
+              "line": 4,
+              "hls": [
+                { "x": 0.178, "y": 0.587, "w": 0.288, "h": 0.019 }
               ]
             }
           ]
