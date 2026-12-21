@@ -1,0 +1,140 @@
+{
+  "badge": "福音 · VANGELO",
+  "church": "基督教帕多瓦华人教会",
+  "churchIt": "Comunità Cristiana Evangelica Cinese Di Padova",
+  "title": "2026年圣诞福音布道会",
+  "theme": "无比的爱",
+  "date": {
+    "date": "12月25日",
+    "week": "礼拜五",
+    "time": "14:00 – 17:00",
+    "iso": "2026-12-25",
+    "start": "14:00",
+    "end": "17:00"
+  },
+  "speaker": {
+    "name": "王丽静 牧师",
+    "title": "讲员"
+  },
+  "invitation": {
+    "label": "邀请函",
+    "verse": "因有一婴孩为我们而生，有一子赐给我们，政权必担在祂的肩头上。祂名称为奇妙、策士、全能的神、永在的父、和平的君。",
+    "ref": "以赛亚书九章6节",
+    "note": "我们衷心地欢迎您与家人朋友一同前来参加今年的圣诞福音布道会，欢度佳节，认识这位拥有无比的爱的独一真神。"
+  },
+  "article": {
+    "title": "活在当下 联于永恒",
+    "subtitle": "写给在意大利打拼的你",
+    "paragraphs": [
+      {
+        "text": "在意大利华人圈里，常有人喊出「我们要活在当下」。很多人对「活在当下」的定义也很实际：不要空想，抓住现在——先把店开起来，先把居留、签工，这些事办好，先把今天的客人招待好，先把这周的货发出去，先把今天的货款结了，先把孩子的学校安顿好，今天能赚的钱别拖到明天。这样的想法不能说错，因为在意大利打拼，房租、水电、家庭、汇款，样样都要顾。但我想问：『我们真的只活在当下就行吗？』",
+        "highlights": ["『我们真的只活在当下就行吗？』"]
+      },
+      {
+        "text": "在米兰华人街、罗马的贸易批发区、普拉托的工厂和批发仓库，在各地餐馆、酒吧、超市、美甲店、理发店里，许多人取得了一个又一个成就：身份办好了，生意做起来了，房子买下来了，孩子长大了，人生看起来相当圆满。可是这些成就好像一个又一个的0，如果这些0前面没有一个1，人生再多的成就，也只是0的堆叠，一切都不算数。"
+      },
+      {
+        "text": "二十世纪中期，有一位叫Jim Elliot的人，虽然他只活了不到三十岁，但他曾说：那真正有智慧的，知道给出那留不住的，去获取那不能失去的。今天我们的一生，若没有永恒的价值，很快就会过去；我们如何能用短暂的时间，去换取那永恒的、永远不会失去的，这才是真正有价值的人生。"
+      },
+      {
+        "text": "基督徒乐意接受神进到他们生命里面，从而使他们的生命联于永恒。一旦联于永恒，就能够与神一起，喜乐平安地生活、殷勤有力地工作，活出一个坦荡荡的人生。一个人联于永恒之后，他不只是活在当下、及时行乐，更是有这位神，天天作他人生的指引，作他当下的供应。"
+      },
+      {
+        "text": "约翰福音一章12节说：「凡接受祂的，就是信祂名的人，祂就赐他们权柄，作神的儿女。」所以，只要我们相信并接受祂，我们就是从神而生的，就是神的儿女。这是一个不能改变的事实；当我们相信并接受祂，神的生命就进到我们里面来了。只要我们愿意接受，就能白白得着这联于永恒的从神而来的新生命。",
+        "highlights": ["「凡接受祂的，就是信祂名的人，祂就赐他们权柄，作神的儿女。」"]
+      },
+      {
+        "text": "圣经说，主耶稣的名字叫作「以马内利」，就是神与我们同在的意思。我们的主愿意天天与我们同在，直到这世代的末了，唯一的问题是：你愿意吗？你愿意来到我们中间一起来认识这位神吗？我们衷心地欢迎你来参加我们今年的圣诞福音布道会，来认识这位拥有无比的爱的独一真神，一起享受祂赐下给祂儿女的那无可比拟的爱。",
+        "highlights": ["「以马内利」"]
+      }
+    ]
+  },
+  "schedule": {
+    "title": "12月25日 · 圣诞节福音布道聚会时间表",
+    "note": "今年教会在 12 月 25 日安排了圣诞节福音布道聚会，讲员：王丽静牧师。请弟兄姐妹们邀请未信主的慕道朋友来参加，也为福音布道会祷告，具体时间表如下：",
+    "items": [
+      { "time": "13:30–13:45", "event": "诗歌敬拜", "kind": "worship" },
+      { "time": "13:45–13:50", "event": "祷告", "kind": "prayer" },
+      { "time": "13:50–17:10", "event": "节目时间", "kind": "program", "target": "xm-program" },
+      { "time": "17:10", "event": "祝福祷告散会", "kind": "blessing" }
+    ]
+  },
+  "worship": {
+    "title": "圣诞敬拜诗歌",
+    "time": "13:30–13:45",
+    "songs": [],
+    "customSongs": [],
+    "note": "敬拜诗歌歌单待公布，更新后可在此查看歌词与和弦谱。"
+  },
+  "sermon": {
+    "title": "无比的爱",
+    "subtitle": "2026年圣诞福音布道会证道信息",
+    "speaker": "王丽静 牧师",
+    "scripture": "",
+    "keyVerse": "",
+    "outline": [],
+    "questions": [],
+    "pptUrl": "",
+    "audioUrl": "",
+    "note": "讲道经文、信息大纲、思考问题与讲员 PPT 将于聚会前后陆续补充。"
+  },
+  "broadcast": {
+    "status": "upcoming",
+    "platform": "线上直播 · 聚会回放",
+    "liveUrl": "",
+    "replayUrl": "",
+    "embedUrl": "",
+    "note": "直播入口与聚会完整录像回放将于当日及会后在此更新，欢迎无法亲临现场的亲友线上参与。"
+  },
+  "program": {
+    "prelude": [
+      { "num": "序", "title": "敬拜", "category": "敬拜", "group": "worship", "emoji": "🎶" },
+      { "num": "序", "title": "主持", "category": "主持", "group": "host", "emoji": "🎙️" }
+    ],
+    "items": [
+      { "num": 1, "title": "诗班献诗", "category": "献诗", "group": "music", "emoji": "🎼" },
+      { "num": 2, "title": "中小班舞蹈", "category": "舞蹈", "group": "dance", "emoji": "💃" },
+      { "num": 3, "title": "幼小班歌伴舞", "category": "歌舞", "group": "dance", "emoji": "🌟" },
+      { "num": 4, "title": "中文学校乐器", "category": "器乐", "group": "music", "emoji": "🎻" },
+      { "num": 5, "title": "大班中班合唱", "category": "合唱", "group": "music", "emoji": "🎵" },
+      { "num": 6, "title": "相声", "category": "相声", "group": "drama", "emoji": "🎭" },
+      { "num": 7, "title": "小班献唱", "category": "献唱", "group": "music", "emoji": "🎤" },
+      { "num": 8, "title": "姊妹团契合唱", "category": "合唱", "group": "music", "emoji": "🎶" },
+      { "num": 9, "title": "良善组带动唱", "category": "带动唱", "group": "music", "emoji": "🙌" },
+      { "num": 10, "title": "幼小班成人圣剧", "category": "圣剧", "group": "drama", "emoji": "🎬" },
+      {
+        "num": 11,
+        "title": "证道",
+        "kind": "sermon",
+        "category": "福音信息",
+        "group": "worship",
+        "emoji": "📖",
+        "subtitle": "主题：《无比的爱》 · 讲员：王丽静 牧师"
+      },
+      { "num": 12, "title": "夫妻舞", "category": "舞蹈", "group": "dance", "emoji": "💫" },
+      { "num": 13, "title": "中文学校合唱", "category": "合唱", "group": "music", "emoji": "🎵" },
+      { "num": 14, "title": "中班小组唱", "category": "小组唱", "group": "music", "emoji": "🎤" },
+      { "num": 15, "title": "青少年舞蹈", "category": "舞蹈", "group": "dance", "emoji": "✨" }
+    ]
+  },
+  "venue": {
+    "address": "Via Ugo Foscolo 4, Padova",
+    "parking": "Via Diego Valeri 11, Padova",
+    "shuttle": {
+      "label": "爱心接送热线 · 董弟兄",
+      "phone": "3395885194",
+      "display": "339 5885194"
+    },
+    "contacts": [
+      { "label": "陈长老", "phone": "3200117828", "display": "320 0117828" },
+      { "label": "金弟兄", "phone": "3281648937", "display": "328 1648937" },
+      { "label": "胡姐妹", "phone": "3778820796", "display": "377 8820796" }
+    ]
+  },
+  "posters": [
+    { "url": "christmas/assets/2026/poster-main.jpg", "label": "主海报 · 2026圣诞福音布道会" },
+    { "url": "christmas/assets/2026/poster-invite.jpg", "label": "圣诞邀请函" },
+    { "url": "christmas/assets/2026/poster-article-1.jpg", "label": "圣诞短文（上）· 活在当下 联于永恒" },
+    { "url": "christmas/assets/2026/poster-article-2.jpg", "label": "圣诞短文（下）· 活在当下 联于永恒" }
+  ]
+}
