@@ -133,7 +133,7 @@
   },
   "posters": [
     { "url": "christmas/assets/2026/poster-main.jpg", "label": "主海报 · 2026圣诞福音布道会" },
-    { "url": "christmas/assets/2026/poster-invite.jpg", "label": "圣诞邀请函" },
+    { "url": "christmas/assets/2026/poster-invite.jpg", "label": "圣诞邀请函", "bg": "#aa2923" },
     { "url": "christmas/assets/2026/poster-article-1.jpg", "label": "圣诞短文（上）· 活在当下 联于永恒" },
     { "url": "christmas/assets/2026/poster-article-2.jpg", "label": "圣诞短文（下）· 活在当下 联于永恒" }
   ]

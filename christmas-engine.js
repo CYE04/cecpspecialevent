@@ -260,6 +260,29 @@ window.ChristmasEngine = {};
       ['path', { d: 'M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6' }],
       ['polyline', { points: '15 3 21 3 21 9' }],
       ['line', { x1: '10', y1: '14', x2: '21', y2: '3' }]
+    ],
+    slWorship: [
+      ['line', { class: 'xm-eq-b1', x1: '5.5', y1: '18.5', x2: '5.5', y2: '11.5', 'stroke-width': '2' }],
+      ['line', { class: 'xm-eq-b2', x1: '9.8', y1: '18.5', x2: '9.8', y2: '5.5', 'stroke-width': '2' }],
+      ['line', { class: 'xm-eq-b3', x1: '14.2', y1: '18.5', x2: '14.2', y2: '9.5', 'stroke-width': '2' }],
+      ['line', { class: 'xm-eq-b4', x1: '18.5', y1: '18.5', x2: '18.5', y2: '7.5', 'stroke-width': '2' }]
+    ],
+    slSermon: [
+      ['rect', { x: '9', y: '3', width: '6', height: '10', rx: '3' }],
+      ['line', { x1: '9.5', y1: '6.5', x2: '14.5', y2: '6.5' }],
+      ['line', { x1: '9.5', y1: '9.5', x2: '14.5', y2: '9.5' }],
+      ['path', { d: 'M6 10.5a6 6 0 0 0 12 0' }],
+      ['line', { x1: '12', y1: '16.5', x2: '12', y2: '20.5' }],
+      ['line', { x1: '8.5', y1: '20.5', x2: '15.5', y2: '20.5' }]
+    ],
+    slLive: [
+      ['circle', { cx: '12', cy: '11', r: '1.6', fill: 'currentColor' }],
+      ['path', { d: 'M8.5 14.5a5 5 0 0 1 0-7' }],
+      ['path', { d: 'M15.5 7.5a5 5 0 0 1 0 7' }],
+      ['path', { d: 'M5.7 17.3a9 9 0 0 1 0-12.6' }],
+      ['path', { d: 'M18.3 4.7a9 9 0 0 1 0 12.6' }],
+      ['line', { x1: '12', y1: '12.8', x2: '12', y2: '20' }],
+      ['line', { x1: '9', y1: '20', x2: '15', y2: '20' }]
     ]
   };
 
@@ -326,13 +349,14 @@ window.ChristmasEngine = {};
   }
 }
 
-.xm-page,.xm-page *,#xm-modal,#xm-modal *{box-sizing:border-box}
+.xm-page,.xm-page *,#xm-modal,#xm-modal *,#xm-detail-modal,#xm-detail-modal *{box-sizing:border-box}
 .xm-page{
   font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
-  color:var(--xm-ink);line-height:1.75;max-width:1040px;margin:0 auto;padding:6px 0 56px;
+  color:var(--xm-ink);line-height:1.75;width:100%;max-width:100%;margin:0;padding:0 0 36px;
   font-size:clamp(14.5px,.22vw + 13.8px,16px);
   -webkit-font-smoothing:antialiased;
 }
+.xm-page img{margin:0!important;padding:0!important;border:0!important}
 .xm-ico{display:inline-block;flex-shrink:0;vertical-align:middle}
 
 /* ── 顶部流金阅读进度线 ── */
@@ -420,7 +444,7 @@ window.ChristmasEngine = {};
   position:absolute;inset:12px;border:1px solid rgba(230,195,124,.26);border-radius:10px;
   pointer-events:none;z-index:2;
 }
-.xm-hero-in{position:relative;z-index:3;padding:44px 32px 34px}
+.xm-hero-in{position:relative;z-index:3;padding:34px 28px 26px}
 .xm-hero-in>*{animation:xm-rise .6s cubic-bezier(.22,1,.36,1) both}
 .xm-hero-in>*:nth-child(1){animation-delay:0ms}
 .xm-hero-in>*:nth-child(2){animation-delay:55ms}
@@ -430,18 +454,18 @@ window.ChristmasEngine = {};
 
 .xm-hero-eyebrow{
   display:inline-flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px;
-  margin:0 0 18px;font-size:.78em;font-weight:700;letter-spacing:.2em;
+  margin:0 0 14px;font-size:.78em;font-weight:700;letter-spacing:.2em;
   color:rgba(249,232,190,.88);text-transform:uppercase;
 }
 .xm-hero-eyebrow-sep{opacity:.45}
 
 .xm-title{
   font-family:var(--xm-serif);font-size:clamp(1.75em,4.5vw,2.65em);font-weight:900;
-  letter-spacing:.05em;line-height:1.25;margin:0 0 12px;color:#fffcf6;
+  letter-spacing:.05em;line-height:1.25;margin:0 0 10px;color:#fffcf6;
   text-shadow:0 2px 14px rgba(24,4,6,.36);
 }
 .xm-theme-wrap{
-  display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 28px;max-width:460px;
+  display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 22px;max-width:460px;
 }
 .xm-theme-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(230,195,124,.65),transparent)}
 .xm-theme{
@@ -456,7 +480,7 @@ window.ChristmasEngine = {};
 /* 3列建筑感元数据条 */
 .xm-hero-meta{
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
-  max-width:740px;margin:0 auto 26px;
+  max-width:820px;margin:0 auto 22px;
   background:rgba(26,4,7,.36);
   border:1px solid rgba(230,195,124,.26);border-radius:10px;overflow:hidden;
   backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
@@ -602,7 +626,7 @@ window.ChristmasEngine = {};
 .xm-article-rule{width:36px;height:1.5px;background:var(--xm-gold-ln);margin:0 0 12px}
 .xm-article-note{margin:0;font-family:var(--xm-serif);font-size:.82em;color:var(--xm-ink3);letter-spacing:.06em}
 
-.xm-article-body{max-width:64ch}
+.xm-article-body{max-width:none}
 .xm-article-p{margin:0 0 16px;line-height:1.98;color:var(--xm-ink);text-align:justify}
 .xm-article-p:last-child{margin-bottom:0}
 .xm-article-p.is-first::first-letter{
@@ -915,10 +939,59 @@ window.ChristmasEngine = {};
 .xm-rcard.has-spot:hover::after{opacity:1}
 .xm-rcard>*{position:relative;z-index:1}
 
-.xm-rcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.xm-rcard-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .xm-rcard-k{
-  display:inline-flex;align-items:center;gap:6px;
-  font-size:.78em;font-weight:800;letter-spacing:.08em;color:var(--xm-gold);
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:.84em;font-weight:800;letter-spacing:.06em;color:var(--xm-ink);
+}
+
+/* StudioLive 硬件通道按键垫片 */
+.xm-sl-pad{
+  --sl-led:var(--xm-gold);
+  position:relative;display:inline-flex;align-items:center;justify-content:center;
+  width:34px;height:34px;border-radius:9px;flex-shrink:0;overflow:hidden;
+  color:var(--sl-led);
+  background:linear-gradient(180deg,#fbf7f1 0%,#ede4d8 100%);
+  border:1px solid var(--xm-gold-ln);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 2px 6px rgba(28,23,22,.08);
+  transition:border-color .22s ease,box-shadow .22s ease,transform .22s ease;
+}
+.xm-sl-pad.is-lg{width:44px;height:44px;border-radius:11px}
+.xm-sl-pad.is-worship{--sl-led:var(--xm-gold)}
+.xm-sl-pad.is-sermon{--sl-led:#a5632a}
+.xm-sl-pad.is-live{--sl-led:var(--xm-red)}
+@media(prefers-color-scheme:dark){
+  .xm-sl-pad{
+    background:linear-gradient(180deg,#30272a 0%,#1d1719 54%,#151012 100%);
+    border-color:rgba(230,195,124,.28);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(0,0,0,.6),0 3px 10px rgba(0,0,0,.42);
+  }
+  .xm-sl-pad.is-sermon{--sl-led:#d49556}
+}
+.xm-sl-pad::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 85%,var(--sl-led),transparent 70%);
+  opacity:.16;transition:opacity .24s ease;
+}
+.xm-sl-pad::after{
+  content:'';position:absolute;left:6px;right:6px;bottom:0;height:2px;border-radius:2px 2px 0 0;
+  background:var(--sl-led);opacity:.92;pointer-events:none;
+}
+.xm-sl-pad svg{position:relative;z-index:1;transition:transform .22s cubic-bezier(.22,1,.36,1)}
+.xm-rcard:hover .xm-sl-pad{border-color:var(--xm-gold)}
+.xm-rcard:hover .xm-sl-pad.is-live{border-color:var(--xm-red)}
+.xm-rcard:hover .xm-sl-pad::before{opacity:.34}
+.xm-rcard:hover .xm-sl-pad svg{transform:scale(1.06)}
+.xm-sl-pad .xm-eq-b1,.xm-sl-pad .xm-eq-b2,.xm-sl-pad .xm-eq-b3,.xm-sl-pad .xm-eq-b4{
+  transform-box:fill-box;transform-origin:center bottom;
+  transition:transform .26s cubic-bezier(.22,1,.36,1);
+}
+.xm-rcard:hover .xm-sl-pad.is-worship .xm-eq-b1{transform:scaleY(1.22)}
+.xm-rcard:hover .xm-sl-pad.is-worship .xm-eq-b2{transform:scaleY(.88)}
+.xm-rcard:hover .xm-sl-pad.is-worship .xm-eq-b3{transform:scaleY(1.18)}
+.xm-rcard:hover .xm-sl-pad.is-worship .xm-eq-b4{transform:scaleY(1.08)}
+@media(min-width:640px) and (max-width:959px){
+  .xm-sl-pad:not(.is-lg){width:32px;height:32px;border-radius:8px}
 }
 .xm-rcard-badge{
   display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:6px;
@@ -1027,18 +1100,19 @@ window.ChristmasEngine = {};
 .xm-poster{
   display:flex;flex-direction:column;width:100%;padding:0;text-align:left;font:inherit;color:inherit;
   background:var(--xm-card);border:1px solid var(--xm-hairline);border-radius:16px;
-  overflow:hidden;box-shadow:var(--xm-sh);cursor:pointer;
+  overflow:hidden;box-shadow:var(--xm-sh);cursor:pointer;user-select:none;
   transition:transform .26s cubic-bezier(.22,1,.36,1),box-shadow .26s ease,border-color .24s ease;
 }
 .xm-poster:hover{transform:translateY(-4px);box-shadow:var(--xm-sh-lg);border-color:var(--xm-gold-ln)}
+.xm-poster:focus-visible{outline:2px solid var(--xm-gold);outline-offset:2px}
 .xm-poster:active{transform:translateY(-1px) scale(.99)}
 .xm-poster-frame{
-  aspect-ratio:3 / 4;width:100%;padding:10px;background:var(--xm-subtle);
+  aspect-ratio:1414 / 2000;width:100%;padding:0;background:var(--xm-subtle);
   display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
 .xm-poster-frame img{
-  display:block;max-width:100%;max-height:100%;width:auto;height:auto;
-  border-radius:10px;box-shadow:0 4px 14px rgba(28,16,12,.14);
+  display:block;width:100%!important;height:100%!important;object-fit:contain!important;
+  border-radius:0!important;box-shadow:none!important;
   transition:transform .36s cubic-bezier(.22,1,.36,1);
 }
 .xm-poster:hover .xm-poster-frame img{transform:scale(1.035)}
@@ -1051,10 +1125,10 @@ window.ChristmasEngine = {};
 .xm-poster-cap-ico{color:var(--xm-red);display:inline-flex;flex-shrink:0;transition:transform .22s ease}
 .xm-poster:hover .xm-poster-cap-ico{transform:scale(1.16)}
 
-/* ── 7. 建筑感极简页脚 ── */
+/* ── 7. 建筑感极简页脚（隔离宿主 footer 样式）── */
 .xm-footer{
-  margin-top:44px;padding:28px 16px 8px;border-top:1px solid var(--xm-hairline);
-  text-align:center;color:var(--xm-ink2);
+  margin-top:36px;padding:26px 16px 6px;border:0;border-top:1px solid var(--xm-hairline);
+  background:transparent!important;text-align:center;color:var(--xm-ink2);
 }
 .xm-footer-mark{display:inline-flex;color:var(--xm-gold);margin-bottom:10px}
 .xm-footer-cn{font-family:var(--xm-serif);font-size:1.08em;font-weight:900;color:var(--xm-red);margin:0 0 3px;letter-spacing:.06em}
@@ -1319,13 +1393,13 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
     document.body.appendChild(_overlay);
     document.body.appendChild(_modal);
 
-    closeBtn.addEventListener('click', closeModal);
-    _overlay.addEventListener('click', closeModal);
+    closeBtn.addEventListener('click', function () { closeModal(false); });
+    _overlay.addEventListener('click', function () { closeModal(false); });
     prevBtn.addEventListener('click', function () { stepModal(-1); });
     nextBtn.addEventListener('click', function () { stepModal(1); });
     document.addEventListener('keydown', function (e) {
       if (!_modal.classList.contains('open')) return;
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') closeModal(false);
       else if (e.key === 'ArrowLeft') stepModal(-1);
       else if (e.key === 'ArrowRight') stepModal(1);
     });
@@ -1361,14 +1435,14 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
     _modal.classList.add('open');
     document.documentElement.classList.add('xm-lock');
     var closeBtn = _modal.querySelector('.xm-m-close');
-    if (closeBtn) closeBtn.focus();
+    if (closeBtn) requestAnimationFrame(function () { closeBtn.focus(); });
   }
 
   function closeModal(silent) {
     if (!_modal) return;
     _overlay.classList.remove('open');
     _modal.classList.remove('open');
-    if (!silent) {
+    if (silent !== true) {
       document.documentElement.classList.remove('xm-lock');
       if (_lastTrigger && typeof _lastTrigger.focus === 'function') {
         _lastTrigger.focus();
@@ -1411,16 +1485,18 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
     _dOverlay.classList.add('open');
     _dModal.classList.add('open');
     document.documentElement.classList.add('xm-lock');
-    requestAnimationFrame(function () { _dBody.scrollTop = 0; });
-    var closeBtn = _dModal.querySelector('.xm-m-close');
-    if (closeBtn) closeBtn.focus();
+    requestAnimationFrame(function () {
+      _dBody.scrollTop = 0;
+      var closeBtn = _dModal.querySelector('.xm-m-close');
+      if (closeBtn) closeBtn.focus();
+    });
   }
 
   function closeDetailModal(silent) {
     if (!_dModal) return;
     _dOverlay.classList.remove('open');
     _dModal.classList.remove('open');
-    if (!silent) {
+    if (silent !== true) {
       document.documentElement.classList.remove('xm-lock');
       if (_dTrigger && typeof _dTrigger.focus === 'function') {
         _dTrigger.focus();
@@ -1510,7 +1586,7 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
     }
 
     wrap.appendChild(div('xm-d-empty', [
-      el('span', { class: 'xm-d-empty-ico' }, [svgIcon('music', 26)]),
+      el('span', { class: 'xm-d-empty-ico' }, [buildStudioPad('slWorship', 'is-worship', true)]),
       el('p', { class: 'xm-d-empty-t', text: '敬拜诗歌歌单预留位置' }),
       el('p', { class: 'xm-d-empty-p', text: w.note || '敬拜诗歌歌单待公布，更新后可在此查看歌词与和弦谱。' })
     ]));
@@ -1538,7 +1614,7 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
 
     if (!hasContent) {
       wrap.appendChild(div('xm-d-empty', [
-        el('span', { class: 'xm-d-empty-ico' }, [svgIcon('book', 26)]),
+        el('span', { class: 'xm-d-empty-ico' }, [buildStudioPad('slSermon', 'is-sermon', true)]),
         el('p', { class: 'xm-d-empty-t', text: '讲道内容预留位置' }),
         el('p', { class: 'xm-d-empty-p', text: s.note || '讲道经文、信息大纲、思考问题与讲员 PPT 将于聚会前后陆续补充。' })
       ]));
@@ -1645,7 +1721,7 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
     }
 
     wrap.appendChild(div('xm-d-empty', [
-      el('span', { class: 'xm-d-empty-ico' }, [svgIcon('play', 26)]),
+      el('span', { class: 'xm-d-empty-ico' }, [buildStudioPad('slLive', 'is-live', true)]),
       el('p', { class: 'xm-d-empty-t', text: '直播与回放预留位置' }),
       el('p', { class: 'xm-d-empty-p', text: b.note || '直播入口与聚会完整录像回放将于当日及会后在此更新。' }),
       el('p', { class: 'xm-d-empty-p', style: 'margin-top:10px;color:var(--xm-gold);font-weight:700', text: '12月25日 礼拜五 · 13:30 敬拜开始 · 14:00 聚会开始' })
@@ -2332,6 +2408,13 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
   }
 
   /* ══════════════ 4.5 敬拜 · 讲道 · 直播回放 ══════════════ */
+  function buildStudioPad(iconName, variant, large) {
+    return el('span', {
+      class: 'xm-sl-pad ' + variant + (large ? ' is-lg' : ''),
+      'aria-hidden': 'true'
+    }, [svgIcon(iconName, large ? 22 : 17)]);
+  }
+
   function buildResources() {
     if (!C.worship && !C.sermon && !C.broadcast) return null;
 
@@ -2352,7 +2435,7 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
       var wCard = reveal(div('xm-rcard'), idx++, 65);
       bindCardSpotlight(wCard);
       wCard.appendChild(div('xm-rcard-top', [
-        el('span', { class: 'xm-rcard-k' }, [svgIcon('music', 14), el('span', { text: '敬拜诗歌' })]),
+        el('span', { class: 'xm-rcard-k' }, [buildStudioPad('slWorship', 'is-worship'), el('span', { text: '敬拜诗歌' })]),
         el('span', { class: 'xm-rcard-badge' + (wCount ? ' is-ready' : ''), text: wCount ? '共 ' + wCount + ' 首' : '待公布' })
       ]));
       wCard.appendChild(el('h3', { class: 'xm-rcard-title', text: w.title || '圣诞敬拜诗歌' }));
@@ -2373,7 +2456,7 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
       var sCard = reveal(div('xm-rcard'), idx++, 65);
       bindCardSpotlight(sCard);
       sCard.appendChild(div('xm-rcard-top', [
-        el('span', { class: 'xm-rcard-k' }, [svgIcon('book', 14), el('span', { text: '讲道内容' })]),
+        el('span', { class: 'xm-rcard-k' }, [buildStudioPad('slSermon', 'is-sermon'), el('span', { text: '讲道内容' })]),
         el('span', { class: 'xm-rcard-badge' + (sReady ? ' is-ready' : ''), text: sReady ? '经文与大纲' : '待更新' })
       ]));
       sCard.appendChild(el('h3', { class: 'xm-rcard-title', text: '《' + (s.title || C.theme || '无比的爱') + '》 · ' + (s.speaker || sp.name || '') }));
@@ -2401,7 +2484,7 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
         : [el('span', { text: bBadgeText })];
 
       bCard.appendChild(div('xm-rcard-top', [
-        el('span', { class: 'xm-rcard-k' }, [svgIcon('play', 14), el('span', { text: '直播与回放' })]),
+        el('span', { class: 'xm-rcard-k' }, [buildStudioPad('slLive', 'is-live'), el('span', { text: '直播与回放' })]),
         el('span', { class: bBadgeCls }, bBadgeKids)
       ]));
       bCard.appendChild(el('h3', { class: 'xm-rcard-title', text: b.platform || '线上直播 · 聚会回放' }));
@@ -2521,10 +2604,11 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
 
     var grid = div('xm-posters');
     ps.forEach(function (p, i) {
-      var btn = reveal(el('button', { class: 'xm-poster', type: 'button', title: p.label || '圣诞海报' }), i, 65);
+      var btn = reveal(el('div', { class: 'xm-poster', role: 'button', tabindex: '0', title: p.label || '圣诞海报' }), i, 65);
       var frame = div('xm-poster-frame', [
         el('img', { src: resolveAsset(p.url), alt: p.label || '圣诞海报', loading: 'lazy' })
       ]);
+      if (p.bg) frame.style.background = p.bg;
       var cap = div('xm-poster-cap', [
         el('span', { class: 'xm-poster-cap-t', text: p.label || '宣传海报' }),
         el('span', { class: 'xm-poster-cap-ico' }, [svgIcon('expand', 14)])
@@ -2533,6 +2617,12 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
       btn.appendChild(cap);
       btn.addEventListener('click', function () {
         openPosterModal(i, btn);
+      });
+      btn.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') {
+          e.preventDefault();
+          openPosterModal(i, btn);
+        }
       });
       grid.appendChild(btn);
     });
@@ -2548,7 +2638,7 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
       .filter(Boolean)
       .join(' · ');
 
-    var foot = reveal(el('footer', { class: 'xm-footer' }), 0);
+    var foot = reveal(el('div', { class: 'xm-footer', role: 'contentinfo' }), 0);
     foot.appendChild(el('span', { class: 'xm-footer-mark' }, [svgIcon('cross', 18)]));
     if (C.church) foot.appendChild(el('p', { class: 'xm-footer-cn', text: C.church }));
     if (C.churchIt) foot.appendChild(el('p', { class: 'xm-footer-it', text: C.churchIt }));
