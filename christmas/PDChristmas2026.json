@@ -92,15 +92,15 @@
       { "num": "序", "title": "主持", "category": "主持", "group": "host", "emoji": "🎙️" }
     ],
     "items": [
-      { "num": 1, "title": "诗班献诗  【美丽的婴孩、愿荣耀归于祂】", "category": "献诗", "group": "music", "emoji": "🎼" },
-      { "num": 2, "title": "中小班舞蹈  【圣诞好消息】", "category": "舞蹈", "group": "dance", "emoji": "💃" },
-      { "num": 3, "title": "幼小班歌伴舞  【我有喜乐】", "category": "歌舞", "group": "dance", "emoji": "🌟" },
-      { "num": 4, "title": "中文学校乐器  【赞美卡农】", "category": "器乐", "group": "music", "emoji": "🎻" },
-      { "num": 5, "title": "大班中班合唱  【马利亚和圣婴、荣耀歌】", "category": "合唱", "group": "music", "emoji": "🎵" },
-      { "num": 6, "title": "相声  【如此当爹】", "category": "相声", "group": "drama", "emoji": "🎭" },
-      { "num": 7, "title": "小班献唱  【圣诞星星】", "category": "献唱", "group": "music", "emoji": "🎤" },
-      { "num": 8, "title": "良善组带动唱  【主恩典】", "category": "带动唱", "group": "music", "emoji": "🙌" },
-      { "num": 9, "title": "幼小班成人圣剧 【神的救赎】", "category": "圣剧", "group": "drama", "emoji": "🎬" },
+      { "num": 1, "title": "诗班献诗", "piece": "《美丽的婴孩》 · 《愿荣耀归于祂》", "category": "献诗", "group": "music", "emoji": "🎼" },
+      { "num": 2, "title": "中小班舞蹈", "piece": "《圣诞好消息》", "category": "舞蹈", "group": "dance", "emoji": "💃" },
+      { "num": 3, "title": "幼小班歌伴舞", "piece": "《我有喜乐》", "category": "歌舞", "group": "dance", "emoji": "🌟" },
+      { "num": 4, "title": "中文学校乐器", "piece": "《赞美卡农》", "category": "器乐", "group": "music", "emoji": "🎻" },
+      { "num": 5, "title": "大班中班合唱", "piece": "《马利亚和圣婴》 · 《荣耀歌》", "category": "合唱", "group": "music", "emoji": "🎵" },
+      { "num": 6, "title": "相声", "piece": "《如此当爹》", "category": "相声", "group": "drama", "emoji": "🎭" },
+      { "num": 7, "title": "小班献唱", "piece": "《圣诞星星》", "category": "献唱", "group": "music", "emoji": "🎤" },
+      { "num": 8, "title": "良善组带动唱", "piece": "《主恩典》", "category": "带动唱", "group": "music", "emoji": "🙌" },
+      { "num": 9, "title": "幼小班成人圣剧", "piece": "《神的救赎》", "category": "圣剧", "group": "drama", "emoji": "🎬" },
       {
         "num": 10,
         "title": "证道",
@@ -110,11 +110,11 @@
         "emoji": "📖",
         "subtitle": "主题：《无比的爱》 · 讲员：王丽静 牧师"
       },
-      { "num": 11, "title": "夫妻舞  【无以伦比的爱】", "category": "舞蹈", "group": "dance", "emoji": "💫" },
-      { "num": 12, "title": "中文学校合唱  【快乐天堂】", "category": "合唱", "group": "music", "emoji": "🎵" },
-      { "num": 13, "title": "中班小组唱  【明亮星辰】", "category": "小组唱", "group": "music", "emoji": "🎤" },
-      { "num": 14, "title": "青少年舞蹈  【年岁的冠冕】", "category": "舞蹈", "group": "dance", "emoji": "✨" },
-      { "num": 15, "title": "姊妹团契合唱  【众扬声赞美主、耶和华祝福满满】", "category": "合唱", "group": "music", "emoji": "🎶" }
+      { "num": 11, "title": "夫妻舞", "piece": "《无以伦比的爱》", "category": "舞蹈", "group": "dance", "emoji": "💫" },
+      { "num": 12, "title": "中文学校合唱", "piece": "《快乐天堂》", "category": "合唱", "group": "music", "emoji": "🎵" },
+      { "num": 13, "title": "中班小组唱", "piece": "《明亮星辰》", "category": "小组唱", "group": "music", "emoji": "🎤" },
+      { "num": 14, "title": "青少年舞蹈", "piece": "《年岁的冠冕》", "category": "舞蹈", "group": "dance", "emoji": "✨" },
+      { "num": 15, "title": "姊妹团契合唱", "piece": "《众扬声赞美主》 · 《耶和华祝福满满》", "category": "合唱", "group": "music", "emoji": "🎶" }
     ]
   },
   "venue": {
