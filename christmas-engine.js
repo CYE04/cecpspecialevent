@@ -2200,7 +2200,7 @@ html.xm-lock,html.xm-lock body{overflow:hidden!important}
         var col = Math.floor(idx / rows);
         var rowIdx = idx % rows;
         if (col === 0) row.classList.add('has-r');
-        if (rowIdx < rows - 1 && idx + 1 < count) row.classList.add('has-b');
+        if (rowIdx < rows - 1) row.classList.add('has-b');
       } else {
         if (idx % 2 === 0 && idx + 1 < count) row.classList.add('has-r');
         var totalRows = Math.ceil(count / 2);

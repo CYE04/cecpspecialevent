@@ -99,11 +99,10 @@
       { "num": 5, "title": "大班中班合唱  【马利亚和圣婴、荣耀歌】", "category": "合唱", "group": "music", "emoji": "🎵" },
       { "num": 6, "title": "相声  【如此当爹】", "category": "相声", "group": "drama", "emoji": "🎭" },
       { "num": 7, "title": "小班献唱  【圣诞星星】", "category": "献唱", "group": "music", "emoji": "🎤" },
-      { "num": 8, "title": "姊妹团契合唱  【众扬声赞美主、耶和华祝福满满】", "category": "合唱", "group": "music", "emoji": "🎶" },
-      { "num": 9, "title": "良善组带动唱  【主恩典】", "category": "带动唱", "group": "music", "emoji": "🙌" },
-      { "num": 10, "title": "幼小班成人圣剧 【神的救赎】", "category": "圣剧", "group": "drama", "emoji": "🎬" },
+      { "num": 8, "title": "良善组带动唱  【主恩典】", "category": "带动唱", "group": "music", "emoji": "🙌" },
+      { "num": 9, "title": "幼小班成人圣剧 【神的救赎】", "category": "圣剧", "group": "drama", "emoji": "🎬" },
       {
-        "num": 11,
+        "num": 10,
         "title": "证道",
         "kind": "sermon",
         "category": "福音信息",
@@ -111,10 +110,11 @@
         "emoji": "📖",
         "subtitle": "主题：《无比的爱》 · 讲员：王丽静 牧师"
       },
-      { "num": 12, "title": "夫妻舞  【无以伦比的爱】", "category": "舞蹈", "group": "dance", "emoji": "💫" },
-      { "num": 13, "title": "中文学校合唱  【快乐天堂】", "category": "合唱", "group": "music", "emoji": "🎵" },
-      { "num": 14, "title": "中班小组唱  【明亮星辰】", "category": "小组唱", "group": "music", "emoji": "🎤" },
-      { "num": 15, "title": "青少年舞蹈  【年岁的冠冕】", "category": "舞蹈", "group": "dance", "emoji": "✨" }
+      { "num": 11, "title": "夫妻舞  【无以伦比的爱】", "category": "舞蹈", "group": "dance", "emoji": "💫" },
+      { "num": 12, "title": "中文学校合唱  【快乐天堂】", "category": "合唱", "group": "music", "emoji": "🎵" },
+      { "num": 13, "title": "中班小组唱  【明亮星辰】", "category": "小组唱", "group": "music", "emoji": "🎤" },
+      { "num": 14, "title": "青少年舞蹈  【年岁的冠冕】", "category": "舞蹈", "group": "dance", "emoji": "✨" },
+      { "num": 15, "title": "姊妹团契合唱  【众扬声赞美主、耶和华祝福满满】", "category": "合唱", "group": "music", "emoji": "🎶" }
     ]
   },
   "venue": {
