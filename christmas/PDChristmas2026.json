@@ -62,9 +62,58 @@
   "worship": {
     "title": "圣诞敬拜诗歌",
     "time": "13:30–13:45",
-    "songs": [],
+    "songs": [
+      {
+        "id": "yiqiegesongzanmei",
+        "title": "一切歌颂赞美",
+        "artist": "赞美之泉",
+        "key": "F",
+        "targetKey": "C",
+        "bpm": 145
+      },
+      {
+        "id": "woshenzhenweida",
+        "title": "我神真伟大",
+        "artist": "约书亚乐团",
+        "key": "A",
+        "targetKey": "G",
+        "keyDisplay": "G → A",
+        "bpm": 76,
+        "note": "定调 1 = G 起唱 · 副歌升 A 调 (A Chorus)",
+        "notes": [
+          {
+            "line": 4,
+            "type": "above-chords",
+            "shift": 2,
+            "label": "升{{KEY}}调"
+          },
+          {
+            "line": 5,
+            "type": "above-chords",
+            "shift": 2,
+            "label": "升{{KEY}}"
+          }
+        ]
+      },
+      {
+        "id": "xiaoxiaoyinghai",
+        "title": "小小婴孩",
+        "artist": "约书亚乐团",
+        "key": "Eb",
+        "targetKey": "D",
+        "bpm": 70
+      },
+      {
+        "id": "zhixuyaoni",
+        "title": "只需要你",
+        "artist": "赞美之泉",
+        "key": "C",
+        "targetKey": "C",
+        "bpm": 68
+      }
+    ],
     "customSongs": [],
-    "note": "敬拜诗歌歌单待公布，更新后可在此查看歌词与和弦谱。"
+    "note": "共 4 首敬拜诗歌，已按本场定调自动移调，点击可查看歌词、简谱、和弦与编曲笔记。"
   },
   "sermon": {
     "title": "无比的爱",
