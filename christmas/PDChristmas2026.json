@@ -137,8 +137,8 @@
   },
   "program": {
     "prelude": [
-      { "num": "序", "title": "敬拜", "category": "敬拜", "group": "worship", "emoji": "🎶" },
-      { "num": "序", "title": "主持", "category": "主持", "group": "host", "emoji": "🎙️" }
+      { "num": "序", "title": "敬拜", "piece": "4 首圣诞敬拜诗歌", "category": "敬拜", "group": "worship", "emoji": "🎶" },
+      { "num": "序", "title": "主持", "piece": "陈王平长老 · 金紫涵姊妹", "category": "主持", "group": "host", "emoji": "🎙️" }
     ],
     "items": [
       { "num": 1, "title": "诗班献诗", "piece": "《美丽的婴孩》 · 《愿荣耀归于祂》", "category": "献诗", "group": "music", "emoji": "🎼" },

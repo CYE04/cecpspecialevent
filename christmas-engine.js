@@ -931,26 +931,17 @@ window.ChristmasEngine = {};
 }
 .xm-prog-row:hover .xm-prog-tag{border-color:var(--xm-gold-ln);color:var(--xm-ink)}
 
-/* 精准网格分隔线：桌面 & iPad（>=640px）与序幕（>=360px） */
+/* 精准网格分隔线：桌面 & iPad（>=640px）两列，手机（<=639px）单列 */
 @media(min-width:640px){
   .xm-prog-grid.is-colflow{grid-auto-flow:column}
   .xm-prog-grid.is-2col .xm-prog-row.has-r{border-right:1px solid var(--xm-hairline)}
   .xm-prog-grid.is-2col .xm-prog-row.has-b{border-bottom:1px solid var(--xm-hairline)}
 }
 @media(max-width:639px){
-  .xm-prog-grid.is-2col:not(.is-prelude){grid-template-columns:1fr;grid-template-rows:none!important;grid-auto-flow:row}
-  .xm-prog-grid.is-2col:not(.is-prelude) .xm-prog-row{border-right:none;border-bottom:1px solid var(--xm-hairline)}
-  .xm-prog-grid.is-2col:not(.is-prelude) .xm-prog-row:last-child{border-bottom:none}
+  .xm-prog-grid.is-2col{grid-template-columns:1fr;grid-template-rows:none!important;grid-auto-flow:row}
+  .xm-prog-grid.is-2col .xm-prog-row{border-right:none;border-bottom:1px solid var(--xm-hairline)}
+  .xm-prog-grid.is-2col .xm-prog-row:last-child{border-bottom:none}
   .xm-prog-row,.xm-prog-row.has-piece{padding:11px 15px;gap:10px}
-}
-@media(min-width:360px){
-  .xm-prog-grid.is-prelude .xm-prog-row.has-r{border-right:1px solid var(--xm-hairline)}
-  .xm-prog-grid.is-prelude .xm-prog-row.has-b{border-bottom:1px solid var(--xm-hairline)}
-}
-@media(max-width:359px){
-  .xm-prog-grid.is-prelude{grid-template-columns:1fr}
-  .xm-prog-grid.is-prelude .xm-prog-row{border-right:none;border-bottom:1px solid var(--xm-hairline)}
-  .xm-prog-grid.is-prelude .xm-prog-row:last-child{border-bottom:none}
 }
 
 /* 证道核心焦距带（扫光 + 微抬 + 聚光）*/
