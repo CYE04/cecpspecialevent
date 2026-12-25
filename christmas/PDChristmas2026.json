@@ -130,9 +130,9 @@
   "broadcast": {
     "status": "upcoming",
     "platform": "线上直播 · 聚会回放",
-    "liveUrl": "",
+    "liveUrl": "https://youtube.com/live/0yumAkg9C8Y?feature=share",
     "replayUrl": "",
-    "embedUrl": "",
+    "embedUrl": "https://www.youtube.com/embed/0yumAkg9C8Y",
     "note": "直播入口与聚会完整录像回放将于当日及会后在此更新，欢迎无法亲临现场的亲友线上参与。"
   },
   "program": {
