@@ -3147,6 +3147,20 @@ html.ny-lock,html.ny-lock body{overflow:hidden!important}
   }
 
   /* ══════════════ 5. 敬拜 · 献诗 · 直播回放 ══════════════ */
+  function buildSongPreviewList(songs, onOpen) {
+    var list = div('ny-rcard-songs');
+    songs.forEach(function (song, sIdx) {
+      var rowBtn = el('button', { class: 'ny-rcard-song', type: 'button' }, [
+        el('span', { class: 'ny-rcard-song-num', text: pad2(sIdx + 1) }),
+        el('span', { class: 'ny-rcard-song-title', text: song.title }),
+        el('span', { class: 'ny-rcard-song-key', text: song.keyDisplay || song.targetKey || song.key || '' })
+      ]);
+      rowBtn.addEventListener('click', function () { onOpen(rowBtn, sIdx); });
+      list.appendChild(rowBtn);
+    });
+    return list;
+  }
+
   function buildResources() {
     if (!C.worship && !C.responseSong && !C.broadcast) return null;
 
@@ -3154,7 +3168,7 @@ html.ny-lock,html.ny-lock body{overflow:hidden!important}
     sec.appendChild(div('ny-sec-head', [
       div('', [
         el('h2', { class: 'ny-sec-title', text: '敬拜 · 献诗 · 直播回放' }),
-        el('p', { class: 'ny-sec-sub', text: '已预留敬拜诗歌本、中小班回应献诗与线上直播回放入口，相关信息将同步更新' })
+        el('p', { class: 'ny-sec-sub', text: '收录新年敬拜诗歌本、中小班回应献诗歌谱，并预留线上直播与回放入口' })
       ])
     ]));
 
@@ -3174,17 +3188,9 @@ html.ny-lock,html.ny-lock body{overflow:hidden!important}
       ]));
       wCard.appendChild(el('h3', { class: 'ny-rcard-title', text: (w.title || '新年敬拜诗歌') + (w.time ? ' · ' + w.time : '') }));
       if (wSongs.length) {
-        var songPreview = div('ny-rcard-songs');
-        wSongs.forEach(function (song, sIdx) {
-          var rowBtn = el('button', { class: 'ny-rcard-song', type: 'button' }, [
-            el('span', { class: 'ny-rcard-song-num', text: pad2(sIdx + 1) }),
-            el('span', { class: 'ny-rcard-song-title', text: song.title }),
-            el('span', { class: 'ny-rcard-song-key', text: song.keyDisplay || song.targetKey || song.key || '' })
-          ]);
-          rowBtn.addEventListener('click', function () { openWorshipModal(rowBtn, sIdx); });
-          songPreview.appendChild(rowBtn);
-        });
-        wCard.appendChild(songPreview);
+        wCard.appendChild(buildSongPreviewList(wSongs, function (rowBtn, sIdx) {
+          openWorshipModal(rowBtn, sIdx);
+        }));
       } else {
         wCard.appendChild(el('p', { class: 'ny-rcard-desc', text: wCount ? '已收录本场敬拜歌单，点击可查看歌词与和弦谱。' : (w.note || '') }));
       }
@@ -3209,12 +3215,18 @@ html.ny-lock,html.ny-lock body{overflow:hidden!important}
         el('span', { class: 'ny-rcard-badge is-resp', text: r.performer || '中小班' })
       ]));
       rCard.appendChild(el('h3', { class: 'ny-rcard-title', text: (r.title || '回应诗歌 · 中小班献诗') + (r.time ? ' · ' + r.time : '') }));
-      rCard.appendChild(el('p', {
-        class: 'ny-rcard-desc',
-        text: rReady ? (r.piece ? '献诗曲目：' + r.piece : '点击查看中小班献诗曲目与歌词。') : (r.note || '')
-      }));
+      if (rSongs.length) {
+        rCard.appendChild(buildSongPreviewList(rSongs, function (rowBtn) {
+          openResponseSongModal(rowBtn);
+        }));
+      } else {
+        rCard.appendChild(el('p', {
+          class: 'ny-rcard-desc',
+          text: rReady ? (r.piece ? '献诗曲目：' + r.piece : '点击查看中小班献诗曲目与歌词。') : (r.note || '')
+        }));
+      }
       var rBtn = el('button', { class: 'ny-rbtn is-resp', type: 'button' }, [
-        el('span', { text: rReady ? '查看献诗曲目' : '查看献诗预留' }),
+        el('span', { text: rReady ? (rSongs.length ? '查看献诗歌谱' : '查看献诗曲目') : '查看献诗预留' }),
         svgIcon('arrow', 14)
       ]);
       rBtn.addEventListener('click', function () { openResponseSongModal(rBtn); });

@@ -45,9 +45,9 @@
     "items": [
       { "time": "12:00–13:00", "event": "用餐", "kind": "meal" },
       { "time": "13:00–13:40", "event": "祷告会", "kind": "prayer" },
-      { "time": "13:40–14:20", "event": "诗歌敬拜、祷告、献诗", "kind": "worship", "tag": "敬拜诗歌待公布" },
+      { "time": "13:40–14:20", "event": "诗歌敬拜、祷告、献诗", "kind": "worship", "tag": "3 首敬拜诗歌", "sub": "《愿耶和华赐福给你》 · 《祢信实广大》 · 《一生一世》" },
       { "time": "14:20–15:20", "event": "证道一", "kind": "sermon", "sermonId": "s1", "sub": "第一讲：在认识自我中蒙福（太 5:3–4）" },
-      { "time": "15:20–15:30", "event": "回应诗歌（中小班献诗）", "kind": "response", "tag": "中小班献诗" },
+      { "time": "15:20–15:30", "event": "回应诗歌（中小班献诗）", "kind": "response", "tag": "中小班献诗", "sub": "《新年快乐》" },
       { "time": "15:30–16:30", "event": "证道二", "kind": "sermon", "sermonId": "s2", "sub": "第二讲：在品格塑造中蒙福（太 5:5–6）" },
       { "time": "16:30–17:30", "event": "自洁祷告会", "kind": "consecration", "tag": "新年立志与自洁" }
     ]
@@ -140,18 +140,48 @@
   "worship": {
     "title": "新年敬拜诗歌",
     "time": "13:40–14:20",
-    "songs": [],
+    "songs": [
+      {
+        "id": "0886yuanyehehuacifugeini",
+        "title": "愿耶和华赐福给你",
+        "artist": "诗歌本",
+        "key": "C",
+        "bpm": 96
+      },
+      {
+        "id": "nixinshiguangda",
+        "title": "祢信实广大",
+        "artist": "诗歌本",
+        "key": "Eb",
+        "bpm": 92
+      },
+      {
+        "id": "yishengyishi",
+        "title": "一生一世",
+        "artist": "我心旋律",
+        "key": "E",
+        "bpm": 66
+      }
+    ],
     "customSongs": [],
-    "note": "敬拜诗歌歌单暂未公布，已预留歌单与和弦简谱位置，确认后将接入教会诗歌库并支持自动移调与暗色谱面。"
+    "note": "共 3 首敬拜诗歌，已接入教会诗歌库，点击可查看歌词、简谱、和弦谱与音频。"
   },
   "responseSong": {
     "title": "回应诗歌 · 中小班献诗",
     "time": "15:20–15:30",
     "performer": "中小班",
-    "piece": "",
+    "piece": "《新年快乐》",
     "lyrics": "",
-    "songs": [],
-    "note": "证道一结束后，由中小班献诗回应神的话语。具体献诗曲目与歌词确认后将在此同步补充。"
+    "songs": [
+      {
+        "id": "1214xinniankuaile",
+        "title": "新年快乐",
+        "artist": "诗歌本",
+        "key": "D",
+        "bpm": 115
+      }
+    ],
+    "note": "证道一结束后，由中小班献诗《新年快乐》回应神的话语，点击可查看歌谱与音频。"
   },
   "broadcast": {
     "status": "upcoming",
