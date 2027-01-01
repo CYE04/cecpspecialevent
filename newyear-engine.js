@@ -2608,7 +2608,8 @@ html.ny-lock,html.ny-lock body{overflow:hidden!important}
     if (d.date || d.week) meta.appendChild(el('span', { class: 'ny-d-chip' }, [svgIcon('calendar', 13), el('span', { text: [d.date, d.week].filter(Boolean).join(' · ') })]));
     if (meta.childNodes.length) wrap.appendChild(meta);
 
-    var targetUrl = b.status === 'live'
+    var isLive = Boolean(b.status === 'live' && b.liveUrl && !isEventEnded());
+    var targetUrl = isLive
       ? (b.liveUrl || b.replayUrl || '')
       : (b.replayUrl || b.liveUrl || '');
     var embed = (b.embedUrl && /^https?:\/\//i.test(b.embedUrl)) ? b.embedUrl : extractYouTubeEmbed(targetUrl);
@@ -2634,10 +2635,10 @@ html.ny-lock,html.ny-lock body{overflow:hidden!important}
 
     if (externalHref) {
       wrap.appendChild(div('ny-d-block', [
-        el('p', { class: 'ny-d-bt', text: b.status === 'live' ? '线上直播入口' : '聚会录像回放' }),
+        el('p', { class: 'ny-d-bt', text: isLive ? '线上直播入口' : '聚会录像回放' }),
         el('p', { style: 'margin:0 0 14px;color:var(--ny-ink2)', text: b.note || '点击下方按钮即可打开视频直播或聚会录像回放。' }),
         el('a', { class: 'ny-d-link', href: externalHref, target: '_blank', rel: 'noopener noreferrer' }, [
-          el('span', { text: b.status === 'live' ? '进入直播间' : '打开录像回放' }),
+          el('span', { text: isLive ? '进入直播间' : '打开录像回放' }),
           svgIcon('external', 14)
         ])
       ]));
@@ -2987,6 +2988,18 @@ html.ny-lock,html.ny-lock body{overflow:hidden!important}
     return { iso: iso, min: d.getHours() * 60 + d.getMinutes() };
   }
 
+  function isEventEnded() {
+    var d = C && C.date ? C.date : {};
+    if (!d.iso) return false;
+    var now = nowInfo();
+    if (now.iso > d.iso) return true;
+    if (now.iso < d.iso) return false;
+    var endSpan = d.end ? parseSpan(d.end) : null;
+    if (endSpan) return now.min >= endSpan[0];
+    var timeSpan = d.time ? parseSpan(d.time) : null;
+    return Boolean(timeSpan && now.min >= timeSpan[1]);
+  }
+
   function buildSchedule() {
     var sch = C.schedule;
     if (!sch || !(sch.items || []).length) return null;
@@ -3236,7 +3249,7 @@ html.ny-lock,html.ny-lock body{overflow:hidden!important}
 
     if (C.broadcast) {
       var b = C.broadcast;
-      var isLive = Boolean(b.status === 'live' && b.liveUrl);
+      var isLive = Boolean(b.status === 'live' && b.liveUrl && !isEventEnded());
       var hasReplay = Boolean(b.replayUrl || b.embedUrl);
       var bBadgeText = isLive ? '正在直播' : (hasReplay ? '回放已上线' : '即将开放');
       var bBadgeCls = 'ny-rcard-badge' + (isLive ? ' is-live' : (hasReplay ? ' is-ready' : ''));

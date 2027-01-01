@@ -55,7 +55,7 @@
   "sermonsMeta": {
     "title": "八福系列 · 天国子民的福分",
     "scripture": "马太福音 5:1–12",
-    "note": "讲员提供「八福系列」共四讲信息；1月1日新年培灵会共设两堂证道，海报暂列第一、二讲，第三、四讲作为系列完整篇目一并呈现（若两堂合并或另行排期，后续可直接更新）。"
+    "note": ""
   },
   "sermons": [
     {
@@ -63,7 +63,7 @@
       "num": "第一讲",
       "title": "在认识自我中蒙福",
       "scripture": "马太福音 5:3–4",
-      "session": "元旦 · 证道一",
+      "session": "第一堂 · 证道一",
       "time": "14:20–15:20",
       "scheduled": true,
       "excerpt": "虚心的人有福了！因为天国是他们的。哀恸的人有福了！因为他们必得安慰。",
@@ -82,7 +82,7 @@
       "num": "第二讲",
       "title": "在品格塑造中蒙福",
       "scripture": "马太福音 5:5–6",
-      "session": "元旦 · 证道二",
+      "session": "第二堂 · 证道二",
       "time": "15:30–16:30",
       "scheduled": true,
       "excerpt": "温柔的人有福了！因为他们必承受地土。饥渴慕义的人有福了！因为他们必得饱足。",
@@ -95,46 +95,6 @@
       "pptUrl": "",
       "audioUrl": "",
       "note": "信息大纲、小组讨论问题与讲员 PPT 将于聚会前后陆续补充。"
-    },
-    {
-      "id": "s3",
-      "num": "第三讲",
-      "title": "在生命见证中蒙福",
-      "scripture": "马太福音 5:7–8",
-      "session": "系列篇目 · 场次待定",
-      "time": "",
-      "scheduled": false,
-      "excerpt": "怜恤人的人有福了！因为他们必蒙怜恤。清心的人有福了！因为他们必得见神。",
-      "verses": [
-        { "num": 7, "text": "怜恤人的人有福了！因为他们必蒙怜恤。" },
-        { "num": 8, "text": "清心的人有福了！因为他们必得见神。" }
-      ],
-      "outline": [],
-      "questions": [],
-      "pptUrl": "",
-      "audioUrl": "",
-      "note": "系列第三讲篇目，待确认是否与元旦两堂合并或另行安排场次。"
-    },
-    {
-      "id": "s4",
-      "num": "第四讲",
-      "title": "在使命人生中蒙福",
-      "scripture": "马太福音 5:9–12",
-      "session": "系列篇目 · 场次待定",
-      "time": "",
-      "scheduled": false,
-      "excerpt": "使人和睦的人有福了！因为他们必称为神的儿子。为义受逼迫的人有福了！因为天国是他们的。",
-      "verses": [
-        { "num": 9, "text": "使人和睦的人有福了！因为他们必称为神的儿子。" },
-        { "num": 10, "text": "为义受逼迫的人有福了！因为天国是他们的。" },
-        { "num": 11, "text": "人若因我辱骂你们，逼迫你们，捏造各样坏话毁谤你们，你们就有福了！" },
-        { "num": 12, "text": "应当欢喜快乐，因为你们在天上的赏赐是大的。在你们以前的先知，人也是这样逼迫他们。" }
-      ],
-      "outline": [],
-      "questions": [],
-      "pptUrl": "",
-      "audioUrl": "",
-      "note": "系列第四讲篇目，待确认是否与元旦两堂合并或另行安排场次。"
     }
   ],
   "worship": {
@@ -191,12 +151,12 @@
     "note": "证道一结束后，由中小班献诗《新年快乐》回应神的话语，点击可查看歌谱与音频。"
   },
   "broadcast": {
-    "status": "upcoming",
+    "status": "live",
     "platform": "线上直播 · 聚会回放",
-    "liveUrl": "",
-    "replayUrl": "",
-    "embedUrl": "",
-    "note": "直播入口与聚会完整录像回放将于当日及会后在此更新，欢迎无法亲临现场的亲友线上参与。"
+    "liveUrl": "https://www.youtube.com/watch?v=lpNlKwhN9fw",
+    "replayUrl": "https://www.youtube.com/watch?v=lpNlKwhN9fw",
+    "embedUrl": "https://www.youtube.com/embed/lpNlKwhN9fw",
+    "note": "点击即可在线观看 2027 新年培灵会直播与完整录像回放。"
   },
   "venue": {
     "address": "Via Ugo Foscolo 4, Padova",
